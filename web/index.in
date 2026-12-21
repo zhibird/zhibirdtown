@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="@@LOCALE@@">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ClaimTown · @@TITLE@@</title>
+<style>@@STYLE@@</style></head>
+<body>
+<header><div class="rail">
+  <a class="brand" href="#town" aria-label="ClaimTown">
+    <svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true"><path d="M3 30V16h4v-4h5V8h4V5h4v3h4v4h5v4h4v14z" fill="#fcbd60"/><path d="M8 17h20v13H8z" fill="#ffedcf"/><path fill="#193b34" d="M14 21h8v9h-8zM10 16h16v3H10z"/><path fill="#ff8764" d="M17 1h12v4H17z"/><path d="M0 29h36v3H0z" fill="#b8dd9a"/></svg>
+    <span>ClaimTown</span></a>
+  <nav id="nav" aria-label="Pages"></nav>
+  <div id="toptools"></div>
+</div></header>
+<main class="rail">
+ <div id="heading"></div>
+ <div id="town">
+  <section class="land">
+   <div id="bar"></div>
+   <div id="map"><canvas id="ground" width="496" height="302" aria-hidden="true"></canvas><div id="pins"></div></div>
+   <div id="timeline"></div>
+  </section>
+  <aside id="inspector" class="sheet"></aside>
+ </div>
+ <div id="below"></div>
+ <div id="alt"></div>
+ <footer id="credits"></footer>
+</main>
+<dialog id="modal"><button id="dismiss" aria-label="Close">×</button><div id="inside"></div></dialog>
+<div id="feedback" role="status"></div>
+<script type="application/json" id="data">@@RUN@@</script>
+<script>@@ART@@</script>
+<script>@@APP@@</script>
+</body></html>
