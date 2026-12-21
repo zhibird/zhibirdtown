@@ -1,4 +1,4 @@
-// ClaimTown's harbor. The entire illustration is built from rectangles and polygons.
+// zhibirdtown's harbor. The entire illustration is built from rectangles and polygons.
 // Coordinates are in logical pixels. No fonts, map tiles or sprite sheets are fetched.
 const TownArt = (() => {
   const W = 496,

@@ -165,12 +165,12 @@ def gallery(root=ROOT):
         "forks": {"labels": list(LABELS), "byRun": blocks},
     }
     meta = """<meta name="description" content="Six AI neighbors, one weather log, 21 timelines. Pick the first reader and see who misses the news. Play offline with no API key.">
-<meta property="og:title" content="ClaimTown · Who gets the first copy?">
+<meta property="og:title" content="zhibirdtown · Who gets the first copy?">
 <meta property="og:description" content="Change one inbox and replay a week in a town of six AI residents.">
-<meta property="og:image" content="https://zhibird.github.io/ClaimTown/docs/harbor.png">
+<meta property="og:image" content="https://zhibird.github.io/zhibirdtown/docs/harbor.png">
 <meta property="og:image:alt" content="Six residents and their postboxes around the harbor at Port Rowan.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://zhibird.github.io/ClaimTown/">"""
+<meta property="og:url" content="https://zhibird.github.io/zhibirdtown/lab.html">"""
     return build_html(reference["17"], notes).replace("<head>", "<head>" + meta, 1)
 
 
@@ -204,7 +204,7 @@ def main():
         print(table, end="")
         return
     page = gallery()
-    dest = ROOT / "index.html"
+    dest = ROOT / "lab.html"
     csv_dest = ROOT / "replays" / "outcomes.csv"
     if opts.check:
         require(
@@ -213,13 +213,13 @@ def main():
         )
         require(
             page == dest.read_text(encoding="utf-8"),
-            "index.html is stale, run python -m claimtown.gallery",
+            "lab.html is stale, run python -m claimtown.gallery",
         )
         print("OK: 18 pairs, 3 shared open worlds, 147 day records and all translations.")
     else:
         dest.write_text(page, encoding="utf-8")
         csv_dest.write_text(table, encoding="utf-8")
-        print("Wrote index.html and replays/outcomes.csv")
+        print("Wrote lab.html and replays/outcomes.csv")
 
 
 if __name__ == "__main__":

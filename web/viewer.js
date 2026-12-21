@@ -62,7 +62,7 @@
     L = zh && N.zh ? N.zh.letters || {} : {};
     journal = zh && N.zh ? N.zh.story : N.story;
     document.documentElement.lang = zh ? "zh-CN" : "en";
-    document.title = "ClaimTown · " + C.title;
+    document.title = "zhibirdtown · " + C.title;
   };
   langs();
   const t = (cn, en) => (zh ? cn : en);
@@ -213,7 +213,7 @@
         t("你能让所有人及时收到吗？", "Can you reach the whole town?"),
         t(
           "这轮你来投递关键证据。每位知情者每天限发一封，次日早上送到。争取周日表决前覆盖全部六人。",
-          "Route the logbook yourself. Each informed resident gets one letter a day. Mail arrives next morning. Reach all six before Sunday’s vote.",
+          "Deliver the key evidence yourself. Each informed resident gets one letter a day. Mail arrives next morning. Reach all six before Sunday’s vote.",
         ),
       ],
       notes: [
@@ -226,6 +226,18 @@
     })[page];
   function chrome() {
     const tabs = pages();
+    if (archive) {
+      const wordmark = document.querySelector(".brand");
+      wordmark.href = "index.html#lang=" + (zh ? "zh" : "en");
+      wordmark.setAttribute(
+        "aria-label",
+        t("回到 zhibirdtown 游戏", "Back to zhibirdtown"),
+      );
+      wordmark.setAttribute(
+        "title",
+        t("回到白天送信游戏", "Return to the day game"),
+      );
+    }
     $("nav").setAttribute("aria-label", t("页面", "Pages"));
     $("dismiss").setAttribute("aria-label", t("关闭", "Close"));
     $("nav").innerHTML = Object.entries(tabs)
@@ -245,7 +257,11 @@
     const [headline, dek] = sceneHeader();
     $("heading").innerHTML =
       "<div>" +
-      h("kicker", esc(C.subtitle)) +
+      h(
+        "kicker",
+        (archive ? t("七天实验室　 / 　", "Seven-day lab　 / 　") : "") +
+          esc(C.subtitle),
+      ) +
       "<h1>" +
       esc(headline) +
       "</h1><p>" +
@@ -255,13 +271,13 @@
         ? btn(
             N.wager ? "guess" : "motion",
             N.wager
-              ? t("你押哪艘船？ →", "Place your vote →")
+              ? t("你选哪艘船？ →", "Place your vote →")
               : t("查看投票选项", "What are the choices?"),
             N.wager ? "go" : "quiet",
           )
         : btn("nav:town", t("← 回到小镇", "← Back to town"), "quiet"));
     $("credits").innerHTML =
-      "<span>ClaimTown · TinyTroupe " +
+      "<span>zhibirdtown · TinyTroupe " +
       esc(meta.version) +
       " · " +
       esc(meta.model) +
@@ -275,7 +291,15 @@
       ) +
       "</span>" +
       (archive
-        ? '<a class="source-link" href="https://github.com/zhibird/ClaimTown" target="_blank" rel="noopener noreferrer">' +
+        ? '<a class="source-link" href="index.html#lang=' +
+          (zh ? "zh" : "en") +
+          '">' +
+          t("白天送信", "Day game") +
+          '</a><a class="source-link" href="night.html#lang=' +
+          (zh ? "zh" : "en") +
+          '">' +
+          t("夜市模拟", "Night shift") +
+          '</a><a class="source-link" href="https://github.com/zhibird/zhibirdtown" target="_blank" rel="noopener noreferrer">' +
           t("在 GitHub 查看源码与数据 ↗", "Code & data on GitHub ↗") +
           "</a>"
         : "");
@@ -1453,7 +1477,7 @@
   }
   function rules() {
     modal(
-      mono("ClaimTown / TinyTroupe") +
+      mono("zhibirdtown / TinyTroupe") +
         "<h2>" +
         t("一封信，一天后送到。", "One letter. Delivered tomorrow.") +
         "</h2><p>" +
@@ -2073,7 +2097,7 @@
   document.addEventListener("click", (e) => {
     const k = e.target.closest("button[data-act]");
     if (k && !k.disabled) dispatch(k.dataset.act);
-    if (e.target.closest(".brand")) {
+    if (!archive && e.target.closest(".brand")) {
       e.preventDefault();
       dispatch("nav:town");
     }

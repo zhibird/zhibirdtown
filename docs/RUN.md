@@ -1,8 +1,8 @@
-# Run ClaimTown
+# Run the seven-day lab
 
 ## No API and no installation
 
-[Open the live demo](https://zhibird.github.io/ClaimTown/) or download the single `index.html` file and open it locally. The page contains all 21 recorded timelines and the illustrated town. No user prompts, telemetry, cookies or requests for API credentials. All controls work with the network disabled.
+[Open the live demo](https://zhibird.github.io/zhibirdtown/lab.html) or download the single `lab.html` file and open it locally. The page contains all 21 recorded timelines and the illustrated town. No user prompts, telemetry, cookies or requests for API credentials. All controls work with the network disabled.
 
 Choose **First** to change the Wednesday recipient, **Run** to select a replicate, or **Everyone** to compare against the same public branch. In **Compare**, select any score and then a ballot cell. In **Play**, choose whom to tell next. A letter is delivered one morning later. The game computes reach only. **Export** in the header downloads the selected pair, not all 21 timelines.
 

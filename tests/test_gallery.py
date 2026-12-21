@@ -81,7 +81,7 @@ class GalleryTests(unittest.TestCase):
 
     def test_viewer_is_current_and_uses_the_same_contacts_in_both_languages(self):
         page = gallery()
-        self.assertEqual(page, (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(page, (ROOT / "lab.html").read_text(encoding="utf-8"))
         payload = page.split('id="data">', 1)[1].split("</script>", 1)[0]
         data = json.loads(payload)
         self.assertEqual(data["notes"]["forks"]["byRun"], self.blocks)
