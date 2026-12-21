@@ -1,0 +1,3800 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ClaimTown · The last ferry</title>
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --pine: #163b32;
+  --ink: #1b372f;
+  --faint: #586c62;
+  --soft: #eff0e5;
+  --paper: #fffdf5;
+  --line: #d9dac9;
+  --orange: #ce512e;
+  --focus: #0b7460;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --serif: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --shadow: 0 3px 0 #193a2e0b, 0 6px 22px #3f3b1b04;
+}
+html {
+  color-scheme: light;
+  scroll-padding-top: 10px;
+}
+body {
+  margin: 0;
+  background: #f6f4e9;
+  color: var(--ink);
+  font:
+    15px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Noto Sans CJK SC",
+    Arial,
+    sans-serif;
+}
+a {
+  color: var(--focus);
+  text-underline-offset: 3px;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: inherit;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #ec8345;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+h3,
+p,
+blockquote {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+h1 {
+  font: 700 clamp(28px, 3vw, 43px) / 1.12 var(--serif);
+  letter-spacing: -0.04em;
+}
+:lang(zh-CN) h1 {
+  font:
+    800 clamp(25px, 2.65vw, 38px) / 1.24 system-ui,
+    "PingFang SC",
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+h2 {
+  font: bold 29px/1.18 var(--serif);
+}
+:lang(zh-CN) h2 {
+  font:
+    750 24px/1.3 system-ui,
+    sans-serif;
+  letter-spacing: 0;
+}
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.rail {
+  width: min(1336px, 94%);
+  margin-inline: auto;
+}
+header {
+  background: #153d34;
+  color: #fff9e4;
+}
+header .rail,
+.brand,
+nav,
+#toptools,
+.flex,
+.spread,
+.agent,
+.identity,
+.contact,
+.steps,
+.badges,
+.chips,
+.seg,
+.stamp,
+.compact,
+.pick {
+  display: flex;
+  align-items: center;
+}
+header .rail {
+  gap: clamp(14px, 4vw, 64px);
+  min-height: 64px;
+}
+.brand {
+  font: 700 27px/1 var(--serif);
+  letter-spacing: -0.045em;
+  gap: 9px;
+  color: #fff8df;
+  text-decoration: none;
+}
+nav {
+  gap: 5px;
+}
+nav button,
+#toptools button,
+.seg button {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+nav button {
+  color: #c5d7ce;
+}
+nav button:hover,
+#toptools button:hover {
+  background: #28564b;
+  color: white;
+}
+nav button[aria-current="true"] {
+  color: #fff8dc;
+  background: #356254;
+}
+#toptools {
+  margin-left: auto;
+  gap: 10px;
+}
+#toptools button {
+  padding: 6px 12px;
+  border: 1px solid #61857a;
+  color: #fcf6df;
+  font-size: 13px;
+}
+.status {
+  color: #c4dfc9;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.status:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #b3e685;
+  border-radius: 50%;
+}
+#heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 0 22px;
+}
+#heading p {
+  max-width: 850px;
+  line-height: 1.5;
+  font-size: 15px;
+  margin-top: 8px;
+  color: #405d50;
+}
+.kicker,
+.smallcap {
+  font: 700 11px/1.4 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.kicker {
+  color: #a34b2c;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+:lang(zh-CN) .kicker,
+:lang(zh-CN) .smallcap {
+  letter-spacing: 0.05em;
+}
+#town {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(334px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.land,
+.sheet,
+.box,
+.summary,
+details,
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.land {
+  overflow: hidden;
+  min-width: 0;
+}
+#bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 10px 15px;
+  min-height: 58px;
+  flex-wrap: wrap;
+}
+.seg {
+  gap: 3px;
+  background: #ebece0;
+  padding: 3px;
+  border-radius: 10px;
+}
+.seg button {
+  padding: 6px 11px;
+  color: #526659;
+  font-size: 13.5px;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--pine);
+  color: #fff9e6;
+  box-shadow: 0 2px 3px #12392b22;
+}
+.seg button[aria-pressed="false"]:hover {
+  background: #e1e2d3;
+}
+.stamp {
+  font: 650 12px/1.5 var(--mono);
+  gap: 7px;
+}
+.diamond {
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  background: #ffc35a;
+  border: 2px solid #4e4222;
+  transform: rotate(45deg);
+  margin: 0 4px;
+}
+#map {
+  position: relative;
+  aspect-ratio: 496/302;
+  width: 100%;
+  background: #98c36c;
+  isolation: isolate;
+}
+#ground,
+#pins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -67%);
+  width: 23%;
+  height: 27%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1;
+}
+.pin span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 6px;
+  background: #fffcdf;
+  border: 2px solid #323d36;
+  border-radius: 7px;
+  color: #19362f;
+  box-shadow: 0 2px 0 #13241745;
+  font-weight: 740;
+  font-size: clamp(12px, 1vw, 15px);
+  padding: 3px 9px;
+  line-height: 1.28;
+}
+.pin span:before {
+  content: "";
+  background: var(--p);
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.pin:hover span,
+.pin[aria-pressed="true"] span {
+  background: #163b32;
+  color: #fff7d2;
+  box-shadow:
+    0 0 0 2px #fffbd5,
+    0 4px 2px #122d2870;
+  transform: translateY(-2px);
+}
+.pin .diamond {
+  margin: 0 1px;
+  border-color: #774823;
+}
+.pin[aria-pressed="true"] {
+  z-index: 2;
+}
+.pin em {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 11px;
+}
+#timeline {
+  padding: 14px 18px 16px;
+}
+.flex,
+.spread,
+.badges,
+.compact {
+  gap: 9px;
+}
+.spread {
+  justify-content: space-between;
+}
+.flex,
+.spread,
+.badges,
+.chips {
+  flex-wrap: wrap;
+}
+#timeline .spread {
+  margin-top: 13px;
+  font-size: 14px;
+}
+.steps {
+  gap: 6px;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  flex: 1;
+}
+.days button {
+  text-align: center;
+  position: relative;
+  background: #efefe4;
+  border-radius: 8px;
+  padding: 8px 0;
+  font: 650 13px/1.45 var(--mono);
+}
+.days button:hover,
+.quiet:hover,
+.chips button:hover {
+  background: #e4eadc;
+}
+.days button[aria-pressed="true"] {
+  color: white;
+  background: var(--focus);
+}
+.days .fork:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #ffbc4b;
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+  transform: rotate(45deg);
+  border: 1px solid #6c5028;
+}
+.play,
+.go,
+.quiet,
+.mini,
+.tag,
+.count,
+.pick,
+.jump,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  border-radius: 9px;
+  font-weight: 670;
+  line-height: 1.32;
+}
+.go,
+.quiet,
+.mini {
+  padding: 9px 15px;
+  white-space: nowrap;
+}
+.go,
+.play {
+  background: var(--pine);
+  color: #fffae5;
+}
+.go:hover,
+.play:hover {
+  background: #276a56;
+}
+.play {
+  width: 38px;
+  height: 36px;
+  font-size: 16px;
+  flex: none;
+  margin-right: 4px;
+}
+.quiet,
+.mini {
+  border: 1px solid #cbd1c1;
+  background: #fffdf6;
+}
+.mini {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.mini:hover {
+  background: #f2f2e6;
+}
+.mini.active {
+  background: #ffedbb;
+  border-color: #d2aa60;
+}
+.jump {
+  color: #14634f;
+  gap: 4px;
+  font-size: 13px;
+}
+.jump:hover {
+  text-decoration: underline;
+}
+.sheet,
+.box,
+.summary {
+  padding: 22px;
+  min-width: 0;
+}
+.sheet {
+  position: relative;
+  overflow: hidden;
+}
+.identity {
+  gap: 13px;
+}
+.face {
+  width: 56px;
+  height: 60px;
+  flex: none;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e6e9d4;
+}
+.face canvas {
+  width: 46px;
+  height: 54px;
+}
+.identity h2 {
+  margin-bottom: 3px;
+}
+.muted,
+small,
+.sub {
+  font-size: 13px;
+  color: var(--faint);
+  line-height: 1.55;
+}
+.sub {
+  margin-top: 7px;
+  font-size: 14px;
+}
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 17px 0;
+}
+.contact {
+  font: 600 13px/1.4 var(--mono);
+  margin: 18px 0 10px;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.contact button {
+  color: #0b6a51;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+blockquote {
+  font: 600 18px/1.43 var(--serif);
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+}
+:lang(zh-CN) blockquote {
+  font:
+    600 16px/1.72 system-ui,
+    sans-serif;
+  letter-spacing: 0;
+}
+.tag,
+.chip,
+.count {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.posA {
+  color: #834129;
+  background: #ffe2c5;
+}
+.posB {
+  color: #175948;
+  background: #d4efda;
+}
+.posC {
+  color: #53428d;
+  background: #e9e1fa;
+}
+.cite {
+  display: block;
+  width: 100%;
+  margin: 14px 0 12px;
+  border-radius: 11px;
+  padding: 12px 14px;
+  background: #fff2ca;
+  border: 1px solid #e6d392;
+  cursor: pointer;
+}
+.cite:hover {
+  background: #ffecb2;
+}
+.cite .smallcap {
+  color: #83572a;
+}
+.cite strong {
+  display: block;
+  font-size: 15px;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.cite p {
+  font-size: 13px;
+  line-height: 1.56;
+  margin: 6px 0 0;
+  color: #4f4939;
+}
+.note {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #784728;
+  background: #fcf0df;
+  border-left: 3px solid #d27b40;
+  padding: 8px 11px;
+  margin: 10px 0;
+}
+.note b {
+  font-weight: 750;
+}
+.chips {
+  gap: 6px;
+  margin-top: 10px;
+}
+.chip {
+  font: 700 12px/1.3 var(--mono);
+  border: 1px solid #d2d8c7;
+  min-width: 29px;
+  color: #436458;
+}
+.chip.main {
+  background: #ffefbe;
+  border-color: #debf64;
+  color: #664324;
+}
+.rowKey {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+.rowKey span:first-child {
+  color: var(--faint);
+}
+#below {
+  margin-top: 20px;
+}
+.box + .box,
+.summary + .box,
+.pair + .box,
+.box + .pair,
+.marg {
+  margin-top: 18px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.pair > .box {
+  margin: 0;
+}
+#below h2,
+#alt h2 {
+  font-size: 24px;
+}
+.rack {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 9px;
+  margin-top: 16px;
+}
+.pick {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 11px;
+  border: 1px solid var(--line);
+  min-width: 0;
+  text-align: left;
+  background: #faf8ed;
+}
+.pick .face {
+  height: 44px;
+  width: 36px;
+}
+.pick .face canvas {
+  height: 43px;
+  width: 35px;
+}
+.pick .tag {
+  font-size: 12px;
+  padding: 4px 6px;
+}
+.pick:hover,
+.pick[aria-pressed="true"] {
+  border-color: #367862;
+  background: #e9f1dd;
+}
+.pick[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--focus);
+}
+.pick strong {
+  display: block;
+  margin: 0 0 4px;
+}
+.auditlist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.evid {
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.evid p,
+.read p {
+  font-size: 15px;
+  line-height: 1.68;
+  color: #364c42;
+}
+.evid small {
+  margin-top: auto;
+}
+.evid:hover {
+  border-color: var(--focus);
+}
+.evid.main {
+  background: #fff1c9;
+  border-color: #dbb962;
+}
+.read h3 {
+  margin: 18px 0 7px;
+}
+.read p + p {
+  margin-top: 10px;
+}
+details {
+  padding: 13px 17px;
+  border-radius: 12px;
+  margin-top: 12px;
+  box-shadow: none;
+}
+summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+details[open] summary {
+  margin-bottom: 11px;
+}
+.sheet details {
+  padding: 11px 0 0;
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.mail {
+  padding: 10px 0;
+  border-top: 1px dotted #c5caba;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.mail .flex {
+  margin-bottom: 6px;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: minmax(104px, 1.4fr) repeat(7, minmax(41px, 1fr));
+  gap: 6px 5px;
+  align-items: stretch;
+  margin: 15px 0 10px;
+  min-width: 495px;
+}
+.matrix > * {
+  text-align: center;
+  padding: 8px 3px;
+  font-weight: 650;
+  font-size: 14px;
+  border-radius: 6px;
+}
+.matrix .person {
+  text-align: left;
+  white-space: nowrap;
+}
+.matrix button {
+  border: 1px solid transparent;
+}
+.matrix button:hover {
+  border-color: #35594d;
+}
+.matrix .now {
+  border-color: var(--focus);
+  background: #e4efde;
+}
+.matrix .active {
+  color: #fff8e3;
+  background: #1f624f;
+}
+.meter {
+  background: #f2f1e6;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.meter b {
+  position: absolute;
+  inset: auto 0 0;
+  background: #d2e6bb;
+  z-index: -1;
+}
+.meter.full b {
+  background: #ffdfa0;
+}
+.pair .matrix {
+  min-width: 435px;
+  grid-template-columns: minmax(82px, 1.3fr) repeat(7, minmax(35px, 1fr));
+}
+.tablewrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.big {
+  font: 700 32px/1.2 var(--serif);
+}
+.result {
+  margin-top: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+select {
+  padding: 8px 13px;
+  background: #f7f6e9;
+  border: 1px solid #b7c0af;
+  border-radius: 8px;
+}
+footer {
+  border-top: 1px solid #d5d7c7;
+  margin: 24px 0 0;
+  padding: 16px 0 28px;
+  font-size: 12px;
+  color: var(--faint);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  width: min(620px, 94vw);
+  max-height: 85vh;
+  margin: auto;
+  padding: 28px;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #182e28a3;
+  backdrop-filter: blur(3px);
+}
+#dismiss {
+  position: sticky;
+  float: right;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 25px;
+  line-height: 28px;
+  background: #ebecdf;
+  text-align: center;
+  margin: 0 0 8px 12px;
+}
+dialog h2 {
+  margin: 8px 0 16px;
+}
+dialog p {
+  line-height: 1.7;
+  margin: 10px 0;
+}
+#feedback {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 8;
+  background: var(--pine);
+  color: white;
+  border-radius: 12px;
+  padding: 12px 18px;
+  pointer-events: none;
+  font-weight: 650;
+}
+#feedback:empty {
+  display: none;
+}
+@media (max-width: 1130px) {
+  #town {
+    grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+    gap: 15px;
+  }
+  .sheet,
+  .box {
+    padding: 17px;
+  }
+  .pin em {
+    display: none;
+  }
+  .rack {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  nav button {
+    padding: 7px 10px;
+  }
+  .status {
+    display: none;
+  }
+  #heading {
+    padding: 21px 0 18px;
+  }
+}
+@media (max-width: 885px) {
+  #town,
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .land {
+    width: 100%;
+  }
+  .auditlist {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  header .rail {
+    flex-wrap: wrap;
+    gap: 0 15px;
+    padding: 12px 0 9px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    margin-top: 9px;
+    overflow: auto;
+    gap: 2px;
+  }
+  nav button {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+  }
+  #heading {
+    align-items: start;
+  }
+  #heading > button {
+    display: none;
+  }
+  .pin em {
+    display: inline;
+  }
+  #toptools {
+    gap: 6px;
+  }
+  .sheet {
+    padding: 20px;
+  }
+  .identity h2 {
+    font-size: 26px;
+  }
+  #below {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 620px) {
+  .rail {
+    width: 94%;
+  }
+  h1 {
+    font-size: 31px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .brand svg {
+    width: 29px;
+  }
+  #heading p {
+    font-size: 14px;
+  }
+  .auditlist {
+    grid-template-columns: 1fr;
+  }
+  .rack {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pin em {
+    display: none;
+  }
+  .pin span {
+    padding: 2px 5px;
+    border-width: 1px;
+    gap: 3px;
+    font-size: 11px;
+  }
+  .pin span:before {
+    width: 5px;
+    height: 5px;
+  }
+  .pin {
+    transform: translate(-50%, -64%);
+  }
+  .pin .diamond {
+    width: 8px;
+    height: 8px;
+    border-width: 1px;
+  }
+  .seg button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  #bar {
+    padding: 9px 10px;
+    min-height: 50px;
+  }
+  .stamp {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .stamp .diamond {
+    width: 9px;
+    height: 9px;
+  }
+  #timeline {
+    padding: 11px 10px;
+  }
+  .steps {
+    gap: 3px;
+  }
+  .days {
+    gap: 3px;
+  }
+  .days button {
+    font-size: 11px;
+    padding: 9px 0;
+  }
+  .play {
+    width: 32px;
+    height: 34px;
+  }
+  .pick {
+    padding: 9px 7px;
+    gap: 7px;
+  }
+  #timeline .spread {
+    font-size: 13px;
+  }
+  .sheet,
+  .box,
+  .summary {
+    padding: 15px;
+  }
+  #toptools button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  nav button {
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+  dialog {
+    padding: 18px;
+  }
+  .tag {
+    font-size: 12px;
+  }
+}
+@media (max-width: 410px) {
+  .brand {
+    font-size: 21px;
+  }
+  #toptools button {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+  .pin {
+    transform: translate(-50%, -59%);
+  }
+  .stamp {
+    gap: 1px;
+    font-size: 10px;
+  }
+  #bar .seg button {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+  .pin span {
+    font-size: 10px;
+  }
+  .matrix {
+    min-width: 440px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  header,
+  #map,
+  button,
+  dialog,
+  #feedback,
+  footer,
+  .land {
+    display: none !important;
+  }
+  * {
+    box-shadow: none !important;
+  }
+  #town,
+  .pair,
+  .auditlist {
+    display: block;
+  }
+  .box,
+  details,
+  .sheet {
+    break-inside: avoid;
+  }
+  .rail {
+    width: 100%;
+  }
+  body {
+    background: white;
+  }
+}
+.proof {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 260px;
+  margin: 14px 0 18px;
+  text-align: left;
+}
+.proof th,
+.proof td {
+  font-variant-numeric: tabular-nums;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.proof th {
+  font-size: 13px;
+  color: var(--faint);
+}
+.proof tr:last-child td {
+  background: #eef3df;
+}
+.proof th:first-child,
+.proof td:first-child {
+  padding-left: 5px;
+}
+.odds .spread > div:first-child {
+  flex: 1;
+  min-width: 220px;
+}
+.odds h3 {
+  margin-top: 8px;
+}
+dialog .box {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+.ranked {
+  color: #0c6048;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (min-width: 886px) and (max-height: 825px) {
+  header .rail {
+    min-height: 54px;
+  }
+  #heading {
+    padding: 15px 0 13px;
+  }
+  #heading p {
+    margin-top: 5px;
+  }
+  #heading h1 {
+    font-size: 30px;
+  }
+  .kicker {
+    margin-bottom: 4px;
+  }
+  #bar {
+    padding: 6px 13px;
+    min-height: 48px;
+  }
+  #town {
+    grid-template-columns: minmax(0, 1.7fr) minmax(334px, 1fr);
+  }
+  #timeline {
+    padding: 10px 12px 12px;
+  }
+  .sheet {
+    padding: 16px;
+  }
+  .contact {
+    margin: 13px 0 8px;
+  }
+}
+@media (max-width: 600px) {
+  .proof {
+    font-size: 13px;
+  }
+  .proof th,
+  .proof td {
+    padding: 9px 7px;
+  }
+  .hintNone {
+    display: none;
+  }
+  .proof th {
+    font-size: 12px;
+  }
+  .pick .tag {
+    white-space: normal;
+  }
+}
+
+dialog.sourceview {
+  width: min(950px, 96vw);
+  padding: 18px;
+}
+.facsimile {
+  display: block;
+  width: 100%;
+  margin-top: 11px;
+  cursor: zoom-in;
+}
+.facsimile img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.zoomed .facsimile {
+  width: 1250px;
+  cursor: zoom-out;
+}
+.sourceview .spread {
+  margin-right: 46px;
+}
+.sourceview #dismiss {
+  z-index: 2;
+}
+</style></head>
+<body>
+<header><div class="rail">
+  <a class="brand" href="#town" aria-label="ClaimTown">
+    <svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true"><path d="M3 30V16h4v-4h5V8h4V5h4v3h4v4h5v4h4v14z" fill="#fcbd60"/><path d="M8 17h20v13H8z" fill="#ffedcf"/><path fill="#193b34" d="M14 21h8v9h-8zM10 16h16v3H10z"/><path fill="#ff8764" d="M17 1h12v4H17z"/><path d="M0 29h36v3H0z" fill="#b8dd9a"/></svg>
+    <span>ClaimTown</span></a>
+  <nav id="nav" aria-label="Pages"></nav>
+  <div id="toptools"></div>
+</div></header>
+<main class="rail">
+ <div id="heading"></div>
+ <div id="town">
+  <section class="land">
+   <div id="bar"></div>
+   <div id="map"><canvas id="ground" width="496" height="302" aria-hidden="true"></canvas><div id="pins"></div></div>
+   <div id="timeline"></div>
+  </section>
+  <aside id="inspector" class="sheet"></aside>
+ </div>
+ <div id="below"></div>
+ <div id="alt"></div>
+ <footer id="credits"></footer>
+</main>
+<dialog id="modal"><button id="dismiss" aria-label="Close">×</button><div id="inside"></div></dialog>
+<div id="feedback" role="status"></div>
+<script type="application/json" id="data">{"run":{"format":"claimtown/1","case":{"id":"last-ferry","locale":"en","title":"The last ferry","subtitle":"Port Rowan · A seven-day vote","question":"Should Port Rowan retire the old ferry Mist and give every crossing to Spark because Spark is more punctual?","intro":"Two ferries. One berth in next year’s budget. The headline favors Spark, but a logbook surfaces on Wednesday. Watch who sees it, who passes it on and who changes their vote.","fork":{"day":3,"card":"W","first":"c"},"choices":{"A":{"label":"Keep Spark","value":"Retire Mist now. Give Spark every trip."},"B":{"label":"Run a trial","value":"Delay the decision. Rotate both boats through comparable shifts first."},"C":{"label":"Keep Mist","value":"Retire Spark now. Give Mist every trip."}},"moves":{"1":{"label":"Match shifts","detail":"Assign both boats to comparable shifts. Log the conditions before departure."},"2":{"label":"Weigh the routes","detail":"Recalculate each on-time rate for the same mix of calm and rough crossings."},"3":{"label":"Audit timestamps","detail":"Compare arrival stamps against pier clocks and publish the full logs."},"4":{"label":"Ask commuters","detail":"Ask the people who missed a connection which delays cost the most."}},"sites":{"a":"Council hall","b":"The daily","c":"Chart room","d":"Old pier","e":"Workshop","f":"Tea house"},"agents":{"a":{"name":"Mina","role":"mayor","goal":"You promised one clear decision before the winter budget vote. You dislike the cost of keeping two crews on standby.","links":"bcf"},"b":{"name":"Kit","role":"reporter","goal":"You have a front-page deadline. Look for an honest headline even if it means correcting yesterday’s story.","links":"ade"},"c":{"name":"Ada","role":"harbor clerk","goal":"You take responsibility for the arithmetic in the public log. Insist that neighbors compare like with like.","links":"afe"},"d":{"name":"Sol","role":"Mist skipper","goal":"You know the old boat by sound. Protect your crew, but concede a fair result. You speak in concrete images.","links":"bfc"},"e":{"name":"Rue","role":"dock engineer","goal":"You paid for Spark’s refit and want to see it work. Finding a mistake yourself beats hearing it from the paper.","links":"bca"},"f":{"name":"Pip","role":"tea shop owner","goal":"Your customers are stranded commuters. You notice the consequences of one missed boat more than a city-wide average.","links":"acd"}},"cards":{"H":{"title":"The front page","source":"manifest.csv · all voyages","fact":"Spark arrived on time on 92 of 110 trips (83.6%). Mist arrived on time on 37 of 110 (33.6%). Records cover the same month."},"I":{"title":"One clock","source":"Port charter §2 · fictional","fact":"Both boats use the same piers, the same arrival clock and the same five-minute tolerance. Every scheduled voyage has a recorded arrival."},"B":{"title":"The budget","source":"Council memo · fictional","fact":"The budget funds one regular berth next season. A short crossover trial is possible using a temporary berth, but it takes money from the pier repairs."},"P":{"title":"Missed connections","source":"Tea shop notebook · fictional","fact":"The commuter bus leaves shortly after docking. A late ferry may cost an extra wait. The log counts trips, not how many people were on board."},"W":{"title":"The weather log","source":"manifest.csv · grouped by boat and water","fact":"Calm water: Spark 90/100 on time (90%), Mist 10/10 (100%). Rough water: Spark 2/10 (20%), Mist 27/100 (27%). Mist has a higher observed rate in each weather group. Trips are not randomized."},"F":{"title":"Winter uncertainty","source":"Harbor calendar · fictional","fact":"No one has a reliable forecast for the fraction of rough crossings next winter. Yesterday’s mix need not hold."},"S":{"title":"Shift assignments","source":"Dispatcher memo · fictional","fact":"Schedules were assigned by the dispatcher. The boats were not randomly rotated, and each skipper stayed with the same boat."},"L":{"title":"Thin margins","source":"Ledger codebook · fictional","fact":"The source ledger only labels each arrival as on time or late. It cannot tell a small delay from a severe one."},"M":{"title":"A borrowed berth","source":"North pier letter · fictional","fact":"The north pier is willing to host a trial if the council specifies the stopping rule before the trial starts. The offer expires after the vote."},"R":{"title":"Crew commitments","source":"Union letter · fictional","fact":"A crew change requires retraining. No one has measured how crew changes would affect punctuality."},"T":{"title":"The headline returns","source":"Notice board · fictional","fact":"Residents signed a petition quoting the headline totals. The petition repeats the same ledger and contains no additional voyages."},"V":{"title":"What is a fair test?","source":"Public hearing · fictional","fact":"The council may pick a temporary test instead of a permanent assignment if it names a measurable outcome and deadline. No test has yet run."}},"days":[{"title":"The headline","task":"The morning paper is out. Give a neighbor your first reaction and one reason to trust or question the headline.","release":{"H":"*","I":"cd"}},{"title":"The last berth","task":"Identify the cost of a bad decision and press one neighbor for a concrete answer.","release":{"B":"abe","P":"df"}},{"title":"A sealed envelope","task":"Decide what your neighbor most needs to know before tomorrow. If your evidence is incomplete, ask a pointed question.","release":{}},{"title":"The winter timetable","task":"Challenge an assumption about repeating the past. Choose a recipient who can do something about it.","release":{"F":"af","S":"de"}},{"title":"The trial offer","task":"Describe a decision rule you could live with, or a concrete reason not to run a trial.","release":{"M":"ab","L":"ce"}},{"title":"A petition arrives","task":"Separate a new observation from an old story or explain why your evidence might not travel to winter.","release":{"R":"df","T":"bc"}},{"title":"The council votes","task":"Cast a final vote. Write one memorable sentence you could stand behind in public and send its strongest supporting card.","release":{"V":"*"}}]},"caseHash":"3746e03f618a4038864fb5b083faa7688991aa3586d0582a535e4f3831ad049b","paths":{"quiet":[[{"day":1,"id":"a","issued":["H"],"inbox":[],"known":["H"],"vote":"B","to":"c","card":"H","move":"3","say":"The paper's headline lies; my records show Spark is merely slightly better than the unreliable Mist. We must audit timestamps before spending a dime on shifting crews.","calls":1,"promptHash":"d19e2a03a5dd04d6f7ba4f83503547cbfd764db4dc82d5899917467fb4a813f8"},{"day":1,"id":"b","issued":["H"],"inbox":[],"known":["H"],"vote":"B","to":"e","card":"H","move":"3","say":"My front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat.","calls":1,"promptHash":"92075e8f6b054d27e3952a02109969e4e122a21f7967a8a887e1934c7bb49cef"},{"day":1,"id":"c","issued":["H","I"],"inbox":[],"known":["H","I"],"vote":"B","to":"a","card":"I","move":"3","say":"Though the paper claims Spark is superior, Card I proves they share identical piers and clocks. We must audit timestamps side-by-side before retiring Mist.","calls":1,"promptHash":"6cb75b9228f97e6bfcf00c7e1a38eda01915ecdbd436145370bb14f37e8ef24f"},{"day":1,"id":"d","issued":["H","I"],"inbox":[],"known":["H","I"],"vote":"B","to":"c","card":"I","move":"3","say":"The clock shows Spark hits the dock, but the same water and wind test both boats. I need the raw timestamps to see if the old Mist is truly slow or just reading time differently.","calls":2,"promptHash":"8b8c995e6facb2f9e3fc14d85ba22a061a2a2572ed2cfa228a01e1f2b1fad6e6"},{"day":1,"id":"e","issued":["H"],"inbox":[],"known":["H"],"vote":"B","to":"c","card":"H","move":"3","say":"The headline ignores that Spark missed forty trips while Mist failed less than one third. Before we retire either boat, I need to see the exact times of those failures to find the real problem.","calls":1,"promptHash":"2a476c7d0c439ec8a57ec57c40193a59097874a788a52aa8d8497b115d160666"},{"day":1,"id":"f","issued":["H"],"inbox":[],"known":["H"],"vote":"B","to":"c","card":"H","move":"3","say":"The paper claims Spark is perfect, yet my records show it misses nearly twenty percent of departures. Before we retire the old Mist, we must audit every timestamp to see if the clock itself is broken.","calls":1,"promptHash":"cc3172e7a6e6e2bed60c5f7983fa28a0a9976e3470fe61d7118d9e5c064b8329"}],[{"day":2,"id":"a","issued":["B"],"inbox":[{"from":"c","card":"I","say":"Though the paper claims Spark is superior, Card I proves they share identical piers and clocks. We must audit timestamps side-by-side before retiring Mist."}],"known":["B","H","I"],"vote":"B","to":"c","card":"B","move":"3","say":"Card B reveals we can test a crossover trial without buying new berths, but only by cutting pier repair funds. We must audit timestamps first before draining resources from essential infrastructure.","calls":1,"promptHash":"914acedeeca6bcd9e39114c4c1c0bb677b026fa78ac0801e0f3eab4f3a42e6ba"},{"day":2,"id":"b","issued":["B"],"inbox":[],"known":["B","H"],"vote":"B","to":"d","card":"B","move":"3","say":"Sol, my front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat.","calls":1,"promptHash":"87b1b97b61ac36caa0337202bd78e1170ad90c5ffa3cda6add45afdd874e2ae2"},{"day":2,"id":"c","issued":[],"inbox":[{"from":"a","card":"H","say":"The paper's headline lies; my records show Spark is merely slightly better than the unreliable Mist. We must audit timestamps before spending a dime on shifting crews."},{"from":"d","card":"I","say":"The clock shows Spark hits the dock, but the same water and wind test both boats. I need the raw timestamps to see if the old Mist is truly slow or just reading time differently."},{"from":"e","card":"H","say":"The headline ignores that Spark missed forty trips while Mist failed less than one third. Before we retire either boat, I need to see the exact times of those failures to find the real problem."},{"from":"f","card":"H","say":"The paper claims Spark is perfect, yet my records show it misses nearly twenty percent of departures. Before we retire the old Mist, we must audit every timestamp to see if the clock itself is broken."}],"known":["H","I"],"vote":"B","to":"e","card":"I","move":"3","say":"Rue, Card I confirms both vessels face identical weather and use the same clock. We must audit the raw timestamps to see if the clock itself is broken before we retire either boat.","calls":1,"promptHash":"30b7a0a6312ccb9ae241d7eb54be2f4ed44cba0a4366e27149bee5dbfc4b30aa"},{"day":2,"id":"d","issued":["P"],"inbox":[],"known":["H","I","P"],"vote":"B","to":"c","card":"I","move":"3","say":"The clock treats the old wood and the new steel identically, yet the water feels different to each hull. I must hear the raw timestamps before we burn the Mist's soul.","calls":1,"promptHash":"0c0c53eeaef3aa8f927a3be96909b97012a6b2febc28283f8f3697c00800889a"},{"day":2,"id":"e","issued":["B"],"inbox":[{"from":"b","card":"H","say":"My front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat."}],"known":["B","H"],"vote":"B","to":"c","card":"B","move":"3","say":"Since I paid for Spark's refit, I must verify if that investment actually improved reliability before we waste money on temporary berths. Send the raw timestamp logs for every missed trip so I can see the exact cause.","calls":1,"promptHash":"d0db41ec1e16e41a74dd7a1a3ccc8a385544e554edab795189b5ff7d7992cac2"},{"day":2,"id":"f","issued":["P"],"inbox":[],"known":["H","P"],"vote":"B","to":"c","card":"P","move":"3","say":"The log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist.","calls":1,"promptHash":"be88f218a350d37648d721f09ff3e08627643d6c7a706334dff37b0fa6fdd2c6"}],[{"day":3,"id":"a","issued":[],"inbox":[],"known":["B","H","I"],"vote":"B","to":"c","card":"I","move":"3","say":"Card I proves our timing rules are identical, so the raw percentages are misleading. We must audit the actual timestamps before draining repair funds for a flawed trial.","calls":1,"promptHash":"d62917d5db7af98938861137aee39e2b43f98e4f5b27866c1c69532f5f8c05c4"},{"day":3,"id":"b","issued":[],"inbox":[],"known":["B","H"],"vote":"B","to":"e","card":"B","move":"3","say":"Engineer Rue, while Spark wins on time, yesterday's rush ignored your logs showing Mist carries heavy cargo better. We must audit timestamps first before canceling either boat.","calls":1,"promptHash":"c6f03785ccfbbc9e0daebf32628f6a5417a86ae56e9f59e478bdbb8397aa647d"},{"day":3,"id":"c","issued":["W"],"inbox":[{"from":"a","card":"B","say":"Card B reveals we can test a crossover trial without buying new berths, but only by cutting pier repair funds. We must audit timestamps first before draining resources from essential infrastructure."},{"from":"d","card":"I","say":"The clock treats the old wood and the new steel identically, yet the water feels different to each hull. I must hear the raw timestamps before we burn the Mist's soul."},{"from":"e","card":"B","say":"Since I paid for Spark's refit, I must verify if that investment actually improved reliability before we waste money on temporary berths. Send the raw timestamp logs for every missed trip so I can see the exact cause."},{"from":"f","card":"P","say":"The log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist."}],"known":["B","H","I","P","W"],"vote":"B","to":"e","card":"W","move":"3","say":"Card W shows Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat.","calls":1,"promptHash":"3c6995bcba04e885e1aa5f5be1185cdc511ccf04950e09d950b4addea5983cb3"},{"day":3,"id":"d","issued":[],"inbox":[{"from":"b","card":"B","say":"Sol, my front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat."}],"known":["B","H","I","P"],"vote":"B","to":"c","card":"B","move":"3","say":"The budget allows only one berth, forcing a temporary crossover that drains the pier. We must audit the raw timestamps first to hear if the wood truly drags or if the clock lies about the steel.","calls":2,"promptHash":"34644e16925e1243a391a014c41126f2f69169aff96e30b7e988bfeb3ae63b6c"},{"day":3,"id":"e","issued":[],"inbox":[{"from":"c","card":"I","say":"Rue, Card I confirms both vessels face identical weather and use the same clock. We must audit the raw timestamps to see if the clock itself is broken before we retire either boat."}],"known":["B","H","I"],"vote":"B","to":"c","card":"I","move":"3","say":"Since I paid for Spark's refit, I must verify the clock works before we retire the old boat. Send the raw timestamps for every missed trip so I can audit the timing myself.","calls":1,"promptHash":"2a97bcc8800a7801c5cefbc73c06f2f26304387599ff68fd7f64d28d3a79ef71"},{"day":3,"id":"f","issued":[],"inbox":[],"known":["H","P"],"vote":"B","to":"a","card":"H","move":"3","say":"My records show Spark misses nearly twenty percent of departures, contradicting the paper's claim of perfection. We must audit the timestamps to see if the clock itself is broken before retiring the old Mist.","calls":1,"promptHash":"2d991069fdff889a89b8cd203db7f5eb67fcace9d293401c1b5281dc8178cedd"}],[{"day":4,"id":"a","issued":["F"],"inbox":[{"from":"f","card":"H","say":"My records show Spark misses nearly twenty percent of departures, contradicting the paper's claim of perfection. We must audit the timestamps to see if the clock itself is broken before retiring the old Mist."}],"known":["B","F","H","I"],"vote":"B","to":"c","card":"F","move":"3","say":"Since no one forecasts rough crossings, yesterday's mix is irrelevant; we must audit timestamps before draining repair funds for a trial based on unreliable data.","calls":1,"promptHash":"01f2c1ce15cbe54fad2d48c31b4b2a7601e283eaf8b48ebc2d40fe4be27f9be9"},{"day":4,"id":"b","issued":[],"inbox":[],"known":["B","H"],"vote":"B","to":"a","card":"B","move":"3","say":"Mayor, yesterday's panic to retire Mist ignored the engineer's logs proving it hauls heavy cargo best. We must audit timestamps first before funding any shift changes or route adjustments.","calls":2,"promptHash":"127dd04443a51c81d5d8b79ecbe64ed801f2781769217e3390a48db5ea847499"},{"day":4,"id":"c","issued":[],"inbox":[{"from":"a","card":"I","say":"Card I proves our timing rules are identical, so the raw percentages are misleading. We must audit the actual timestamps before draining repair funds for a flawed trial."},{"from":"d","card":"B","say":"The budget allows only one berth, forcing a temporary crossover that drains the pier. We must audit the raw timestamps first to hear if the wood truly drags or if the clock lies about the steel."},{"from":"e","card":"I","say":"Since I paid for Spark's refit, I must verify the clock works before we retire the old boat. Send the raw timestamps for every missed trip so I can audit the timing myself."}],"known":["B","H","I","P","W"],"vote":"B","to":"e","card":"W","move":"3","say":"Card W reveals Mist outperforms Spark in every weather group, yet the trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat.","calls":2,"promptHash":"ec89dc253a987db4026c9ba34f04e3e2bd92a8fe2597276c7f8a24a6d8c1ccf7"},{"day":4,"id":"d","issued":["S"],"inbox":[],"known":["B","H","I","P","S"],"vote":"B","to":"c","card":"B","move":"3","say":"The budget forces a temporary berth that steals money from pier repairs, yet we must audit the raw timestamps first before burning the Mist's soul.","calls":1,"promptHash":"981c84086599d90e42dab14e792b5baf7ba9d039d553a0f15053ea54baf85905"},{"day":4,"id":"e","issued":["S"],"inbox":[{"from":"b","card":"B","say":"Engineer Rue, while Spark wins on time, yesterday's rush ignored your logs showing Mist carries heavy cargo better. We must audit timestamps first before canceling either boat."},{"from":"c","card":"W","say":"Card W shows Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat."}],"known":["B","H","I","S","W"],"vote":"B","to":"c","card":"W","move":"3","say":"Card W proves Mist outperforms Spark in rough water, yet our unrandomized schedules make a fair comparison impossible. I must audit the raw timestamps before we waste money on new berths or retire either boat.","calls":1,"promptHash":"34d7b365f85a987a29f914e0877ce48a695a713c03f86893f707b05516b2cd76"},{"day":4,"id":"f","issued":["F"],"inbox":[],"known":["F","H","P"],"vote":"B","to":"c","card":"P","move":"3","say":"Your log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist.","calls":1,"promptHash":"8dae1354c3f269a50c979691cd7a6cf186680c3cf925f6f66c5fbb6bc5430def"}],[{"day":5,"id":"a","issued":["M"],"inbox":[{"from":"b","card":"B","say":"Mayor, yesterday's panic to retire Mist ignored the engineer's logs proving it hauls heavy cargo best. We must audit timestamps first before funding any shift changes or route adjustments."}],"known":["B","F","H","I","M"],"vote":"B","to":"c","card":"B","move":"3","say":"Since the north pier only commits if we set a rule, I must audit timestamps first to prove whether the timing data is fair before draining funds for a trial.","calls":2,"promptHash":"4247ec48df78681fc8409642af31ef36ef93a144eb16fbd0368d87d0ee039d9e"},{"day":5,"id":"b","issued":["M"],"inbox":[],"known":["B","H","M"],"vote":"B","to":"a","card":"B","move":"3","say":"Yesterday's rush to retire Mist ignored the engineer's logs proving it hauls heavy cargo best; we must audit timestamps first before funding any shift changes or route adjustments.","calls":1,"promptHash":"76574d68ba20844cf4f1e1b970b47b5b885617f2c2357f6f834168393d99a12b"},{"day":5,"id":"c","issued":["L"],"inbox":[{"from":"a","card":"F","say":"Since no one forecasts rough crossings, yesterday's mix is irrelevant; we must audit timestamps before draining repair funds for a trial based on unreliable data."},{"from":"d","card":"B","say":"The budget forces a temporary berth that steals money from pier repairs, yet we must audit the raw timestamps first before burning the Mist's soul."},{"from":"e","card":"W","say":"Card W proves Mist outperforms Spark in rough water, yet our unrandomized schedules make a fair comparison impossible. I must audit the raw timestamps before we waste money on new berths or retire either boat."},{"from":"f","card":"P","say":"Your log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist."}],"known":["B","F","H","I","L","P","W"],"vote":"B","to":"e","card":"L","move":"3","say":"Card L reveals our log only marks arrivals as late or on time, hiding whether delays are minor or severe. We cannot retire Mist until we fix this blind spot in our records.","calls":1,"promptHash":"5dd1bded5ea205ac5eea0396003d95554afc76197e29ac336af316994382323f"},{"day":5,"id":"d","issued":[],"inbox":[],"known":["B","H","I","P","S"],"vote":"B","to":"c","card":"B","move":"3","say":"The budget steals from the pier to build a temporary berth, yet we must audit the raw timestamps first before burning the Mist's soul.","calls":1,"promptHash":"800e4d5e7fc11e38bf779fb6de3f7939840d4a80d05aa10aa212ea7f1b0af624"},{"day":5,"id":"e","issued":["L"],"inbox":[{"from":"c","card":"W","say":"Card W reveals Mist outperforms Spark in every weather group, yet the trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat."}],"known":["B","H","I","L","S","W"],"vote":"B","to":"c","card":"W","move":"3","say":"Since Mist beats Spark in every weather group, my money on the refit was a mistake if we retire her now. We must audit the raw timestamps before comparing these unrandomized schedules.","calls":1,"promptHash":"d91ce53226f73e8a3d3fcd62d428e61eebaf035916711cbdcb9b8207646be0ef"},{"day":5,"id":"f","issued":[],"inbox":[],"known":["F","H","P"],"vote":"B","to":"d","card":"F","move":"3","say":"Since no one can forecast winter roughness, we cannot predict which boat handles the worst storms. We must audit the clocks before retiring the old Mist or blaming the skipper for a broken timer.","calls":1,"promptHash":"ccf6d841c43031b4e8efa114f160f2ab0cf4a462566124927abbcbde4fedbc94"}],[{"day":6,"id":"a","issued":[],"inbox":[{"from":"b","card":"B","say":"Yesterday's rush to retire Mist ignored the engineer's logs proving it hauls heavy cargo best; we must audit timestamps first before funding any shift changes or route adjustments."}],"known":["B","F","H","I","M"],"vote":"B","to":"c","card":"F","move":"3","say":"Since no one can forecast rough crossings, yesterday's mix is irrelevant; we must audit timestamps before draining repair funds for a trial based on unreliable data.","calls":4,"promptHash":"d5a848fdceca961b47ce7d37550036900137b222bac1342391d31adb79a8423f"},{"day":6,"id":"b","issued":["T"],"inbox":[],"known":["B","H","M","T"],"vote":"B","to":"e","card":"B","move":"3","say":"Since the engineer confirmed the pier needs repairs, we cannot afford the temporary berth cost; please prioritize a strict timestamp audit before we shift any schedules or retire either boat.","calls":1,"promptHash":"db5d9d2a5d6b0f9d2ed0d1eaaa87463b9806d2971b847c31a78ee8896f482c10"},{"day":6,"id":"c","issued":["T"],"inbox":[{"from":"a","card":"B","say":"Since the north pier only commits if we set a rule, I must audit timestamps first to prove whether the timing data is fair before draining funds for a trial."},{"from":"d","card":"B","say":"The budget steals from the pier to build a temporary berth, yet we must audit the raw timestamps first before burning the Mist's soul."},{"from":"e","card":"W","say":"Since Mist beats Spark in every weather group, my money on the refit was a mistake if we retire her now. We must audit the raw timestamps before comparing these unrandomized schedules."}],"known":["B","F","H","I","L","P","T","W"],"vote":"B","to":"a","card":"F","move":"3","say":"Without a reliable forecast for rough crossings, we cannot fairly compare the boats across seasons. We must audit the raw timestamps first to see if our current data hides the true performance difference before spending a single coin.","calls":1,"promptHash":"fddb88b0f94915b404efda518b71649c95aa3ff7977a4041ed80f2b76bf2a552"},{"day":6,"id":"d","issued":["R"],"inbox":[{"from":"f","card":"F","say":"Since no one can forecast winter roughness, we cannot predict which boat handles the worst storms. We must audit the clocks before retiring the old Mist or blaming the skipper for a broken timer."}],"known":["B","F","H","I","P","R","S"],"vote":"B","to":"c","card":"F","move":"3","say":"Without a forecast for winter's roughness, today's numbers are just a calm day's shadow; we must audit the raw timestamps before burning the Mist's soul on a broken timer.","calls":1,"promptHash":"f54667ed5c9754845e4eb7242582610b2e1f1b9175655b16893da05ec04fa4ce"},{"day":6,"id":"e","issued":[],"inbox":[{"from":"c","card":"L","say":"Card L reveals our log only marks arrivals as late or on time, hiding whether delays are minor or severe. We cannot retire Mist until we fix this blind spot in our records."}],"known":["B","H","I","L","S","W"],"vote":"B","to":"c","card":"L","move":"3","say":"Our ledger only marks late or on time, hiding whether delays are minor or severe. We cannot retire Mist until we fix this blind spot in our records.","calls":1,"promptHash":"0c25b25aa24b4d32d14dc72bb7af6c49b9ace410f84b66c8672f65bb309f381c"},{"day":6,"id":"f","issued":["R"],"inbox":[],"known":["F","H","P","R"],"vote":"B","to":"a","card":"P","move":"3","say":"Mayor, the log counts trips not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist.","calls":2,"promptHash":"ad0aa223e681b3b1ce575591c548c2d65356796a7d088a4063590c6ea21421c4"}],[{"day":7,"id":"a","issued":["V"],"inbox":[{"from":"c","card":"F","say":"Without a reliable forecast for rough crossings, we cannot fairly compare the boats across seasons. We must audit the raw timestamps first to see if our current data hides the true performance difference before spending a single coin."},{"from":"f","card":"P","say":"Mayor, the log counts trips not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist."}],"known":["B","F","H","I","M","P","V"],"vote":"B","to":"c","card":"F","move":"3","say":"Without a reliable forecast for rough crossings, yesterday's mix hides the true performance difference, so we must audit timestamps before draining repair funds for a trial.","calls":1,"promptHash":"57012344fede491ba66f48fe92a9da2e950d4cd66c38990678d0f1a4ec035b23"},{"day":7,"id":"b","issued":["V"],"inbox":[],"known":["B","H","M","T","V"],"vote":"B","to":"d","card":"B","move":"3","say":"Until the engineer logs prove the old ferry handles heavy cargo better than the new one, we cannot justify retiring either boat or spending repair funds on a trial.","calls":1,"promptHash":"881cafd1023829ac3e322e949ac22259669e752ce6437ab9502f12ed21258f9d"},{"day":7,"id":"c","issued":["V"],"inbox":[{"from":"a","card":"F","say":"Since no one can forecast rough crossings, yesterday's mix is irrelevant; we must audit timestamps before draining repair funds for a trial based on unreliable data."},{"from":"d","card":"F","say":"Without a forecast for winter's roughness, today's numbers are just a calm day's shadow; we must audit the raw timestamps before burning the Mist's soul on a broken timer."},{"from":"e","card":"L","say":"Our ledger only marks late or on time, hiding whether delays are minor or severe. We cannot retire Mist until we fix this blind spot in our records."}],"known":["B","F","H","I","L","P","T","V","W"],"vote":"B","to":"e","card":"L","move":"3","say":"Our ledger only marks late or on time, hiding whether delays are minor or severe. We cannot retire Mist until we fix this blind spot in our records.","calls":1,"promptHash":"9e987df53e0f69e905736d1318bfc69813c998f83b300506ae23fdbbbfb146df"},{"day":7,"id":"d","issued":["V"],"inbox":[],"known":["B","F","H","I","P","R","S","V"],"vote":"B","to":"b","card":"S","move":"3","say":"Since the dispatcher assigned these specific boats to fixed routes rather than rotating them, comparing their times now is like judging a runner by a head start; we must audit the timestamps first to see if the gap is real or rigged.","calls":2,"promptHash":"bc21134ed9a83e43cac3bf856f039d241117cb0fad9a9f142c264a1221d33baf"},{"day":7,"id":"e","issued":["V"],"inbox":[{"from":"b","card":"B","say":"Since the engineer confirmed the pier needs repairs, we cannot afford the temporary berth cost; please prioritize a strict timestamp audit before we shift any schedules or retire either boat."}],"known":["B","H","I","L","S","V","W"],"vote":"B","to":"a","card":"L","move":"3","say":"Our ledger blindly marks every delay as late, hiding whether Mist's failures are minor or severe. We must audit the raw timestamps before retiring her.","calls":1,"promptHash":"52fb7c555bba1d3b3bf8ab95dd9b533cf97d85fa61c1cabd04099f980e57356c"},{"day":7,"id":"f","issued":["V"],"inbox":[],"known":["F","H","P","R","V"],"vote":"B","to":"c","card":"P","move":"3","say":"Since the log only tracks empty vessel arrivals, we cannot yet know if late ferries actually strand people; please audit every passenger timestamp immediately to prove the clock is broken before we retire the old Mist.","calls":1,"promptHash":"c4c1f854f03ba807a6803e48435cf5274712f58153a78898aeb511803e91667d"}]],"open":[[{"day":1,"id":"a","issued":["H"],"inbox":[],"known":["H"],"vote":"B","to":"c","card":"H","move":"3","say":"The paper's headline lies; my records show Spark is merely slightly better than the unreliable Mist. We must audit timestamps before spending a dime on shifting crews.","calls":1,"promptHash":"d19e2a03a5dd04d6f7ba4f83503547cbfd764db4dc82d5899917467fb4a813f8"},{"day":1,"id":"b","issued":["H"],"inbox":[],"known":["H"],"vote":"B","to":"e","card":"H","move":"3","say":"My front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat.","calls":1,"promptHash":"92075e8f6b054d27e3952a02109969e4e122a21f7967a8a887e1934c7bb49cef"},{"day":1,"id":"c","issued":["H","I"],"inbox":[],"known":["H","I"],"vote":"B","to":"a","card":"I","move":"3","say":"Though the paper claims Spark is superior, Card I proves they share identical piers and clocks. We must audit timestamps side-by-side before retiring Mist.","calls":1,"promptHash":"6cb75b9228f97e6bfcf00c7e1a38eda01915ecdbd436145370bb14f37e8ef24f"},{"day":1,"id":"d","issued":["H","I"],"inbox":[],"known":["H","I"],"vote":"B","to":"c","card":"I","move":"3","say":"The clock shows Spark hits the dock, but the same water and wind test both boats. I need the raw timestamps to see if the old Mist is truly slow or just reading time differently.","calls":2,"promptHash":"8b8c995e6facb2f9e3fc14d85ba22a061a2a2572ed2cfa228a01e1f2b1fad6e6"},{"day":1,"id":"e","issued":["H"],"inbox":[],"known":["H"],"vote":"B","to":"c","card":"H","move":"3","say":"The headline ignores that Spark missed forty trips while Mist failed less than one third. Before we retire either boat, I need to see the exact times of those failures to find the real problem.","calls":1,"promptHash":"2a476c7d0c439ec8a57ec57c40193a59097874a788a52aa8d8497b115d160666"},{"day":1,"id":"f","issued":["H"],"inbox":[],"known":["H"],"vote":"B","to":"c","card":"H","move":"3","say":"The paper claims Spark is perfect, yet my records show it misses nearly twenty percent of departures. Before we retire the old Mist, we must audit every timestamp to see if the clock itself is broken.","calls":1,"promptHash":"cc3172e7a6e6e2bed60c5f7983fa28a0a9976e3470fe61d7118d9e5c064b8329"}],[{"day":2,"id":"a","issued":["B"],"inbox":[{"from":"c","card":"I","say":"Though the paper claims Spark is superior, Card I proves they share identical piers and clocks. We must audit timestamps side-by-side before retiring Mist."}],"known":["B","H","I"],"vote":"B","to":"c","card":"B","move":"3","say":"Card B reveals we can test a crossover trial without buying new berths, but only by cutting pier repair funds. We must audit timestamps first before draining resources from essential infrastructure.","calls":1,"promptHash":"914acedeeca6bcd9e39114c4c1c0bb677b026fa78ac0801e0f3eab4f3a42e6ba"},{"day":2,"id":"b","issued":["B"],"inbox":[],"known":["B","H"],"vote":"B","to":"d","card":"B","move":"3","say":"Sol, my front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat.","calls":1,"promptHash":"87b1b97b61ac36caa0337202bd78e1170ad90c5ffa3cda6add45afdd874e2ae2"},{"day":2,"id":"c","issued":[],"inbox":[{"from":"a","card":"H","say":"The paper's headline lies; my records show Spark is merely slightly better than the unreliable Mist. We must audit timestamps before spending a dime on shifting crews."},{"from":"d","card":"I","say":"The clock shows Spark hits the dock, but the same water and wind test both boats. I need the raw timestamps to see if the old Mist is truly slow or just reading time differently."},{"from":"e","card":"H","say":"The headline ignores that Spark missed forty trips while Mist failed less than one third. Before we retire either boat, I need to see the exact times of those failures to find the real problem."},{"from":"f","card":"H","say":"The paper claims Spark is perfect, yet my records show it misses nearly twenty percent of departures. Before we retire the old Mist, we must audit every timestamp to see if the clock itself is broken."}],"known":["H","I"],"vote":"B","to":"e","card":"I","move":"3","say":"Rue, Card I confirms both vessels face identical weather and use the same clock. We must audit the raw timestamps to see if the clock itself is broken before we retire either boat.","calls":1,"promptHash":"30b7a0a6312ccb9ae241d7eb54be2f4ed44cba0a4366e27149bee5dbfc4b30aa"},{"day":2,"id":"d","issued":["P"],"inbox":[],"known":["H","I","P"],"vote":"B","to":"c","card":"I","move":"3","say":"The clock treats the old wood and the new steel identically, yet the water feels different to each hull. I must hear the raw timestamps before we burn the Mist's soul.","calls":1,"promptHash":"0c0c53eeaef3aa8f927a3be96909b97012a6b2febc28283f8f3697c00800889a"},{"day":2,"id":"e","issued":["B"],"inbox":[{"from":"b","card":"H","say":"My front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat."}],"known":["B","H"],"vote":"B","to":"c","card":"B","move":"3","say":"Since I paid for Spark's refit, I must verify if that investment actually improved reliability before we waste money on temporary berths. Send the raw timestamp logs for every missed trip so I can see the exact cause.","calls":1,"promptHash":"d0db41ec1e16e41a74dd7a1a3ccc8a385544e554edab795189b5ff7d7992cac2"},{"day":2,"id":"f","issued":["P"],"inbox":[],"known":["H","P"],"vote":"B","to":"c","card":"P","move":"3","say":"The log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist.","calls":1,"promptHash":"be88f218a350d37648d721f09ff3e08627643d6c7a706334dff37b0fa6fdd2c6"}],[{"day":3,"id":"a","issued":["W"],"inbox":[],"known":["B","H","I","W"],"vote":"B","to":"c","card":"W","move":"3","say":"Card W shows Mist outperforms Spark in every weather condition, yet your records do not explain why the same boats flip performance so drastically across conditions.","calls":1,"promptHash":"f3b8da37384d858f17d43e5bc7dfcf326cb4a3413013d60c0102442148e1aede"},{"day":3,"id":"b","issued":["W"],"inbox":[],"known":["B","H","W"],"vote":"B","to":"e","card":"W","move":"3","say":"Your data shows Mist outperforms Spark in every weather condition, yet our rush to cancel her ignores how those specific routes skew the comparison.","calls":2,"promptHash":"7e8e19a40109fcf7260eb08239d4ff75166510005dbfdb3e02f4dd884a123fda"},{"day":3,"id":"c","issued":["W"],"inbox":[{"from":"a","card":"B","say":"Card B reveals we can test a crossover trial without buying new berths, but only by cutting pier repair funds. We must audit timestamps first before draining resources from essential infrastructure."},{"from":"d","card":"I","say":"The clock treats the old wood and the new steel identically, yet the water feels different to each hull. I must hear the raw timestamps before we burn the Mist's soul."},{"from":"e","card":"B","say":"Since I paid for Spark's refit, I must verify if that investment actually improved reliability before we waste money on temporary berths. Send the raw timestamp logs for every missed trip so I can see the exact cause."},{"from":"f","card":"P","say":"The log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist."}],"known":["B","H","I","P","W"],"vote":"B","to":"e","card":"W","move":"3","say":"Card W shows Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat.","calls":1,"promptHash":"3c6995bcba04e885e1aa5f5be1185cdc511ccf04950e09d950b4addea5983cb3"},{"day":3,"id":"d","issued":["W"],"inbox":[{"from":"b","card":"B","say":"Sol, my front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat."}],"known":["B","H","I","P","W"],"vote":"B","to":"c","card":"W","move":"3","say":"The wood sings differently than steel in the storm; your clock hides the truth. Send me the raw timestamps so I can hear where the real delay lives before we cut any throat.","calls":2,"promptHash":"06c9403fd88d5cacf55e28cadfaf21427380c7a77bbc3726d600b58b4800e90b"},{"day":3,"id":"e","issued":["W"],"inbox":[{"from":"c","card":"I","say":"Rue, Card I confirms both vessels face identical weather and use the same clock. We must audit the raw timestamps to see if the clock itself is broken before we retire either boat."}],"known":["B","H","I","W"],"vote":"B","to":"c","card":"W","move":"3","say":"Your weather data shows Mist outperforms Spark in storms, but unrandomized trips hide the true cause. I need the raw logs to see if our shared clock is broken before we retire either vessel.","calls":1,"promptHash":"0bea357a0416c860878e45022b022b8ed990df9a5a1b94fef9cdde298f9a7e98"},{"day":3,"id":"f","issued":["W"],"inbox":[],"known":["H","P","W"],"vote":"B","to":"a","card":"P","move":"3","say":"The log counts empty vessels, not stranded people. Since the bus waits for the ferry, a late departure still costs passengers time. We must audit the clocks before retiring the old boat.","calls":1,"promptHash":"81f535d9105f295f2503f6de8e11409ec85165a248daf49de99ece713f7664b7"}],[{"day":4,"id":"a","issued":["F"],"inbox":[{"from":"f","card":"P","say":"The log counts empty vessels, not stranded people. Since the bus waits for the ferry, a late departure still costs passengers time. We must audit the clocks before retiring the old boat."}],"known":["B","F","H","I","P","W"],"vote":"B","to":"c","card":"W","move":"3","say":"Card W shows Mist actually outperforms Spark in every weather condition, yet your logs fail to explain this drastic flip. We cannot retire the old boat until we understand why performance reverses so completely.","calls":1,"promptHash":"4de2a1ee4f954a157634b0228dfc1892a7354e293d6def3765370b1118179f83"},{"day":4,"id":"b","issued":[],"inbox":[],"known":["B","H","W"],"vote":"B","to":"a","card":"W","move":"2","say":"Mist outperforms Spark in every weather condition, proving our rush to cancel her ignores how specific routes skew the comparison. We must weigh the routes before funding any new schedule.","calls":1,"promptHash":"27f1bd71b04cd6a97db39976077efa2c732a107d03fac2b4d13c49e2cdbd1995"},{"day":4,"id":"c","issued":[],"inbox":[{"from":"a","card":"W","say":"Card W shows Mist outperforms Spark in every weather condition, yet your records do not explain why the same boats flip performance so drastically across conditions."},{"from":"d","card":"W","say":"The wood sings differently than steel in the storm; your clock hides the truth. Send me the raw timestamps so I can hear where the real delay lives before we cut any throat."},{"from":"e","card":"W","say":"Your weather data shows Mist outperforms Spark in storms, but unrandomized trips hide the true cause. I need the raw logs to see if our shared clock is broken before we retire either vessel."}],"known":["B","H","I","P","W"],"vote":"B","to":"e","card":"W","move":"3","say":"Card W reveals Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat.","calls":1,"promptHash":"ba4048f6d2f60b76f4a5832d9fdfd81310e66eeffe93922616bf2d493f2a8146"},{"day":4,"id":"d","issued":["S"],"inbox":[],"known":["B","H","I","P","S","W"],"vote":"B","to":"c","card":"W","move":"3","say":"Your clock counts trips, not the wood's struggle in the storm; I need the raw timestamps to hear where the rough water truly delays the old hull before we retire her.","calls":4,"promptHash":"448461c22053581a99778c3ac81fe4399713741d3217a4980c83ff6d8655cb5c"},{"day":4,"id":"e","issued":["S"],"inbox":[{"from":"b","card":"W","say":"Your data shows Mist outperforms Spark in every weather condition, yet our rush to cancel her ignores how those specific routes skew the comparison."},{"from":"c","card":"W","say":"Card W shows Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat."}],"known":["B","H","I","S","W"],"vote":"B","to":"c","card":"W","move":"3","say":"Your weather split proves Mist handles storms better than Spark, yet unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before we retire either vessel based on flawed shifts.","calls":1,"promptHash":"adc9ca3f383b45d0837ddfa1c40e4c60b480386706026b33dfab848cda390662"},{"day":4,"id":"f","issued":["F"],"inbox":[],"known":["F","H","P","W"],"vote":"B","to":"a","card":"W","move":"3","say":"The data shows Mist outperforms Spark in every weather condition, contradicting the idea that Spark is simply more reliable overall. We must audit the broken clocks before retiring the older boat based on flawed averages.","calls":1,"promptHash":"198a3e8550798190c53ba7f7edb5eaa9035d9dab025ff715ca25006ddf970bee"}],[{"day":5,"id":"a","issued":["M"],"inbox":[{"from":"b","card":"W","say":"Mist outperforms Spark in every weather condition, proving our rush to cancel her ignores how specific routes skew the comparison. We must weigh the routes before funding any new schedule."},{"from":"f","card":"W","say":"The data shows Mist outperforms Spark in every weather condition, contradicting the idea that Spark is simply more reliable overall. We must audit the broken clocks before retiring the older boat based on flawed averages."}],"known":["B","F","H","I","M","P","W"],"vote":"B","to":"b","card":"W","move":"3","say":"Card W reveals Mist outperforms Spark in every weather condition, proving our rush to cancel her ignores how specific routes skew the comparison.","calls":2,"promptHash":"fa9cf6f9766a555ff949c3f353976a29cf06cd1b7c481e3ffe56c81039a118d8"},{"day":5,"id":"b","issued":["M"],"inbox":[],"known":["B","H","M","W"],"vote":"B","to":"d","card":"W","move":"2","say":"Your logs show Mist outperforms Spark in every single weather condition, which means our rush to cancel her ignores how specific routes skew the comparison.","calls":1,"promptHash":"c677a895b68ad3a78609f24c7fd987518041b93555e7d536910da034b266bf7d"},{"day":5,"id":"c","issued":["L"],"inbox":[{"from":"a","card":"W","say":"Card W shows Mist actually outperforms Spark in every weather condition, yet your logs fail to explain this drastic flip. We cannot retire the old boat until we understand why performance reverses so completely."},{"from":"d","card":"W","say":"Your clock counts trips, not the wood's struggle in the storm; I need the raw timestamps to hear where the rough water truly delays the old hull before we retire her."},{"from":"e","card":"W","say":"Your weather split proves Mist handles storms better than Spark, yet unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before we retire either vessel based on flawed shifts."}],"known":["B","H","I","L","P","W"],"vote":"B","to":"e","card":"W","move":"3","say":"Card W proves Mist outperforms Spark in every weather group, yet unassigned routes ruin the comparison. We must audit timestamps before comparing apples to oranges or retiring either vessel based on flawed shifts.","calls":1,"promptHash":"fc7319c1f483b30d76a1258a6a9d359cb78ff2a93a11e5a3884e57ff34964410"},{"day":5,"id":"d","issued":[],"inbox":[],"known":["B","H","I","P","S","W"],"vote":"B","to":"c","card":"W","move":"3","say":"The old hull fights the rough water harder than the steel one; your clock hides this struggle by grouping all storms together. I need the raw timestamps to hear exactly where the wood breaks before we retire her.","calls":1,"promptHash":"1825b104b02710638a24fe54468600fc88151063acef4dac2a1f5b4121b3c38a"},{"day":5,"id":"e","issued":["L"],"inbox":[{"from":"c","card":"W","say":"Card W reveals Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat."}],"known":["B","H","I","L","S","W"],"vote":"B","to":"c","card":"W","move":"3","say":"Your weather split shows Mist handles storms better, yet unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before retiring either vessel based on flawed shifts.","calls":1,"promptHash":"0f0a078157c61ff78944f2aad27a9dfa7d51f18d79dc8e764464fc06bbbec549"},{"day":5,"id":"f","issued":[],"inbox":[],"known":["F","H","P","W"],"vote":"B","to":"c","card":"W","move":"3","say":"My logs show Mist beats Spark in both calm and rough water, proving the overall average hides a broken timing mechanism. Please audit the timestamps before we retire the boat that actually helps us reach shore.","calls":1,"promptHash":"d279a1dab1090a846b8fb79c1434535fe2c490d81719b6d8a7bf2c37109fb609"}],[{"day":6,"id":"a","issued":[],"inbox":[],"known":["B","F","H","I","M","P","W"],"vote":"B","to":"c","card":"F","move":"2","say":"Since we lack reliable forecasts for rough crossings, cancelling Mist now risks failing during storms. We must first weigh the routes to see if performance gaps are real.","calls":1,"promptHash":"a327fdeeefcccbc95e2a90ee45246c11d0fc39882f1b88d46d31a0836112d91a"},{"day":6,"id":"b","issued":["T"],"inbox":[{"from":"a","card":"W","say":"Card W reveals Mist outperforms Spark in every weather condition, proving our rush to cancel her ignores how specific routes skew the comparison."}],"known":["B","H","M","T","W"],"vote":"B","to":"a","card":"W","move":"2","say":"Your logs prove Mist outperforms Spark in every weather condition, exposing how our rush to cancel her ignores how specific routes skew the comparison.","calls":1,"promptHash":"9ea25bc4f8c8ee7fa78156e54a182efe27a38c38e1a9e78c45e4895246375e97"},{"day":6,"id":"c","issued":["T"],"inbox":[{"from":"d","card":"W","say":"The old hull fights the rough water harder than the steel one; your clock hides this struggle by grouping all storms together. I need the raw timestamps to hear exactly where the wood breaks before we retire her."},{"from":"e","card":"W","say":"Your weather split shows Mist handles storms better, yet unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before retiring either vessel based on flawed shifts."},{"from":"f","card":"W","say":"My logs show Mist beats Spark in both calm and rough water, proving the overall average hides a broken timing mechanism. Please audit the timestamps before we retire the boat that actually helps us reach shore."}],"known":["B","H","I","L","P","T","W"],"vote":"B","to":"e","card":"L","move":"3","say":"The ledger only marks arrivals as on time or late, hiding small delays. Without raw timestamps, we cannot audit the clock before comparing these boats.","calls":1,"promptHash":"fbc8c7b803586712a24d9f94e0a89824be63b0f67d55904d4e5774f053bbb760"},{"day":6,"id":"d","issued":["R"],"inbox":[{"from":"b","card":"W","say":"Your logs show Mist outperforms Spark in every single weather condition, which means our rush to cancel her ignores how specific routes skew the comparison."}],"known":["B","H","I","P","R","S","W"],"vote":"B","to":"c","card":"W","move":"3","say":"Raw timestamps reveal where the old wood truly struggles against the storm, not just a smooth summary of trips. Send me the exact times before we decide the hull's fate.","calls":1,"promptHash":"5c08622486e3fb8ad74d5a644eaccf0822f643f7d3858906935bed29c8181e8d"},{"day":6,"id":"e","issued":[],"inbox":[{"from":"c","card":"W","say":"Card W proves Mist outperforms Spark in every weather group, yet unassigned routes ruin the comparison. We must audit timestamps before comparing apples to oranges or retiring either vessel based on flawed shifts."}],"known":["B","H","I","L","S","W"],"vote":"B","to":"c","card":"W","move":"3","say":"Your weather data shows Mist outperforms Spark in storms, but unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before retiring either vessel.","calls":1,"promptHash":"cfe23d61553eda2e9a458ab949b01c0c6287706d38705801ebfaf07485180b9e"},{"day":6,"id":"f","issued":["R"],"inbox":[],"known":["F","H","P","R","W"],"vote":"B","to":"a","card":"W","move":"3","say":"My logs reveal Mist outperforms Spark in both calm and rough waters, proving the overall average hides a broken timing mechanism. We must audit the timestamps before retiring the boat that actually helps us reach shore.","calls":3,"promptHash":"ea899efb94d8f63bacf40e4c927cb68ad042e718eaa6b95546559443502b72b7"}],[{"day":7,"id":"a","issued":["V"],"inbox":[{"from":"b","card":"W","say":"Your logs prove Mist outperforms Spark in every weather condition, exposing how our rush to cancel her ignores how specific routes skew the comparison."},{"from":"f","card":"W","say":"My logs reveal Mist outperforms Spark in both calm and rough waters, proving the overall average hides a broken timing mechanism. We must audit the timestamps before retiring the boat that actually helps us reach shore."}],"known":["B","F","H","I","M","P","V","W"],"vote":"B","to":"c","card":"W","move":"2","say":"My logs show Mist outperforms Spark in every weather condition, proving our rush to cancel her ignores how specific routes skew the comparison.","calls":2,"promptHash":"6bcb1694d7ce077be53972662b93c061919246cd6e4faf4ea18363b2311f7b6f"},{"day":7,"id":"b","issued":["V"],"inbox":[],"known":["B","H","M","T","V","W"],"vote":"B","to":"a","card":"H","move":"2","say":"Mayor, your data shows Spark is generally more punctual, yet our rush to cancel Mist ignores that she dominates in the rough weather commuters actually face; we must weigh the route conditions before making a permanent decision.","calls":1,"promptHash":"a24516d8e62cfa654daaa93d42e3365d26a1a1829b74be0c9430d1114cfc3ce5"},{"day":7,"id":"c","issued":["V"],"inbox":[{"from":"a","card":"F","say":"Since we lack reliable forecasts for rough crossings, cancelling Mist now risks failing during storms. We must first weigh the routes to see if performance gaps are real."},{"from":"d","card":"W","say":"Raw timestamps reveal where the old wood truly struggles against the storm, not just a smooth summary of trips. Send me the exact times before we decide the hull's fate."},{"from":"e","card":"W","say":"Your weather data shows Mist outperforms Spark in storms, but unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before retiring either vessel."}],"known":["B","F","H","I","L","P","T","V","W"],"vote":"B","to":"e","card":"W","move":"3","say":"Raw logs show Mist outperforms Spark in storms, yet unassigned routes ruin this comparison; we must audit timestamps before retiring either vessel based on flawed shifts.","calls":1,"promptHash":"bcf9f71de257218cda7a4a1fe7dd6949724f7b0779473eb5a135ce3becfe6f4b"},{"day":7,"id":"d","issued":["V"],"inbox":[],"known":["B","H","I","P","R","S","V","W"],"vote":"B","to":"c","card":"W","move":"3","say":"The rough water charts show the old wood failing while the steel one slips; I must hear the exact storm timestamps before we cut a lifeboat's throat.","calls":1,"promptHash":"aa9833f76b97265372cd9d0eb7163d1f0e0e37aae59fe5bce0db84453213c718"},{"day":7,"id":"e","issued":["V"],"inbox":[{"from":"c","card":"L","say":"The ledger only marks arrivals as on time or late, hiding small delays. Without raw timestamps, we cannot audit the clock before comparing these boats."}],"known":["B","H","I","L","S","V","W"],"vote":"B","to":"a","card":"H","move":"3","say":"While Spark wins the overall count, that ledger hides small delays versus severe ones, so I cannot trust these averages to retire either boat without raw timestamps.","calls":1,"promptHash":"4bedfc8e3912946204964a347123bf7ebd2dd49d51573480533e232762d956a0"},{"day":7,"id":"f","issued":["V"],"inbox":[],"known":["F","H","P","R","V","W"],"vote":"B","to":"a","card":"W","move":"3","say":"My logs show Mist outperforms Spark in both calm and rough waters, proving the overall average hides a broken timing mechanism; we must audit the timestamps before retiring the boat that actually helps us reach shore.","calls":1,"promptHash":"85f490f35fa39aa1ded24d68e7b8a971de4f8fbff8845194dcfc9c423eabbb4c"}]]},"meta":{"model":"Qwen3.5-9B-4bit · mlx-lm 0.32.2","engine":"tinytroupe","version":"0.9.0","seed":17,"prompt":"letters-1.0","usage":{"calls":91,"input":65301,"output":6470,"usdEstimate":0.0},"distinct":72,"delivery":"next-morning","revision":"8b2b98c00a6b4d291155e4890773ca8f769aee53","engineRevision":"8449140d1fef6be67660baff49eb4f68dead0782","runtime":{"mlx":"0.33.0","transformers":"5.27.1"}}},"notes":{},"hash":"8c6e52576e6ba51f3a30d499e0f5691ab5783cd00a656a410506ee2c64d38c79"}</script>
+<script>// ClaimTown's harbor. The entire illustration is built from rectangles and polygons.
+// Coordinates are in logical pixels. No fonts, map tiles or sprite sheets are fetched.
+const TownArt = (() => {
+  const W = 496,
+    H = 302,
+    P = ["#e16545", "#5185bc", "#9372bf", "#2e9d88", "#d58a37", "#d3698e"];
+  const bases = [
+    [247, 103],
+    [78, 101],
+    [415, 101],
+    [73, 218],
+    [240, 220],
+    [414, 218],
+  ];
+  const ids = "abcdef";
+  const ink = "#32394a",
+    light = "#fff3cb",
+    dark = "#323b48";
+  const skins = [
+    "#dc9673",
+    "#f3ba75",
+    "#f0bc8f",
+    "#a46a52",
+    "#f5c191",
+    "#cc8660",
+  ];
+  const hair = [
+    "#694239",
+    "#4d4056",
+    "#333652",
+    "#44313b",
+    "#75412e",
+    "#352f43",
+  ];
+  let g,
+    seed = 35;
+  function rnd(n) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return Math.floor((n * seed) / 4294967296);
+  }
+  function r(x, y, w, h, c) {
+    g.fillStyle = c;
+    g.fillRect(Math.round(x), Math.round(y), w, h);
+  }
+  function hline(x, y, w, c) {
+    r(x, y, w, 1, c);
+  }
+  function dot(x, y, c) {
+    r(x, y, 1, 1, c);
+  }
+  function box(x, y, w, h, c, edge = ink) {
+    r(x, y, w, h, edge);
+    r(x + 1, y + 1, w - 2, h - 2, c);
+  }
+  function oval(x, y, a, b, c) {
+    for (let k = -b; k <= b; k++) {
+      const w = Math.round(
+        a * Math.sqrt(1 - (k * k) / ((b + 0.45) * (b + 0.45))),
+      );
+      r(x - w, y + k, w * 2 + 1, 1, c);
+    }
+  }
+  function bush(x, y, s) {
+    const q = ["#347e63", "#508d58", "#2c7869"][rnd(3)];
+    oval(x, y, s, Math.ceil(s * 0.6), "#346950");
+    oval(x, y - 2, s - 1, Math.ceil(s * 0.6), q);
+    oval(x - 1, y - 3, s - 2, Math.ceil(s * 0.46), "#74ad59");
+    r(x - s + 2, y - 5, 3, 2, "#aacb62");
+  }
+  function pine(x, y, scale = 1) {
+    g.save();
+    g.translate(x | 0, y | 0);
+    g.scale(scale, scale);
+    oval(3, 0, 9, 3, "#72a667");
+    r(-2, -12, 5, 13, "#544137");
+    r(-1, -12, 2, 12, "#916646");
+    for (let k = 0; k < 3; k++) {
+      let base = -5 - k * 7,
+        a = 11 - 2 * k;
+      for (let t = 0; t < a + 5; t++) {
+        let s = Math.max(0, a - Math.floor((t * (a + 1)) / (a + 5)));
+        r(
+          -s,
+          base - t,
+          s * 2 + 1,
+          1,
+          t < 2 ? "#276454" : k === 2 ? "#357e61" : "#38815a",
+        );
+        if (s > 1 && t >= 2)
+          r(
+            1 - s,
+            base - t,
+            s + (t % 4 == 0 ? 2 : 0),
+            1,
+            k === 2 ? "#75af60" : "#599c54",
+          );
+        if (s > 2 && t > 3 && t % 3 === 0) r(2 - s, base - t, 2, 2, "#a2c369");
+      }
+    }
+    g.restore();
+  }
+  function tree(x, y, autumn = false) {
+    let sh = autumn
+      ? ["#905440", "#c07543", "#eaa24c", "#fbd06b"]
+      : ["#285f51", "#3a8559", "#73ae52", "#a9cb60"];
+    oval(x + 3, y, 12, 4, "#679b60");
+    r(x - 2, y - 16, 5, 17, "#624939");
+    r(x - 1, y - 13, 2, 12, "#ac7747");
+    for (const [dx, dy, sz] of [
+      [1, -15, 11],
+      [7, -15, 7],
+      [-7, -16, 7],
+      [1, -22, 9],
+    ]) {
+      oval(x + dx, y + dy, sz, sz - 1, sh[0]);
+      oval(x + dx, y + dy - 2, sz - 1, sz - 2, sh[1]);
+      oval(x + dx - 2, y + dy - 4, sz - 3, sz - 4, sh[2]);
+      r(x + dx - sz + 3, y + dy - 6, 3, 2, sh[3]);
+    }
+    for (let a = 0; a < 13; a++)
+      r(x - 9 + rnd(18), y - 23 + rnd(11), 2, 1, sh[rnd(3) + 1]);
+  }
+  function fence(x, y, n) {
+    box(x, y - 7, n * 8, 4, "#e1b981", "#997451");
+    for (let i = 0; i <= n; i++) {
+      let t = x + i * 8;
+      r(t, y - 10, 4, 11, "#775340");
+      r(t + 1, y - 10, 2, 9, "#e8be83");
+      r(t, y - 10, 3, 2, "#ffdfa1");
+    }
+  }
+  function lamp(x, y) {
+    oval(x + 2, y, 4, 1, "#a99262");
+    r(x - 1, y - 15, 3, 16, ink);
+    r(x - 2, y - 1, 5, 2, ink);
+    r(x, y - 12, 1, 9, "#767367");
+    box(x - 3, y - 19, 7, 8, "#ffd369");
+    r(x - 4, y - 19, 9, 2, ink);
+    r(x - 2, y - 21, 5, 2, ink);
+    r(x - 1, y - 17, 2, 5, light);
+  }
+  function windowpane(x, y, w = 9, h = 12) {
+    r(x, y, w, h, "#8b6550");
+    box(x, y, w, h - 1, "#478395");
+    r(x + 1, y + 1, w - 2, 3, "#98c9c2");
+    r(x + 2, y + 2, 1, h - 5, "#bce2ca");
+    r(x + (w >> 1), y + 1, 1, h - 2, "#fff2c4");
+    r(x + 1, y + 5, w - 2, 1, "#ffebbb");
+    r(x - 1, y + h - 1, w + 2, 2, "#806551");
+    r(x, y + h - 1, w, 1, light);
+  }
+  function door(x, y, col) {
+    box(x - 7, y - 18, 15, 19, "#8a5b45");
+    r(x - 5, y - 16, 11, 16, col);
+    box(x - 4, y - 14, 9, 6, "#98c4b9");
+    r(x + 3, y - 6, 2, 2, "#f4cb72");
+    r(x - 8, y, 17, 2, "#8a7a65");
+    r(x - 9, y + 2, 19, 2, "#f4dcad");
+  }
+  const roofs = [
+    ["#843d37", "#b94a39", "#da6349", "#ff9870"],
+    ["#3a4a74", "#4e6991", "#688fb2", "#94b6ca"],
+    ["#51446a", "#695887", "#8b76aa", "#b497bd"],
+    ["#225967", "#2c777a", "#42938a", "#85bb94"],
+    ["#945732", "#b47636", "#df9844", "#f6c563"],
+    ["#8b475c", "#b0576c", "#d97880", "#f9a590"],
+  ];
+  function roof(x, y, w, h, i) {
+    let pal = roofs[i],
+      a = w >> 1;
+    r(x - a, y, w, 4, ink);
+    r(x - a + 2, y, w - 4, 2, pal[0]);
+    for (let t = 0; t <= h; t++) {
+      let b = a - Math.floor(t * 0.52);
+      r(x - b, y - t, b * 2 + 1, 1, ink);
+      r(
+        x - b + 1,
+        y - t,
+        2 * b - 1,
+        1,
+        pal[t % 5 === 0 ? 0 : t % 5 === 4 ? 1 : 2],
+      );
+      if (t % 5 !== 0)
+        for (let j = x - b + 3 + (((t / 5) | 0) % 2) * 4; j < x + b - 4; j += 8)
+          r(j, y - t, 1, 1, pal[1]);
+      r(x - b + 1, y - t, 2, 1, pal[3]);
+      r(x + b - 4, y - t, 4, 1, pal[0]);
+    }
+    box(x - a + (h >> 1) - 2, y - h - 3, w - h + 5, 5, pal[1]);
+    r(x - a + (h >> 1), y - h - 2, w - h, 1, pal[3]);
+  }
+  function flag(x, y, col) {
+    r(x, y - 16, 2, 18, ink);
+    r(x - 1, y - 17, 4, 2, "#ffd77a");
+    r(x + 2, y - 15, 12, 7, col);
+    r(x + 14, y - 14, 4, 7, col);
+    r(x + 3, y - 14, 7, 1, "#ffd396");
+    r(x + 6, y - 12, 3, 2, light);
+  }
+  function house(i) {
+    const [x0, y0] = bases[i],
+      x = x0,
+      y = y0 - 13;
+    let a = [44, 34, 35, 32, 38, 35][i],
+      h = [30, 26, 28, 24, 24, 24][i];
+    let paint = [
+      "#f4cd90",
+      "#efc494",
+      "#f5dfb4",
+      "#f5d293",
+      "#c48858",
+      "#ffe0b3",
+    ][i];
+    let mid = y - h;
+    oval(x + 4, y + 2, a + 11, 8, "#80a55d");
+    r(x - a + 6, y - h + 6, a * 2 + 4, h - 1, "#708956");
+    box(x - a, y - h, 2 * a + 1, h + 1, paint);
+    r(x - a + 1, y - h + 1, 2 * a - 1, 6, "#ca9467");
+    r(x - a + 1, y - 4, 2 * a - 1, 4, "#be895e");
+    r(x - a + 1, y - 5, 2 * a - 1, 1, "#f1d199");
+    for (let k = 0; k < 42; k++) {
+      let u = x - a + 2 + rnd(2 * a - 6),
+        v = y - 6 - rnd(h - 11);
+      r(u, v, 3, 1, i === 4 ? "#ad674b" : "#deb47c");
+    }
+    for (let j = -1; j <= 1; j += 2) {
+      let b = x + j * (a - 3);
+      r(b - 1, y - h, 3, h, "#864f41");
+      r(b, y - h, 1, h, "#e6a873");
+      windowpane(x + j * (a - 13) - 5, y - 19, 11, 12);
+    }
+    if (i !== 2) {
+      box(x + a - 17, mid - 22, 8, 17, "#b06b4c");
+      box(x + a - 19, mid - 24, 12, 5, "#72483d");
+    }
+    roof(x, mid, 2 * a + 12, i === 0 ? 19 : 16, i);
+    door(x, y, roofs[i][1]);
+    if (i === 0) {
+      for (let dx of [-31, -14, 14, 31]) {
+        let b = x + dx;
+        box(b - 2, y - 25, 5, 25, "#fff1ce", "#9d7452");
+        r(b + 1, y - 23, 1, 21, "#dcb182");
+        box(b - 4, y - 27, 9, 4, "#f7d79e", "#a27d58");
+        box(b - 4, y - 4, 9, 5, "#ffe1aa", "#957451");
+      }
+      box(x - 12, mid - 28, 25, 31, "#f8dead");
+      roof(x, mid - 25, 31, 10, 0);
+      oval(x, mid - 13, 9, 9, ink);
+      oval(x, mid - 13, 7, 7, "#ffefbb");
+      r(x, mid - 18, 1, 6, ink);
+      r(x, mid - 13, 5, 1, ink);
+      flag(x, mid - 37, "#d75640");
+    } else if (i === 1) {
+      box(x - 13, mid - 8, 27, 13, light);
+      r(x - 10, mid - 5, 6, 7, "#446287");
+      for (let k = 0; k < 3; k++) r(x - 2, mid - 5 + k * 3, 12 - k, 1, ink);
+      for (let k = 0; k < 2; k++) {
+        box(x + 23 + k * 4, y - 6 - k * 4, 14, 7, "#fff1ce");
+        r(x + 24 + k * 4, y - 4 - k * 4, 12, 1, "#8a7b6e");
+      }
+    } else if (i === 2) {
+      oval(x, mid - 13, 21, 17, ink);
+      oval(x, mid - 14, 20, 15, "#514973");
+      oval(x - 3, mid - 15, 16, 14, "#7669a3");
+      oval(x - 8, mid - 18, 10, 9, "#9583bf");
+      r(x - 1, mid - 29, 4, 27, "#524774");
+      box(x - 23, mid - 7, 47, 6, "#d4984a");
+      for (let k = 0; k < 20; k++) {
+        r(x + 6 + k, mid - 21 - (k >> 1), 2, 7, ink);
+        r(x + 6 + k, mid - 20 - (k >> 1), 2, 4, "#95c0c3");
+      }
+      box(x + 23, mid - 33, 6, 11, "#4f6791");
+      r(x + 27, mid - 32, 1, 9, "#fff4ce");
+    } else if (i === 3) {
+      flag(x - 18, mid - 16, "#dc5b3b");
+      oval(x - 15, mid + 4, 6, 6, "#f3eaca");
+      oval(x - 15, mid + 4, 3, 3, "#49716b");
+      r(x - 16, mid - 2, 3, 3, "#d75d42");
+      r(x - 16, mid + 8, 3, 3, "#d75d42");
+    } else if (i === 4) {
+      for (let k = 0; k < 3; k++) {
+        let u = x - 31 + k * 14;
+        box(u, mid - 13, 13, 9, "#45638a");
+        r(u + 1, mid - 10, 11, 1, "#82a7c8");
+        r(u + 6, mid - 12, 1, 7, "#a9c3dc");
+      }
+      box(x + 10, y - 17, 23, 18, "#5b5049");
+      for (let k = 0; k < 4; k++) r(x + 11, y - 16 + k * 3, 21, 2, "#98765a");
+      oval(x + 15, y - 2, 5, 5, ink);
+      oval(x + 15, y - 2, 3, 3, "#ae9a77");
+    } else {
+      for (let j = 0; j < 11; j++) {
+        let u = x - 32 + j * 6;
+        let col = j % 2 === 0 ? "#fff0bd" : "#da5964";
+        r(u, y - 22, 6, 6, col);
+        oval(u + 3, y - 16, 3, 2, col);
+      }
+      box(x + 29, y - 8, 9, 10, "#6f4b42");
+      r(x + 30, y - 7, 7, 5, "#345553");
+      r(x + 31, y - 5, 5, 1, light);
+    }
+  }
+
+  function paving(x, y, w, h) {
+    r(x, y, w, h, "#b99962");
+    r(x + 1, y + 1, w - 2, h - 2, "#e4c585");
+    r(x + 2, y + 2, w - 4, h - 4, "#f0d69b");
+    for (let i = 0; i < (w * h) / 21; i++)
+      r(
+        x + 2 + rnd(w - 6),
+        y + 2 + rnd(h - 4),
+        1 + rnd(3),
+        1,
+        rnd(2) ? "#dcc28a" : "#ffebad",
+      );
+  }
+  function boat(x, y) {
+    r(x + 3, y + 2, 51, 3, "#397b8d");
+    r(x + 39, y + 3, 25, 1, "#94d5cb");
+    for (let i = 0; i < 7; i++)
+      r(
+        x + i,
+        y - 6 + i,
+        52 - 2 * i,
+        1,
+        i < 2 ? "#fff0cb" : i < 5 ? "#c35338" : ink,
+      );
+    box(x + 10, y - 16, 31, 11, "#fff0bc");
+    r(x + 7, y - 18, 37, 3, "#aa4b33");
+    for (let j = 0; j < 5; j++) {
+      r(x + 13 + j * 5, y - 13, 3, 4, "#375578");
+      r(x + 13 + j * 5, y - 13, 3, 1, "#79a2ae");
+    }
+    box(x + 19, y - 25, 8, 8, "#d06747");
+    r(x + 19, y - 25, 8, 3, ink);
+    r(x + 34, y - 24, 1, 7, ink);
+    r(x + 34, y - 24, 7, 4, "#ffe48c");
+  }
+  function fountain(x, y) {
+    oval(x, y + 2, 25, 11, "#bd9963");
+    oval(x, y, 23, 11, "#917e68");
+    oval(x, y - 3, 23, 10, "#ffebc0");
+    oval(x, y - 3, 20, 8, "#437f83");
+    oval(x, y - 2, 19, 7, "#69bebb");
+    box(x - 4, y - 16, 9, 15, "#efd69d", "#7c765c");
+    oval(x, y - 14, 11, 4, "#897957");
+    oval(x, y - 16, 12, 4, "#ffefc2");
+    oval(x, y - 16, 10, 3, "#55999d");
+    r(x - 1, y - 24, 3, 8, "#c8ece1");
+    for (let j of [-1, 1]) {
+      r(x + j * 9, y - 15, 2, 9, "#b9efde");
+      r(x + j * 5, y - 21, 1, 4, "#e7f6d4");
+      r(x + j * 4, y - 24, 1, 2, "#ffffff");
+      r(x + j * 13, y - 4, 4, 1, "#eff8cc");
+    }
+  }
+  function pier(x, y, w, h) {
+    box(x, y, w, h, "#bf8257", "#634936");
+    for (let py = y + 2; py < y + h - 1; py += 4) {
+      r(x + 1, py, w - 2, 1, "#805943");
+      r(x + 2, py - 1, w - 4, 1, "#dfa46c");
+    }
+    for (let px of [x, x + w - 4])
+      for (let py of [y + 6, y + h - 6]) {
+        box(px, py, 5, 7, "#875438");
+        r(px + 1, py + 1, 3, 2, "#ffda88");
+      }
+  }
+  function paint(ctx) {
+    seed = 238;
+    g = ctx;
+    r(0, 0, W, H, "#98c36c");
+    // A hand-set street plan for a walkable six-stop loop.
+    for (let k = 0; k < 430; k++) {
+      let x = rnd(W),
+        y = rnd(H);
+      oval(
+        x,
+        y,
+        4 + rnd(20),
+        2 + rnd(5),
+        ["#94c36a", "#a1ca70", "#93bf69", "#aacc72"][rnd(4)],
+      );
+    }
+    for (let k = 0; k < 2400; k++) {
+      let x = rnd(W),
+        y = rnd(H);
+      r(
+        x,
+        y,
+        1 + rnd(3),
+        1,
+        ["#78af5c", "#b9d974", "#84ba60", "#c7db77"][rnd(4)],
+      );
+    }
+    for (let x = 0; x < W; x += 12) pine(x, 15 + rnd(16), 1.1);
+    for (let i = 0; i < 2; i++) {
+      let x = i * 477 + 7;
+      for (let y = 0; y < 239; y += 14) {
+        if (rnd(3)) pine(x + rnd(8), y, 1.02);
+        else tree(x, y, rnd(5) === 0);
+      }
+    }
+    // An irregular sea wall and two timber landings.
+    for (let x = 0; x < W; x++) {
+      const y =
+        247 +
+        Math.round(2 * Math.sin(x / 11)) +
+        Math.round(5 * Math.sin(x / 52));
+      r(x, y, 1, H - y, "#477c76");
+      r(x, y + 5, 1, 4, "#345c5b");
+      r(x, y + 9, 1, H - y, "#56a7ae");
+      r(x, y + 10, 1, 6, "#6cbdb8");
+      r(x, y + 9 + rnd(3), 1, 1, "#aeebce");
+      r(x, y - 2, 1, 3, "#d7c685");
+      if (x % 10 > 0) r(x, y + 2, 1, 3, "#a59767");
+    }
+    for (let k = 0; k < 260; k++)
+      r(
+        rnd(W),
+        264 + rnd(39),
+        2 + rnd(7),
+        1,
+        ["#8acbc2", "#4399a5", "#77c9c4", "#b3e7cb"][rnd(4)],
+      );
+    paving(64, 74, 26, 167);
+    paving(401, 74, 26, 169);
+    paving(231, 79, 24, 164);
+    paving(0, 116, 496, 25);
+    paving(68, 222, 356, 18);
+    paving(121, 128, 14, 104);
+    paving(349, 128, 14, 104);
+    for (let x of [78, 243, 415]) {
+      oval(x, 128, 24, 16, "#f0d69b");
+    }
+    for (let k = 0; k < 400; k++) {
+      let x = rnd(W),
+        y = 116 + rnd(24);
+      r(x, y, 2, 1, k % 3 ? "#e4ca8e" : "#fae5b6");
+    }
+    for (let x = 0; x < 495; x += 11) {
+      r(x, 119, 8, 1, "#fce6af");
+      r(x, 137, 7, 1, "#e5be80");
+    }
+    for (let x of [27, 107, 164, 296, 337, 438]) fence(x, 61, 3);
+    for (let x of [23, 147, 266, 377, 453]) fence(x, 200, 3);
+    for (let k = 0; k < 150; k++) {
+      const x = 22 + rnd(W - 46),
+        y = 32 + rnd(183);
+      if (y < 110 || (y > 145 && y < 207)) {
+        r(x, y, 1, 3, "#5e9957");
+        r(x - 1, y - 1, 3, 2, ["#ffe3a0", "#feffd4", "#f88960"][rnd(3)]);
+      }
+    }
+    for (let x of [15, 126, 144, 168, 312, 326, 353, 452, 471]) {
+      if (x % 2) tree(x, 63 + rnd(10), x % 3 === 0);
+      else pine(x, 73 + rnd(15), 1.15);
+    }
+    for (let x of [25, 120, 159, 192, 299, 344, 365, 462])
+      bush(x, 93 + rnd(11), 6 + rnd(5));
+    for (let i = 0; i < 3; i++) house(i);
+    for (let x of [35, 128, 194, 298, 363, 451]) lamp(x, 111);
+    for (let i = 0; i < 7; i++) {
+      tree(28 + i * 13, 164 + rnd(16), i === 1);
+      pine(368 + i * 15, 160 + rnd(17), 0.9);
+    }
+    for (let x of [159, 314]) {
+      box(x - 11, 158, 24, 32, "#d19d5c", "#9d7d4b");
+      for (let j = 0; j < 3; j++)
+        for (let z = 0; z < 4; z++) {
+          const u = x - 7 + j * 8,
+            v = 162 + z * 8;
+          oval(u, v, 4, 3, "#67894a");
+          oval(u, v - 2, 3, 2, "#8ac15e");
+          r(u - 1, v - 3, 3, 2, ["#fff2a6", "#ff9671", "#fbecb8"][rnd(3)]);
+        }
+      fence(x - 16, 193, 4);
+      tree(x - 10, 213, x < 240);
+    }
+    for (let x of [183, 304]) {
+      bush(x, 219, 7);
+      bush(x + 10, 220, 8);
+    }
+    fountain(246, 142);
+    for (let x of [211, 274]) {
+      r(x - 2, 141, 3, 5, ink);
+      r(x + 10, 141, 3, 5, ink);
+      box(x - 4, 136, 19, 8, "#b47545");
+      r(x - 3, 137, 17, 2, "#ffcd77");
+      r(x - 3, 141, 17, 1, "#ffcd77");
+    }
+    for (let i = 3; i < 6; i++) house(i);
+    for (let x of [19, 110, 196, 285, 374, 456]) lamp(x, 217);
+    for (let x of [0, 24, 162, 335, 466, 488]) {
+      bush(x, 236, 11);
+      bush(x + 11, 239, 7);
+    }
+    pier(56, 242, 38, 50);
+    pier(391, 241, 37, 32);
+    for (let [x, y] of [
+      [86, 253],
+      [45, 266],
+      [54, 261],
+      [404, 250],
+      [416, 259],
+    ]) {
+      box(x, y, 10, 9, "#966447");
+      r(x + 2, y + 1, 6, 3, "#edbb6a");
+      r(x + 4, y + 4, 2, 4, "#613c32");
+    }
+    for (let j = 0; j < 5; j++) {
+      let x = 245 + j * 14,
+        y = 267 + rnd(13);
+      oval(x, y, 5, 2, "#387583");
+      oval(x - 1, y - 2, 4, 2, "#84745e");
+      r(x - 3, y - 4, 4, 1, "#e2c593");
+    }
+  }
+
+  // A common face grid with individual hats, glasses, silhouettes and scarves.
+  function actor(ctx, index, x, y, frame = 0, scale = 1, facing = 1) {
+    g = ctx;
+    g.save();
+    g.translate(Math.round(x), Math.round(y));
+    g.scale(scale * facing, scale);
+    let c = P[index],
+      s = skins[index],
+      h = hair[index],
+      step = frame % 4 === 1 ? -1 : frame % 4 === 3 ? 1 : 0;
+    oval(0, 0, 8, 2, "#35434166");
+    r(-4, -5 + step, 4, 5, ink);
+    r(2, -5 - step, 4, 5, ink);
+    r(-4, -5 + step, 2, 3, "#75594c");
+    r(2, -5 - step, 2, 3, "#75594c");
+    g.translate(0, -Math.abs(step));
+    box(-6, -12, 13, 8, c);
+    r(-6, -5, 13, 1, ink);
+    r(-1, -10, 3, 6, light);
+    r(-8, -10, 3, 6, ink);
+    r(-7, -9, 2, 3, c);
+    r(6, -10, 3, 6, ink);
+    r(6, -9, 2, 3, c);
+    r(-7, -6, 2, 2, s);
+    r(6, -6, 2, 2, s);
+    box(-7, -22, 15, 12, h);
+    r(-5, -20, 12, 8, s);
+    r(-4, -12, 9, 2, s);
+    r(-3, -10, 7, 1, ink);
+    r(-6, -21, 10, 3, h);
+    r(-6, -20, 3, 5, h);
+    r(-2, -19, 3, 2, h);
+    r(4, -20, 3, 3, h);
+    r(-2, -16, 2, 3, ink);
+    r(4, -16, 2, 3, ink);
+    r(1, -12, 2, 1, "#974d46");
+    r(-4, -13, 2, 1, "#d8665d");
+    r(5, -13, 2, 1, "#d8665d");
+    if (index === 0) {
+      oval(-5, -22, 4, 4, ink);
+      oval(-5, -22, 3, 3, h);
+      r(-6, -20, 9, 2, h);
+      r(-8, -20, 5, 2, c);
+      r(-3, -10, 9, 2, c);
+    }
+    if (index === 1) {
+      box(-7, -24, 15, 5, c);
+      r(-8, -21, 18, 2, ink);
+      r(0, -21, 10, 1, "#92ceea");
+      r(4, -8, 6, 5, ink);
+      r(5, -7, 4, 3, "#b7d9d6");
+      r(6, -6, 2, 2, ink);
+    }
+    if (index === 2) {
+      r(-8, -20, 3, 12, h);
+      r(6, -20, 2, 9, h);
+      r(-4, -17, 11, 1, ink);
+      box(-4, -17, 5, 5, "#d2ecdf");
+      box(3, -17, 5, 5, "#d2ecdf");
+      r(-2, -16, 1, 2, ink);
+      r(5, -16, 1, 2, ink);
+      r(-4, -24, 10, 2, h);
+      r(-7, -19, 3, 2, "#dab8f5");
+    }
+    if (index === 3) {
+      box(-8, -24, 16, 6, light);
+      r(-8, -21, 16, 2, c);
+      r(-7, -19, 17, 1, ink);
+      r(-4, -13, 2, 3, h);
+      r(-4, -11, 10, 2, h);
+      r(1, -9, 3, 2, light);
+    }
+    if (index === 4) {
+      box(-6, -25, 13, 7, "#ffcd5d");
+      r(-8, -21, 18, 2, ink);
+      r(-7, -21, 16, 1, c);
+      r(0, -25, 3, 4, light);
+      r(-4, -9, 2, 5, "#5d5b63");
+      r(4, -9, 2, 5, "#5d5b63");
+    }
+    if (index === 5) {
+      oval(-7, -17, 3, 4, h);
+      r(-8, -19, 3, 4, c);
+      r(-5, -24, 10, 4, h);
+      r(-7, -21, 14, 2, "#fac0b3");
+      r(-4, -10, 9, 2, c);
+      r(3, -8, 2, 4, c);
+    }
+    g.restore();
+  }
+  function drawWater(ctx, t) {
+    g = ctx;
+    for (let n = 0; n < 18; n++) {
+      const x = Math.round((n * 97 + t * 4) % W),
+        y = 264 + ((n * 13) % 36);
+      r(x, y, 4 + (n % 6), 1, n % 3 ? "#a9e6d6" : "#fcf7bf");
+    }
+    boat(
+      116 + Math.round(10 * Math.sin(t * 0.18)),
+      283 + Math.round(Math.sin(t * 2)),
+    );
+    for (let i = 0; i < 3; i++) {
+      let x = 342 + i * 12,
+        y = 273 + i * 5 + Math.round(2 * Math.sin(t + i));
+      oval(x, y, 4, 2, "#ffedc4");
+      r(x + 1, y - 4, 3, 4, light);
+      dot(x + 2, y - 4, ink);
+      r(x + 4, y - 3, 2, 2, "#f4aa4e");
+      r(x - 6, y + 2, 8, 1, "#b9e9cf");
+    }
+  }
+  return { W, H, P, ids, bases, paint, actor, drawWater };
+})();
+</script>
+<script>// Offline viewer. Quoted model text is escaped. Replay data is inert JSON.
+(() => {
+  "use strict";
+  const $ = (k) => document.getElementById(k),
+    D = JSON.parse($("data").textContent);
+  const { run: R, notes: N } = D,
+    { paths, meta } = R,
+    art = TownArt,
+    ids = Object.keys(R.case.agents),
+    sides = ["quiet", "open"];
+  const esc = (s) =>
+    String(s ?? "").replace(
+      /[&<>"']/g,
+      (ch) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[ch],
+    );
+  const parameters = () => new URLSearchParams(location.hash.slice(1));
+  let url = parameters(),
+    zh = R.case.locale === "zh" || Boolean(N.zh && url.get("lang") === "zh");
+  let C, A, K, F, L, journal;
+  const langs = () => {
+    C = zh && N.zh ? N.zh.case : R.case;
+    A = C.agents;
+    K = C.cards;
+    F = C.fork;
+    L = zh && N.zh ? N.zh.letters || {} : {};
+    journal = zh && N.zh ? N.zh.story : N.story;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.title = "ClaimTown · " + C.title;
+  };
+  langs();
+  const t = (cn, en) => (zh ? cn : en);
+  const pages = () => ({
+    town: t("逛小镇", "Town"),
+    compare: t("对照", "Compare"),
+    cards: t("证据", "Evidence"),
+    route: t("送信挑战", "Play"),
+    notes: t("周报", "Field notes"),
+  });
+  let guess = null;
+  let page = Object.hasOwn(pages(), url.get("page")) ? url.get("page") : "town";
+  let who = ids.includes(url.get("who")) ? url.get("who") : F.first;
+  let day = Math.max(
+    1,
+    Math.min(7, parseInt(url.get("day"), 10) || (N.wager ? 1 : F.day)),
+  );
+  let side = sides.includes(url.get("side")) ? url.get("side") : "quiet";
+  let auto = null,
+    timelineStart = performance.now();
+  const num = (n) => String(n).padStart(2, "0"),
+    title = (i) => esc(A[i].name),
+    dayName = (d) =>
+      (zh
+        ? ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+        : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])[d - 1];
+  const events = (s = side, d = day) => paths[s][d - 1],
+    at = (s, d, a) => events(s, d).find((e) => e.id === a),
+    me = () => at(side, day, who);
+  const tr = (s) => esc(L[s] || s);
+  const holders = (s, d, card = F.card) =>
+    events(s, d)
+      .filter((e) => e.known.includes(card))
+      .map((e) => e.id);
+  const firstSeen = (s, i, k) =>
+    paths[s].findIndex((es) => es.find((e) => e.id === i).known.includes(k)) +
+    1;
+  const count = (s, d, k, field = "vote") =>
+    events(s, d).filter((e) => e[field] === k).length;
+  const btn = (a, label, cl = "quiet", attrs = "") =>
+    '<button class="' +
+    cl +
+    '" data-act="' +
+    esc(a) +
+    '" ' +
+    attrs +
+    ">" +
+    label +
+    "</button>";
+  const h = (cls, body) => '<div class="' + cls + '">' + body + "</div>";
+  const spread = (a, b) => h("spread", a + b);
+  const tag = (v) =>
+    '<span class="tag pos' + v + '">' + esc(C.choices[v].label) + "</span>";
+  const mono = (a) => h("smallcap", a);
+  const badge = '<i class="diamond" aria-hidden="true"></i>';
+  const keyName = (s) =>
+    s === "quiet" ? t("只给一人", "One inbox") : t("全镇公告", "Everyone");
+  const switcher = () =>
+    h(
+      "seg",
+      sides
+        .map((s) =>
+          btn(
+            "side:" + s,
+            keyName(s),
+            "",
+            'aria-pressed="' + (s === side) + '"',
+          ),
+        )
+        .join(""),
+    );
+  const anchorTo = (s, d, a, txt, cl = "jump") =>
+    btn("show:" + s + ":" + d + ":" + a, txt, cl);
+  const face = (a) =>
+    '<span class="face" style="background:' +
+    art.P[art.ids.indexOf(a)] +
+    '23"><canvas data-avatar="' +
+    a +
+    '" width="24" height="28" aria-hidden="true"></canvas></span>';
+  const cite = (k, more = false) =>
+    btn(
+      "card:" + k,
+      spread(
+        mono(esc(k) + " / " + t("随信证据", "Enclosed evidence")),
+        "<span>↗</span>",
+      ) +
+        "<strong>" +
+        esc(K[k].title) +
+        "</strong>" +
+        (more ? "<p>" + esc(K[k].fact) + "</p>" : ""),
+      "cite",
+    );
+  const chip = (k) =>
+    btn(
+      "card:" + k,
+      esc(k),
+      "chip" + (k === F.card ? " main" : ""),
+      'title="' + esc(K[k].title) + '"',
+    );
+  const caution = (s, d, i) => {
+    const checks = zh && N.zh ? N.zh.checks : N.checks;
+    const text =
+      checks?.[s + ":" + d + ":" + i] || checks?.["both:" + d + ":" + i];
+    return text
+      ? h("note", "<b>" + t("核查", "Check") + " · </b>" + esc(text))
+      : "";
+  };
+  const names = (list) =>
+    list.map(title).join(t("、", ", ")) || t("尚无人", "No one yet");
+  const sceneHeader = () =>
+    ({
+      town: [C.title, C.question],
+      compare: [
+        t("同一周，两条时间线", "One week, two timelines"),
+        t(
+          "从" +
+            dayName(F.day) +
+            "起，只改变关键资料的首批收件人。看原件的传播范围和观点是否一同变化。",
+          "On " +
+            dayName(F.day) +
+            ", change who gets the same document. Follow the paper trail and compare the votes.",
+        ),
+      ],
+      cards: [
+        t("证据档案", "The evidence desk"),
+        t(
+          "按首次发放日查看全部资料。点击可查来源、原文摘要和每次传递。这里会显示后续日期的资料。",
+          "Open any card to see its source, first recipients and handoffs. Includes spoilers for the full week.",
+        ),
+      ],
+      route: [
+        t("你能让所有人及时收到吗？", "Can you reach the whole town?"),
+        t(
+          "这轮你来投递关键证据。每位知情者每天限发一封，次日早上送到。争取周日表决前覆盖全部六人。",
+          "Route the logbook yourself. Each informed resident gets one letter a day. Mail arrives next morning. Reach all six before Sunday’s vote.",
+        ),
+      ],
+      notes: [
+        t("一周之后", "After the vote"),
+        t(
+          "原始发言、证据和下方的编辑核查分开展示。角色的意见不代表真实研究结论。",
+          "What the records say, what the agents said, and where those two came apart.",
+        ),
+      ],
+    })[page];
+  function chrome() {
+    const tabs = pages();
+    $("nav").innerHTML = Object.entries(tabs)
+      .map(([id, label]) =>
+        btn("nav:" + id, label, "", 'aria-current="' + (page === id) + '"'),
+      )
+      .join("");
+    $("toptools").innerHTML =
+      '<span class="status">' +
+      t("离线回放", "Offline replay") +
+      "</span>" +
+      (N.zh ? btn("lang", zh ? "EN" : "中文", "") : "") +
+      btn("info", t("规则", "How it works"), "") +
+      btn("save", t("导出 ↓", "Export ↓"), "");
+    const [headline, dek] = sceneHeader();
+    $("heading").innerHTML =
+      "<div>" +
+      h("kicker", esc(C.subtitle)) +
+      "<h1>" +
+      esc(headline) +
+      "</h1><p>" +
+      esc(dek) +
+      "</p></div>" +
+      (page === "town"
+        ? btn(
+            N.wager ? "guess" : "motion",
+            N.wager
+              ? t("你押哪艘船？ →", "Place your vote →")
+              : t("查看投票选项", "What are the choices?"),
+            N.wager ? "go" : "quiet",
+          )
+        : btn("nav:town", t("← 回到小镇", "← Back to town"), "quiet"));
+    $("credits").innerHTML =
+      "<span>ClaimTown · TinyTroupe " +
+      esc(meta.version) +
+      " · " +
+      esc(meta.model) +
+      " · " +
+      t("种子 ", "seed ") +
+      esc(meta.seed) +
+      "</span><span>" +
+      t(
+        "虚构角色 · 本地回放不会发起 API 请求",
+        "Fictional residents · No API calls during playback",
+      ) +
+      "</span>";
+    $("town").hidden = page !== "town";
+    $("below").hidden = page !== "town";
+    $("alt").hidden = page === "town";
+  }
+  function facePaint() {
+    for (let c of document.querySelectorAll("[data-avatar]")) {
+      const i = art.ids.indexOf(c.dataset.avatar);
+      art.actor(c.getContext("2d"), i, 12, 26);
+    }
+  }
+  function dayControls() {
+    $("timeline").innerHTML =
+      h(
+        "steps",
+        btn(
+          "play",
+          auto ? "Ⅱ" : "▶",
+          "play",
+          'aria-label="' +
+            (auto ? t("暂停", "Pause") : t("播放", "Play")) +
+            '"',
+        ) +
+          h(
+            "days",
+            C.days
+              .map((o, i) =>
+                btn(
+                  "day:" + (i + 1),
+                  dayName(i + 1),
+                  i + 1 === F.day ? "fork" : "",
+                  'aria-pressed="' +
+                    (day === i + 1) +
+                    '" title="' +
+                    esc(o.title) +
+                    '"',
+                ),
+              )
+              .join(""),
+          ),
+      ) +
+      spread(
+        "<b>" + num(day) + "　" + esc(C.days[day - 1].title) + "</b>",
+        h(
+          "compact",
+          btn(
+            "day:" + Math.max(1, day - 1),
+            "←",
+            "mini",
+            'aria-label="' +
+              t("前一天", "Previous day") +
+              '" ' +
+              (day === 1 ? "disabled" : ""),
+          ) +
+            btn(
+              "day:" + Math.min(7, day + 1),
+              "→",
+              "mini",
+              'aria-label="' +
+                t("后一天", "Next day") +
+                '" ' +
+                (day === 7 ? "disabled" : ""),
+            ),
+        ),
+      ) +
+      h("muted", esc(C.days[day - 1].task));
+  }
+  function inspector() {
+    const e = me(),
+      a = A[who],
+      last = day > 1 ? at(side, day - 1, who) : null;
+    const mail = e.inbox
+      .map((m) =>
+        h(
+          "mail",
+          h(
+            "flex",
+            anchorTo(side, day - 1, m.from, title(m.from) + " ↗") +
+              chip(m.card),
+          ) +
+            tr(m.say) +
+            caution(side, day - 1, m.from),
+        ),
+      )
+      .join("");
+    const now = firstSeen(side, who, F.card);
+    const links = e.known.map((k) => chip(k)).join("");
+    let raw =
+      "<blockquote>" +
+      t("「", "“") +
+      tr(e.say) +
+      t("」", "”") +
+      "</blockquote>";
+    if (L[e.say])
+      raw +=
+        "<details><summary>" +
+        t("查看原始英文", "Original") +
+        "</summary>" +
+        esc(e.say) +
+        "</details>";
+    $("inspector").innerHTML =
+      spread(
+        h(
+          "identity",
+          face(who) +
+            "<div><h2>" +
+            title(who) +
+            "</h2>" +
+            h("muted", esc(a.role) + " · " + esc(C.sites[who])) +
+            "</div>",
+        ),
+        btn("person:" + who, t("档案 ↗", "Profile ↗"), "jump"),
+      ) +
+      "<hr>" +
+      spread(
+        "<b>" + dayName(day) + t("的选择", " vote") + "</b>",
+        btn(
+          "motion",
+          tag(e.vote),
+          "",
+          'aria-label="' + t("查看投票选项", "View voting choices") + '"',
+        ),
+      ) +
+      (last && last.vote !== e.vote
+        ? h(
+            "muted",
+            t("昨天选择了", "Previously voted for ") +
+              esc(C.choices[last.vote].label),
+          )
+        : "") +
+      h(
+        "contact",
+        t("致 ", "To ") +
+          anchorTo(side, day, e.to, title(e.to) + " ↗") +
+          '<span class="muted"> · ' +
+          (day < 7
+            ? t("明晨送达", "arrives tomorrow")
+            : t("表决后寄出", "after the vote")) +
+          "</span>",
+      ) +
+      raw +
+      caution(side, day, who) +
+      cite(e.card) +
+      h(
+        "rowKey",
+        "<span>" +
+          t("优先行动", "Next step") +
+          "</span>" +
+          btn("moves", esc(C.moves[e.move].label) + " ↗", "jump"),
+      ) +
+      "<details " +
+      (e.inbox.length && e.inbox.length < 3 ? "open" : "") +
+      "><summary>" +
+      t("今早的来信", "Inbox") +
+      " (" +
+      e.inbox.length +
+      ")</summary>" +
+      (mail || h("muted", t("今早没有新信。", "No new letters."))) +
+      "</details>" +
+      "<details><summary>" +
+      t("已读资料", "Cards in hand") +
+      " (" +
+      e.known.length +
+      ")</summary>" +
+      h("chips", links) +
+      h(
+        "sub",
+        e.issued.length
+          ? t("今天新发放：", "New releases · ") + e.issued.map(esc).join(" / ")
+          : t("今天没有直接发放的新卡。", "No direct release today."),
+      ) +
+      h(
+        "sub",
+        now && now <= day
+          ? t("首次读到关键表：", "First saw the key card · ") + dayName(now)
+          : t("还没拿到关键表。", "No copy of the key card yet."),
+      ) +
+      "</details>";
+  }
+  function town() {
+    const seen = holders(side, day);
+    $("bar").innerHTML =
+      switcher() +
+      h(
+        "stamp",
+        badge +
+          (day < F.day
+            ? t(dayName(F.day) + "发放", dayName(F.day) + " release")
+            : t("见过关键表 ", "Informed ") + seen.length + "/6"),
+      );
+    $("pins").innerHTML = art.bases
+      .map(([x, y], i) => {
+        const a = art.ids[i];
+        return btn(
+          "who:" + a,
+          "<span>" +
+            title(a) +
+            "<em>" +
+            esc(C.sites[a]) +
+            "</em>" +
+            (seen.includes(a) ? badge : "") +
+            "</span>",
+          "pin",
+          'style="--p:' +
+            art.P[i] +
+            ";left:" +
+            (x / art.W) * 100 +
+            "%;top:" +
+            ((y + 6) / art.H) * 100 +
+            '%" aria-label="' +
+            title(a) +
+            " · " +
+            esc(C.sites[a]) +
+            '" aria-pressed="' +
+            (who === a) +
+            '"',
+        );
+      })
+      .join("");
+    dayControls();
+    inspector();
+    const racks = events()
+      .map((e) =>
+        btn(
+          "who:" + e.id,
+          face(e.id) +
+            "<div><strong>" +
+            title(e.id) +
+            "</strong>" +
+            tag(e.vote) +
+            "</div>",
+          "pick",
+          'aria-pressed="' + (who === e.id) + '"',
+        ),
+      )
+      .join("");
+    $("below").innerHTML =
+      (N.wager ? mathHook() : "") +
+      h(
+        "box",
+        spread(
+          "<h2>" + t("今夜的六张票", "Tonight’s six votes") + "</h2>",
+          btn("nav:compare", t("对照两条线 →", "Compare timelines →"), "jump"),
+        ) +
+          h(
+            "sub",
+            t(
+              "点选居民查看信件。金色菱形表示已拿到关键表，虚线指向这封信的收件人。",
+              "Pick a resident to read their mail. A gold diamond means they hold the key card. The dashed route follows the selected letter.",
+            ),
+          ) +
+          h("rack", racks),
+      ) +
+      h(
+        "box",
+        spread(
+          "<h3>" + t("关键证据到过谁手里？", "Who has the logbook?") + "</h3>",
+          btn(
+            "card:" + F.card,
+            t("查看原件和投递链 ↗", "Source and handoffs ↗"),
+            "jump",
+          ),
+        ) +
+          h(
+            "sub",
+            day < F.day
+              ? t(
+                  "两条线在发放前完全相同。",
+                  "Both timelines are identical before release.",
+                )
+              : names(seen),
+          ) +
+          (day < F.day ? "" : journey(F.card, side, day)),
+      );
+    draw(performance.now());
+  }
+  function journey(card, s, upto = 7) {
+    let list = [];
+    for (let d = 1; d <= upto; d++) {
+      const es = events(s, d),
+        release = es.filter((e) => e.issued.includes(card)).map((e) => e.id);
+      if (release.length)
+        list.push(
+          h(
+            "mail",
+            "<b>" +
+              dayName(d) +
+              "</b> · " +
+              t("发给 ", "Released to ") +
+              names(release),
+          ),
+        );
+      for (let e of es.filter((e) => e.card === card)) {
+        const arrived = d < upto;
+        const isNew = firstSeen(s, e.to, card) === d + 1;
+        let flag = arrived
+          ? isNew
+            ? t("次日首次收到", "first copy next morning")
+            : t("次日重复收到", "already held a copy")
+          : d === 7
+            ? t("表决后送达", "after final vote")
+            : t("在途", "in transit");
+        if (
+          arrived &&
+          isNew &&
+          at(s, d + 1, e.to).inbox.filter((m) => m.card === card).length > 1
+        )
+          flag = t("次日同时收到多份", "several first copies together");
+        list.push(
+          h(
+            "mail",
+            h(
+              "flex",
+              "<b>" +
+                dayName(d) +
+                "</b>" +
+                anchorTo(s, d, e.id, title(e.id) + " → " + title(e.to)) +
+                "<small>" +
+                flag +
+                "</small>",
+            ),
+          ),
+        );
+      }
+    }
+    return list.join("");
+  }
+
+  function compare() {
+    const dates = C.days.map((x, j) => dayName(j + 1));
+    const datesRow = C.days
+      .map((x, j) =>
+        btn("cmpDay:" + (j + 1), dates[j], j + 1 === day ? "now" : ""),
+      )
+      .join("");
+    const seen = (s) =>
+      h("person", keyName(s)) +
+      paths[s]
+        .map((ev, j) => {
+          const n = holders(s, j + 1).length;
+          return btn(
+            "cmpDay:" + (j + 1),
+            '<b style="height:' + (n / 6) * 100 + '%"></b>' + n + "/6",
+            "meter " + (n === 6 ? "full " : "") + (j + 1 === day ? "now" : ""),
+          );
+        })
+        .join("");
+    let changed = events("quiet", day)
+      .filter((e) => at("open", day, e.id).vote !== e.vote)
+      .map((e) => e.id);
+    let switches = paths.open.map(
+      (es, d) =>
+        es.filter((e) => e.vote !== at("quiet", d + 1, e.id).vote).length,
+    );
+    const matrix = (sideId) =>
+      h(
+        "box",
+        spread(
+          "<h3>" + keyName(sideId) + "</h3>",
+          btn(
+            "sideView:" + sideId,
+            t("看这条线 ↗", "Open timeline ↗"),
+            "jump",
+          ),
+        ) +
+          h(
+            "tablewrap",
+            h(
+              "matrix",
+              "<span></span>" +
+                datesRow +
+                ids
+                  .map(
+                    (a) =>
+                      btn(
+                        "compareWho:" + a,
+                        title(a),
+                        "person " + (a === who ? "ranked" : ""),
+                      ) +
+                      paths[sideId]
+                        .map((_, j) => {
+                          const e = at(sideId, j + 1, a);
+                          let got = e.known.includes(F.card);
+                          return btn(
+                            "cell:" + a + ":" + (j + 1),
+                            e.vote + (got ? "<sup> ◆</sup>" : ""),
+                            "pos" +
+                              e.vote +
+                              (a === who && j + 1 === day ? " active" : ""),
+                            'title="' +
+                              title(a) +
+                              " · " +
+                              dayName(j + 1) +
+                              " · " +
+                              esc(C.choices[e.vote].label) +
+                              '"',
+                          );
+                        })
+                        .join(""),
+                  )
+                  .join(""),
+            ),
+          ) +
+          h(
+            "sub",
+            t("周日", "Sunday") +
+              "　" +
+              Object.keys(C.choices)
+                .map((v) => v + " " + count(sideId, 7, v) + "/6")
+                .join("　"),
+          ),
+      );
+    const snapshots = (s) => {
+      const e = at(s, day, who);
+      return h(
+        "box",
+        spread("<h3>" + keyName(s) + "</h3>", tag(e.vote)) +
+          h(
+            "sub",
+            t("收件人 ", "To ") +
+              title(e.to) +
+              "　·　" +
+              t("下一步 ", "Next ") +
+              esc(C.moves[e.move].label),
+          ) +
+          '<p class="marg">' +
+          tr(e.say) +
+          "</p>" +
+          caution(s, day, who) +
+          h("chips", e.known.map(chip).join("")) +
+          h("marg", anchorTo(s, day, who, t("查看原信 ↗", "Open letter ↗"))),
+      );
+    };
+    return (
+      h(
+        "box",
+        spread(
+          "<h2>" + t("谁读过关键表？", "Who saw the key card?") + "</h2>",
+          chip(F.card),
+        ) +
+          h(
+            "tablewrap",
+            h(
+              "matrix",
+              "<span></span>" +
+                datesRow +
+                sides.map(seen).join("") +
+                h("person", t("投票不同", "Votes differ")) +
+                switches
+                  .map((n, j) =>
+                    btn(
+                      "cmpDay:" + (j + 1),
+                      n + "/6",
+                      j + 1 === day ? "now" : "",
+                    ),
+                  )
+                  .join(""),
+            ),
+          ) +
+          h(
+            "sub",
+            t(
+              "先选日期。" +
+                dayName(day) +
+                "两条线上的选票有 " +
+                changed.length +
+                " 张不同。",
+              "Choose a day. On " +
+                dayName(day) +
+                ", " +
+                changed.length +
+                " of the six votes differ.",
+            ) +
+              " " +
+              (changed.length ? names(changed) : ""),
+          ) +
+          "<hr>" +
+          h(
+            "badges",
+            Object.keys(C.choices)
+              .map(
+                (v) =>
+                  '<span class="tag pos' +
+                  v +
+                  '">' +
+                  v +
+                  " · " +
+                  esc(C.choices[v].label) +
+                  "</span>",
+              )
+              .join("") +
+              h(
+                "muted",
+                "◆ " +
+                  t(
+                    "读过关键表，点任意一票看对照。",
+                    "has a copy. Click a vote for its paired letter.",
+                  ),
+              ),
+          ),
+      ) +
+      h("pair marg", sides.map(matrix).join("")) +
+      h(
+        "marg",
+        h(
+          "flex",
+          face(who) + "<h2>" + title(who) + " · " + dayName(day) + "</h2>",
+        ),
+      ) +
+      h("pair marg", sides.map(snapshots).join("")) +
+      h(
+        "box read",
+        "<h3>" +
+          t("能从对照中判断什么？", "What does this contrast show?") +
+          "</h3>" +
+          "<p>" +
+          t(
+            "相同人物、证据、通路与日程，分支前逐条复用原信。分支后，模型可以自行选收件人、证据、立场和下一步。人数变化描述这一次模拟；不等同于对真实研究团队的因果估计。",
+            "Both worlds start with the same people, evidence, contacts and schedule. Earlier turns are reused exactly. After release, each agent chooses a recipient, a card, a position and a next step. This describes a simulated run, not a causal estimate about real voters.",
+          ) +
+          "</p>",
+      )
+    );
+  }
+  function allCards() {
+    const issued = (k) =>
+      paths.quiet.findIndex((a) => a.some((e) => e.issued.includes(k))) + 1;
+    return (
+      h(
+        "flex",
+        switcher() +
+          h(
+            "muted",
+            t(
+              "完整一周 · 点击查看投递链",
+              "Full week · open a card to trace its route",
+            ),
+          ),
+      ) +
+      h(
+        "auditlist",
+        Object.keys(K)
+          .sort((x, y) => issued(x) - issued(y))
+          .map((k) =>
+            btn(
+              "card:" + k,
+              spread(
+                mono(dayName(issued(k)) + " / " + esc(k)),
+                k === F.card ? badge : "",
+              ) +
+                "<h3>" +
+                esc(K[k].title) +
+                "</h3><p>" +
+                esc(K[k].fact) +
+                "</p><small>" +
+                esc(K[k].source) +
+                '</small><b class="jump">' +
+                t("已读 ", "Reached ") +
+                holders(side, 7, k).length +
+                "/6　↗</b>",
+              "evid " + (k === F.card ? "main" : ""),
+            ),
+          )
+          .join(""),
+      )
+    );
+  }
+  function story() {
+    const heads = journal || [];
+    return (
+      (N.wager ? evidenceMath() + seedReport() : "") +
+      h(
+        "box read",
+        "<h2>" +
+          t("本周设定", "The setup") +
+          '</h2><p class="marg">' +
+          esc(C.intro) +
+          "</p>" +
+          "<p>" +
+          esc(C.question) +
+          "</p>" +
+          h(
+            "badges marg",
+            btn("motion", t("投票选项", "Ballot"), "mini") +
+              btn("moves", t("行动清单", "Follow-ups"), "mini") +
+              btn("nav:compare", t("并排查看", "Compare both"), "mini"),
+          ),
+      ) +
+      heads
+        .map((s, idx) =>
+          h(
+            "box read",
+            mono(num(idx + 1) + " / " + esc(s.label)) +
+              "<h3>" +
+              esc(s.title) +
+              "</h3>" +
+              s.paras.map((p) => "<p>" + esc(p) + "</p>").join("") +
+              h(
+                "chips",
+                (s.cards || [])
+                  .map((k) =>
+                    btn(
+                      "card:" + k,
+                      esc(k) + " · " + esc(K[k].title) + " ↗",
+                      "mini",
+                    ),
+                  )
+                  .join("") +
+                  (s.jump
+                    ? anchorTo(
+                        s.jump[0],
+                        s.jump[1],
+                        s.jump[2],
+                        t("定位发言 ↗", "Go to letter ↗"),
+                      )
+                    : ""),
+              ),
+          ),
+        )
+        .join("") +
+      h(
+        "box read",
+        "<h2>" +
+          t("运行记录", "Run receipt") +
+          '</h2><p class="marg">' +
+          esc(meta.model) +
+          " · TinyTroupe " +
+          esc(meta.version) +
+          " · " +
+          esc(meta.prompt) +
+          "</p>" +
+          h(
+            "sub",
+            t(
+              "每条线 42 封信，去除共享前缀后共 " +
+                meta.distinct +
+                " 个不同回合。包含格式重试在内共 " +
+                meta.usage.calls +
+                " 次模型请求。各角色共用一个模型，独立保存信箱。",
+              "42 letters per path. " +
+                meta.distinct +
+                " unique turns after sharing the prefix, " +
+                meta.usage.calls +
+                " requests including validation retries. One model plays six separate inboxes.",
+            ),
+          ) +
+          h(
+            "sub",
+            t(
+              "角色发言可能有误。信件跟踪验证的是收件顺序与卡片可见性，不保证发言内容正确。",
+              "Agents may make mistakes. The audit verifies receipt and card availability, not the truth of a speaker’s interpretation.",
+            ),
+          ) +
+          '<p class="muted" style="overflow-wrap:anywhere">SHA-256 · ' +
+          esc(D.hash) +
+          "</p>" +
+          h(
+            "badges marg",
+            btn("save", t("保存完整 JSON", "Save replay JSON"), "quiet") +
+              btn("csv", t("保存选票 CSV", "Save ballot CSV"), "quiet") +
+              btn("info", t("了解方法", "Method"), "quiet"),
+          ),
+      )
+    );
+  }
+  function modal(body) {
+    stop();
+    $("inside").innerHTML = body;
+    facePaint();
+    if (!$("modal").open) $("modal").showModal();
+    $("modal").scrollTop = 0;
+  }
+  function figures(k) {
+    const refs = N.references?.[k] || [];
+    if (!refs.length) return "";
+    return h(
+      "flex marg",
+      refs
+        .map((n) =>
+          btn(
+            "source:" + k + ":" + n,
+            t("查原页 ", "See page ") + esc(N.pages[n].title) + " ↗",
+            "mini",
+          ),
+        )
+        .join(""),
+    );
+  }
+  function openSource(k, n) {
+    const info = N.pages?.[n];
+    if (!info || !/^data:image\/png;base64,[A-Za-z0-9+=/]+$/.test(info.data))
+      return;
+    $("modal").classList.add("sourceview");
+    modal(
+      h(
+        "spread",
+        btn("card:" + k, t("← 回到证据卡", "← Back to card"), "quiet") +
+          mono(esc(info.title)),
+      ) +
+        '<button class="facsimile" data-act="zoom" aria-label="Zoom"><img alt="' +
+        esc(info.title) +
+        '" src="' +
+        info.data +
+        '"></button>',
+    );
+  }
+  function openDoc(k) {
+    const entry = K[k];
+    modal(
+      mono(t("证据卡 ", "Evidence ") + esc(k) + " / " + esc(entry.source)) +
+        "<h2>" +
+        esc(entry.title) +
+        "</h2>" +
+        "<p>" +
+        esc(entry.fact) +
+        "</p>" +
+        figures(k) +
+        ((N.extra || {})[k] ? h("note", esc(N.extra[k])) : "") +
+        "<hr>" +
+        h(
+          "spread",
+          "<h3>" +
+            t("逐次投递", "Every handoff") +
+            "</h3>" +
+            h(
+              "seg",
+              sides
+                .map((s) =>
+                  btn(
+                    "docSide:" + s + ":" + k,
+                    keyName(s),
+                    "",
+                    'aria-pressed="' + (s === side) + '"',
+                  ),
+                )
+                .join(""),
+            ),
+        ) +
+        h(
+          "sub",
+          t("周日表决前读过的人", "Holders at the Sunday vote") +
+            " · " +
+            names(holders(side, 7, k)),
+        ) +
+        journey(k, side),
+    );
+  }
+  function rate(x) {
+    return x[0] / x[1];
+  }
+  function boatNumbers() {
+    return N.wager.boats.map(({ name, calm, rough, code }) => ({
+      name: esc(name),
+      code,
+      calm: rate(calm),
+      rough: rate(rough),
+      pooled: (calm[0] + rough[0]) / (calm[1] + rough[1]),
+      balanced: (rate(calm) + rate(rough)) / 2,
+      counts: [calm, rough],
+    }));
+  }
+  function pc(x) {
+    return (x * 100).toFixed(1) + "%";
+  }
+  function mathHook() {
+    const boats = boatNumbers();
+    return h(
+      "box odds",
+      spread(
+        "<div>" +
+          mono(t("试试你的直觉", "Make your own call")) +
+          "<h3>" +
+          boats.map((k) => k.name + " " + pc(k.pooled)).join("　·　") +
+          "</h3>" +
+          h(
+            "sub",
+            t(
+              "这是合并所有航次的准点率。风浪和平静天气各算一半，赢家会变吗？",
+              "Those are the pooled rates. Does the winner change when each type of weather counts equally?",
+            ),
+          ) +
+          "</div>",
+        h(
+          "flex",
+          btn("guess", t("我来投票", "Place a vote"), "go") +
+            btn("proof", t("算一遍", "Show the math"), "quiet"),
+        ),
+      ),
+    );
+  }
+  function startGuess() {
+    modal(
+      mono(
+        t(
+          "玩家投票 · 不影响模拟",
+          "Your ballot · separate from the simulation",
+        ),
+      ) +
+        "<h2>" +
+        esc(C.question) +
+        "</h2><p>" +
+        esc(K.H.fact) +
+        "</p>" +
+        h(
+          "badges marg",
+          Object.keys(C.choices)
+            .map((v) => btn("bet:" + v, esc(C.choices[v].label), "go"))
+            .join(""),
+        ) +
+        h(
+          "sub",
+          t(
+            "选一个猜测，揭开分层记录。只靠总数还不足以算出答案。",
+            "Make a guess to reveal the breakdown. The totals alone are insufficient.",
+          ),
+        ),
+    );
+  }
+  function evidenceMath() {
+    const b = boatNumbers(),
+      ranked = [...b].sort((x, y) => y.balanced - x.balanced);
+    let picks = guess
+      ? h(
+          "note",
+          t("你选了 ", "Your pick · ") +
+            esc(C.choices[guess].label) +
+            ". " +
+            (guess === ranked[0].code
+              ? t("猜中了。", "That matches the ledger.")
+              : guess === "B"
+                ? t(
+                    "只看合并数据，暂不判断是合理的。",
+                    "From the headline alone, it is reasonable to wait.",
+                  )
+                : t(
+                    "合并航次的赢家与等权比较的赢家不同。",
+                    "The pooled result reverses when each condition gets equal weight.",
+                  )),
+        )
+      : "";
+    const gap = (ranked[0].balanced - ranked[1].balanced) * 100;
+    return h(
+      "box read",
+      mono(t("复核 · 虚构账本", "Audit · synthetic ledger")) +
+        "<h2>" +
+        ranked[0].name +
+        t(
+          " 以 " + gap.toFixed(1) + " 个百分点领先。",
+          " wins by " + gap.toFixed(1) + " points.",
+        ) +
+        "</h2>" +
+        picks +
+        h(
+          "tablewrap",
+          '<table class="proof"><thead><tr><th>' +
+            t("天气", "Measure") +
+            "</th>" +
+            b.map((x) => "<th>" + x.name + "</th>").join("") +
+            "</tr></thead><tbody>" +
+            ["pooled", "calm", "rough", "balanced"]
+              .map(
+                (k, j) =>
+                  "<tr><td>" +
+                  [
+                    t("合并", "Pooled"),
+                    t("平静", "Calm"),
+                    t("风浪", "Rough"),
+                    t("各半", "50/50"),
+                  ][j] +
+                  "</td>" +
+                  b
+                    .map(
+                      (x) =>
+                        "<td><b>" +
+                        pc(x[k]) +
+                        "</b>" +
+                        (j === 1 || j === 2
+                          ? "<br><small>" +
+                            x.counts[j - 1].join(" / ") +
+                            "</small>"
+                          : "") +
+                        "</td>",
+                    )
+                    .join("") +
+                  "</tr>",
+              )
+              .join("") +
+            "</tbody></table>",
+        ) +
+        "<p>" +
+        t(
+          "分别计算两种天气的准点率，再取简单平均。Spark 有更多航次在平静水面上，合并后优势被放大。两组里都是 Mist 领先。这是辛普森悖论的一个例子。",
+          "Average the two within-weather rates for each boat. Spark had more calm-water trips, so pooling flips the ranking even though Mist leads in both groups. This is an example of Simpson’s paradox.",
+        ) +
+        "</p>" +
+        h(
+          "sub",
+          t(
+            "这只回答账本中的算术题，不能判断更换船或船员的因果效果。",
+            "This answers a question about the ledger. It does not establish a causal effect of the boat or crew.",
+          ),
+        ) +
+        h(
+          "badges marg",
+          btn("chooseDay", t("到周三看原件", "See Wednesday"), "go") +
+            btn("nav:compare", t("对照选票", "Compare votes"), "quiet"),
+        ),
+    );
+  }
+  function seedReport() {
+    if (!N.wager.runs?.length) return "";
+    return h(
+      "box read",
+      mono(t("稳健性检查", "Robustness check")) +
+        "<h2>" +
+        t("谁拿到了表，谁算对了？", "Who had the log? Who called it?") +
+        "</h2>" +
+        h(
+          "sub",
+          t(
+            "每行是一次完整周日表决。前两列是六人中见到原件、投给 Mist 的人数，末列是见过原件的人中投给 Mist 的比例。",
+            "Each row is a Sunday vote. The first counts are out of six residents. The last column counts Mist votes among people with the log.",
+          ),
+        ) +
+        h(
+          "tablewrap",
+          '<table class="proof"><thead><tr>' +
+            [
+              t("种子", "Seed"),
+              t("分支", "Release"),
+              t("持有", "Holders"),
+              "Mist",
+              t("持有且答对", "Mist / holders"),
+            ]
+              .map((z) => "<th>" + z + "</th>")
+              .join("") +
+            "</tr></thead><tbody>" +
+            N.wager.runs
+              .map(
+                (x) =>
+                  "<tr><td>" +
+                  esc(x.seed) +
+                  "</td><td>" +
+                  keyName(x.side) +
+                  "</td><td>" +
+                  esc(x.seen) +
+                  "</td><td>" +
+                  esc(x.correct) +
+                  "</td><td>" +
+                  esc(x.both) +
+                  " / " +
+                  esc(x.seen) +
+                  "</td></tr>",
+              )
+              .join("") +
+            "</tbody></table>",
+        ) +
+        h(
+          "sub",
+          t(
+            "地图使用种子 17。三次模拟共用同一模型，不能视为独立人类样本。",
+            "The map replays seed 17. These runs share a model and do not constitute independent human observations.",
+          ),
+        ),
+    );
+  }
+
+  function profile(a) {
+    const p = A[a];
+    modal(
+      h(
+        "identity",
+        face(a) +
+          "<div><h2>" +
+          title(a) +
+          "</h2>" +
+          h("muted", esc(p.role) + " · " + esc(C.sites[a])) +
+          "</div>",
+      ) +
+        "<p>" +
+        esc(p.goal) +
+        "</p>" +
+        h(
+          "sub",
+          t("可以投递给 ", "Can write to ") + names(Array.from(p.links)),
+        ) +
+        "<hr><h3>" +
+        keyName(side) +
+        " · " +
+        t("七天的去信", "Seven sent letters") +
+        "</h3>" +
+        paths[side]
+          .map((_, i) => {
+            const e = at(side, i + 1, a);
+            return h(
+              "mail",
+              h(
+                "flex",
+                anchorTo(
+                  side,
+                  i + 1,
+                  a,
+                  dayName(i + 1) + " → " + title(e.to) + " ↗",
+                ) +
+                  chip(e.card) +
+                  tag(e.vote),
+              ) +
+                tr(e.say) +
+                caution(side, i + 1, a),
+            );
+          })
+          .join(""),
+    );
+  }
+  function rules() {
+    modal(
+      mono("ClaimTown / TinyTroupe") +
+        "<h2>" +
+        t("一封信，一天后送到。", "One letter. Delivered tomorrow.") +
+        "</h2><p>" +
+        esc(C.intro) +
+        "</p>" +
+        "<p>" +
+        t(
+          "每天，每位角色只向自己的一个联系人发一封信，附上一张已持有的卡。原件不会被移走，信件次日才进入收件人的记忆。表决在当天发信时记录。周日发出的信赶不上末次投票。",
+          "Each morning residents receive yesterday’s mail and any scheduled cards. Each may send a copy of one card they hold to one contact, along with a note. Votes are recorded before delivery. Sunday’s letters arrive too late to affect the final vote.",
+        ) +
+        "</p>" +
+        "<p>" +
+        t(
+          dayName(F.day) +
+            "，关键证据「" +
+            esc(K[F.card].title) +
+            "」在一条线只发给" +
+            title(F.first) +
+            "，在另一条线发给所有人。点击居民、日期、证据卡或切换时间线，查看真实模拟记录。",
+          "On " +
+            dayName(F.day) +
+            ", " +
+            title(F.first) +
+            " alone receives the key card in one timeline. Everyone receives it in the other. Pick any resident, day, or evidence card to inspect the recorded run.",
+        ) +
+        "</p>" +
+        (C.speech
+          ? h(
+              "note",
+              t(
+                "本场采用轮换联络。每人今天不能再寄给自己昨天的收件人。投票选项的显示顺序按角色和日期轮换。",
+                "In this case, senders cannot repeat yesterday’s contact. Ballot order rotates by resident and day.",
+              ),
+            )
+          : "") +
+        "<p>" +
+        t(
+          "模拟使用微软 TinyTroupe 的角色、记忆和世界时钟，自定义策略负责生成受约束的口信。本页只回放存档。「送信挑战」采用同一联系人网络，只重算通路，不伪造角色的新观点。",
+          "TinyTroupe supplies people, episodic memory and the clock. A custom policy proposes constrained letters. This viewer replays a stored run. Play mode recomputes routes on the same network without inventing new opinions.",
+        ) +
+        "</p>" +
+        h(
+          "sub",
+          t(
+            "键盘 · ← → 切换日期，空格播放。",
+            "Keyboard · ← → step through days. Space toggles playback.",
+          ),
+        ) +
+        h(
+          "badges marg",
+          btn("motion", t("查看议案", "Ballot"), "go") +
+            btn("nav:notes", t("查看周报", "Field notes"), "quiet"),
+        ),
+    );
+  }
+  function ballot(moves = false) {
+    const obj = moves ? C.moves : C.choices;
+    modal(
+      mono(
+        moves
+          ? t("每人另选一项行动", "Each resident also picks one follow-up")
+          : t("每人每天一票", "One ballot per person per day"),
+      ) +
+        "<h2>" +
+        esc(moves ? t("优先行动", "Next steps") : C.question) +
+        "</h2>" +
+        Object.entries(obj)
+          .map(
+            ([k, o]) =>
+              '<div class="result"><b>' +
+              esc(k) +
+              " · " +
+              esc(o.label) +
+              "</b><p>" +
+              esc(moves ? o.detail : o.value) +
+              "</p></div>",
+          )
+          .join(""),
+    );
+  }
+
+  // A fully local counterfactual. This part models only delivery, never new votes.
+  let plan,
+    problemStart = F.first;
+  function restartRoute() {
+    plan = [{ holders: [problemStart], orders: {} }];
+  }
+  restartRoute();
+  function combinations(kn) {
+    let actions = [{}];
+    for (const i of kn) {
+      const opts = Array.from(A[i].links).filter((k) => !kn.includes(k));
+      actions = actions.flatMap((r) =>
+        opts.map((k) => ({ ...r, [i]: k })).concat([r]),
+      );
+    }
+    return actions;
+  }
+  const arrival = (kn, orders) =>
+    [...new Set(kn.concat(Object.values(orders).filter(Boolean)))].sort();
+  function solve(start) {
+    const q = [[start, []]],
+      seen = new Set([start.join("")]);
+    for (const [known, path] of q) {
+      if (known.length === ids.length) return path;
+      for (let orders of combinations(known)) {
+        const h = arrival(known, orders),
+          k = h.join("");
+        if (!seen.has(k)) {
+          q.push([h, [...path, orders]]);
+          seen.add(k);
+        }
+      }
+    }
+    return null;
+  }
+  function challenge() {
+    const d = F.day + plan.length - 1,
+      state = plan.at(-1),
+      kn = state.holders,
+      all = kn.length === 6,
+      ended = d === 7 || all;
+    const fastest = solve([problemStart]),
+      hint = solve(kn),
+      limit = fastest ? F.day + fastest.length : null;
+    let a = h(
+      "box",
+      spread(
+        "<h2>" + dayName(d) + " · " + kn.length + "/6</h2>",
+        btn("reset", t("重来", "Reset"), "quiet"),
+      ) +
+        h(
+          "sub",
+          t(
+            "你只能重排信件，不能替任何角色改票。",
+            "Delivery only. You cannot rewrite the agents’ votes.",
+          ),
+        ) +
+        h(
+          "marg",
+          "<label>" +
+            t("最初发给 ", "First copy goes to ") +
+            '<select id="origin">' +
+            ids
+              .map(
+                (i) =>
+                  '<option value="' +
+                  i +
+                  '" ' +
+                  (i === problemStart ? "selected" : "") +
+                  ">" +
+                  title(i) +
+                  "</option>",
+              )
+              .join("") +
+            "</select></label>",
+        ) +
+        h(
+          "marg",
+          h(
+            "badges",
+            ids
+              .map((i) =>
+                h(
+                  "tag " + (kn.includes(i) ? "posB" : ""),
+                  (kn.includes(i) ? "◆ " : "○ ") + title(i),
+                ),
+              )
+              .join(""),
+          ),
+        ) +
+        h(
+          "marg",
+          ended
+            ? "<h3>" +
+                (all
+                  ? limit === d
+                    ? t("最短路径达成！", "Fastest possible delivery!")
+                    : t("全员收到！", "Everyone got a copy!")
+                  : t("表决时间到了。", "Time to vote.")) +
+                "</h3>"
+            : kn
+                .map((i) => {
+                  const opts = Array.from(A[i].links).filter(
+                    (j) => !kn.includes(j),
+                  );
+                  return h(
+                    "spread result",
+                    h("identity", face(i) + "<b>" + title(i) + "</b>") +
+                      (opts.length
+                        ? '<label>→ <select data-order="' +
+                          i +
+                          '" aria-label="' +
+                          title(i) +
+                          '"><option value="">' +
+                          t("不发", "Hold") +
+                          "</option>" +
+                          opts
+                            .map(
+                              (k) =>
+                                '<option value="' +
+                                k +
+                                '" ' +
+                                (state.orders[i] === k ? "selected" : "") +
+                                ">" +
+                                title(k) +
+                                "</option>",
+                            )
+                            .join("") +
+                          "</select></label>"
+                        : h(
+                            "muted",
+                            t("所有联系人已读", "All contacts informed"),
+                          )),
+                  );
+                })
+                .join(""),
+        ) +
+        h(
+          "badges marg",
+          (!ended
+            ? btn("deliver", t("送信到次日 →", "Deliver overnight →"), "go") +
+              (hint ? btn("hint", t("提示一步", "Hint"), "quiet") : "")
+            : "") +
+            (plan.length > 1
+              ? btn("undo", t("撤回一天", "Undo day"), "quiet")
+              : "") +
+            (ended ? btn("reset", t("再试一次", "Try again"), "go") : ""),
+        ) +
+        h(
+          "note",
+          t(
+            "按全网穷举，这个起点最快可在",
+            "With this network the earliest complete delivery is ",
+          ) +
+            (limit && limit <= 7
+              ? dayName(limit)
+              : t("周日之后", "after Sunday")) +
+            t(
+              "覆盖所有人。原始私信分支到周日有 ",
+              ". The original single-inbox run reached ",
+            ) +
+            holders("quiet", 7).length +
+            t(" 人读过。", " residents by Sunday."),
+        ),
+    );
+    let b = h(
+      "box",
+      "<h2>" +
+        t("投递路线", "Your mail route") +
+        "</h2>" +
+        '<div class="marg" style="overflow:hidden;border-radius:10px"><canvas id="playmap" width="496" height="302" style="width:100%;height:auto;display:block" aria-label="Routes"></canvas></div>' +
+        h(
+          "sub",
+          t(
+            "沿用真实模拟中的联系人。金色圆点代表已持有原件。转发是复制，重复投递不会增加覆盖面。",
+            "Same contacts as the recorded run. Gold markers mean informed. Forwarding makes a copy. Duplicate deliveries do not expand reach.",
+          ),
+        ) +
+        "<hr>" +
+        plan
+          .map((p, index) => {
+            const orders = Object.entries(p.orders).filter(([i, j]) => j);
+            return h(
+              "mail",
+              "<b>" +
+                dayName(index + F.day) +
+                " · " +
+                p.holders.length +
+                "/6</b>　" +
+                (orders
+                  .map(([i, j]) => title(i) + " → " + title(j))
+                  .join("　") || "—"),
+            );
+          })
+          .join("") +
+        h(
+          "marg",
+          btn(
+            "nav:compare",
+            t("对照真实回放", "See the recorded vote"),
+            "quiet",
+          ),
+        ),
+    );
+    return h("pair", a + b);
+  }
+  function routeMap() {
+    const c = $("playmap").getContext("2d"),
+      p = plan.at(-1);
+    c.drawImage(base, 0, 0);
+    art.drawWater(c, 0);
+    for (let [i, j] of Object.entries(p.orders)) if (j) curve(c, i, j, 0.7);
+    ids.forEach((i) => {
+      const [x, y] = art.bases[art.ids.indexOf(i)];
+      art.actor(c, art.ids.indexOf(i), x, y + 5);
+      c.beginPath();
+      c.arc(x + 12, y - 14, 5, 0, Math.PI * 2);
+      c.fillStyle = p.holders.includes(i) ? "#ffbf4d" : "#fffcdd";
+      c.fill();
+      c.strokeStyle = "#1c3a33";
+      c.lineWidth = 1.6;
+      c.stroke();
+      c.font = "bold 10px sans-serif";
+      c.textAlign = "center";
+      let text = A[i].name,
+        w = c.measureText(text).width / 2 + 6;
+      c.fillStyle = "#15382f";
+      c.fillRect(x - w, y + 5, w * 2, 15);
+      c.fillStyle = "#fff9de";
+      c.fillText(text, x, y + 16);
+    });
+  }
+  const base = document.createElement("canvas");
+  base.width = art.W;
+  base.height = art.H;
+  art.paint(base.getContext("2d"));
+  const map = $("ground").getContext("2d"),
+    reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function curve(ctx, from, to, progress) {
+    const [x0, y0] = art.bases[art.ids.indexOf(from)],
+      [x1, y1] = art.bases[art.ids.indexOf(to)];
+    const dx = x1 - x0,
+      dy = y1 - y0;
+    const cx = (x0 + x1) / 2 + (Math.abs(dx) < 45 ? (x0 > 250 ? -48 : 48) : 0);
+    const cy = (y0 + y1) / 2 - (Math.abs(dy) < 35 ? 68 : 32);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x0, y0 - 10);
+    ctx.quadraticCurveTo(cx, cy - 10, x1, y1 - 10);
+    ctx.setLineDash([4, 4]);
+    ctx.lineCap = "round";
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#23392fba";
+    ctx.stroke();
+    ctx.lineWidth = 1.65;
+    ctx.strokeStyle = "#fff3bd";
+    ctx.stroke();
+    const t = progress,
+      s = 1 - t;
+    const x = Math.round(s * s * x0 + 2 * s * t * cx + t * t * x1),
+      y = Math.round(s * s * y0 + 2 * s * t * cy + t * t * y1 - 10);
+    ctx.fillStyle = "#563729";
+    ctx.fillRect(x - 8, y - 6, 17, 12);
+    ctx.fillStyle = "#fff5ce";
+    ctx.fillRect(x - 7, y - 5, 15, 10);
+    ctx.strokeStyle = "#ae5235";
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(x - 7, y - 5);
+    ctx.lineTo(x, y + 1);
+    ctx.lineTo(x + 7, y - 5);
+    ctx.stroke();
+    ctx.fillStyle = "#e25936";
+    ctx.fillRect(x - 1, y, 4, 3);
+    ctx.restore();
+  }
+  function draw(now) {
+    if (page !== "town" || document.hidden) return;
+    const seconds = reduced.matches ? 0 : (now - timelineStart) / 1000;
+    map.drawImage(base, 0, 0);
+    art.drawWater(map, seconds);
+    const e = me();
+    const pos = art.ids.indexOf(who),
+      [px, py] = art.bases[pos];
+    map.beginPath();
+    map.ellipse(px, py + 4, 16, 6, 0, 0, Math.PI * 2);
+    map.lineWidth = 3;
+    map.strokeStyle = "#fffdde";
+    map.stroke();
+    map.lineWidth = 1;
+    map.strokeStyle = "#143e30";
+    map.stroke();
+    for (let i = 0; i < 6; i++) {
+      let [x, y] = art.bases[i],
+        phase = (seconds * 1.25 + 1.38 * i) % 9;
+      const stroll =
+        reduced.matches || pos === i
+          ? 0
+          : Math.min(1, Math.max(0, 2 - Math.abs(phase - 3.5)));
+      let facing = i % 3 === 2 ? -1 : 1,
+        walk = (stroll > 0 && stroll < 1) || i === pos;
+      art.actor(
+        map,
+        i,
+        x + Math.round(12 * stroll * facing),
+        y + 5,
+        walk ? Math.floor(seconds * 4) : 0,
+        1,
+        stroll && phase > 3.5 ? -facing : facing,
+      );
+    }
+    curve(map, who, e.to, reduced.matches ? 0.48 : (seconds * 0.245 + 0.4) % 1);
+  }
+  let previous = 0;
+  function animate(now) {
+    if (now - previous > 74) {
+      draw(now);
+      previous = now;
+    }
+    if (!reduced.matches && !document.hidden && page === "town")
+      frame = requestAnimationFrame(animate);
+  }
+  let frame = 0;
+  function dynamic() {
+    cancelAnimationFrame(frame);
+    draw(performance.now());
+    if (!reduced.matches && page === "town" && !document.hidden)
+      frame = requestAnimationFrame(animate);
+  }
+  function render() {
+    chrome();
+    if (page === "town") town();
+    else
+      $("alt").innerHTML = {
+        cards: allCards,
+        compare,
+        route: challenge,
+        notes: story,
+      }[page]();
+    if (page === "route") routeMap();
+    facePaint();
+    dynamic();
+    const params = new URLSearchParams({
+      page,
+      side,
+      day,
+      who,
+      lang: zh ? "zh" : "en",
+    });
+    try {
+      history.replaceState(null, "", "#" + params.toString());
+    } catch {}
+  }
+  function stop() {
+    if (auto) {
+      clearInterval(auto);
+      auto = null;
+      if (page === "town") dayControls();
+    }
+  }
+  function toggle() {
+    if (auto) {
+      stop();
+      return;
+    }
+    if (day === 7) day = 1;
+    auto = setInterval(() => {
+      if (day < 7) day++;
+      if (day === 7) stop();
+      timelineStart = performance.now();
+      render();
+    }, 5500);
+    render();
+  }
+  function save(csv) {
+    let output = "",
+      format = "application/json";
+    if (!csv) output = JSON.stringify(R, null, 2);
+    else {
+      format = "text/csv";
+      let rows = ["branch,day,agent,to,card,vote,move,has_key"];
+      for (let s of sides)
+        for (let es of paths[s])
+          for (let e of es) {
+            rows.push(
+              [
+                s,
+                e.day,
+                e.id,
+                e.to,
+                e.card,
+                e.vote,
+                e.move,
+                e.known.includes(F.card) ? 1 : 0,
+              ].join(","),
+            );
+          }
+      output = rows.join("\r\n");
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([output], { type: format }));
+    a.download =
+      "claimtown-" +
+      R.case.id.replace(/[^\w-]/g, "") +
+      (csv ? "-votes.csv" : ".json");
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+  function dispatch(cmd) {
+    const [op, a, b, c] = cmd.split(":");
+    if (op === "play") {
+      toggle();
+      return;
+    }
+    stop();
+    if (op === "guess") return startGuess();
+    if (op === "bet") {
+      guess = a;
+      render();
+      return modal(evidenceMath());
+    }
+    if (op === "proof") return modal(evidenceMath());
+    if (op === "zoom") return $("modal").classList.toggle("zoomed");
+    if (op === "source") return openSource(a, b);
+    $("modal").classList.remove("sourceview", "zoomed");
+    if (op === "card") return openDoc(a);
+    if (op === "person") return profile(a);
+    if (op === "moves" || op === "motion") return ballot(op === "moves");
+    if (op === "info") return rules();
+    if (op === "save" || op === "csv") return save(op === "csv");
+    if (op === "docSide") {
+      side = a;
+      render();
+      return openDoc(b);
+    }
+    if ($("modal").open) $("modal").close();
+    let top = false;
+    if (op === "lang") {
+      zh = !zh;
+      langs();
+    }
+    if (op === "nav") {
+      page = a;
+      top = true;
+    }
+    if (op === "chooseDay") {
+      day = F.day;
+      page = "town";
+      side = "quiet";
+      who = F.first;
+      top = true;
+    }
+    if (op === "day" || op === "cmpDay") day = +a;
+    if (op === "side") side = a;
+    if (op === "sideView") {
+      side = a;
+      page = "town";
+      top = true;
+    }
+    if (op === "who" || op === "compareWho") who = a;
+    if (op === "show") {
+      side = a;
+      day = +b;
+      who = c;
+      page = "town";
+      top = true;
+    }
+    if (op === "cell") {
+      who = a;
+      day = +b;
+    }
+    if (op === "reset") restartRoute();
+    if (op === "hint") {
+      plan.at(-1).orders = solve(plan.at(-1).holders)?.[0] || {};
+    }
+    if (op === "undo" && plan.length > 1) plan.pop();
+    if (op === "deliver" && plan.length <= 7 - F.day) {
+      const { holders: k, orders } = plan.at(-1);
+      plan.push({ holders: arrival(k, orders), orders: {} });
+    }
+    timelineStart = performance.now();
+    render();
+    if (top) window.scrollTo({ top: 0 });
+
+    if (op === "who" && window.innerWidth <= 885)
+      $("inspector").scrollIntoView({ block: "start" });
+    if (op === "cell" || op === "compareWho")
+      $("alt")
+        .querySelector(".marg .identity, .marg .flex .face")
+        ?.scrollIntoView({ block: "center" });
+  }
+  document.addEventListener("click", (e) => {
+    const k = e.target.closest("button[data-act]");
+    if (k && !k.disabled) dispatch(k.dataset.act);
+    if (e.target.closest(".brand")) {
+      e.preventDefault();
+      dispatch("nav:town");
+    }
+  });
+  $("modal").addEventListener("close", () =>
+    $("modal").classList.remove("sourceview", "zoomed"),
+  );
+  $("dismiss").onclick = () => $("modal").close();
+  $("modal").addEventListener("click", (e) => {
+    if (e.target === $("modal")) {
+      const z = $("modal").getBoundingClientRect();
+      if (
+        e.clientX < z.left ||
+        e.clientX > z.right ||
+        e.clientY < z.top ||
+        e.clientY > z.bottom
+      )
+        $("modal").close();
+    }
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.id === "origin") {
+      problemStart = e.target.value;
+      restartRoute();
+      render();
+    }
+    if (e.target.dataset.order) {
+      plan.at(-1).orders[e.target.dataset.order] = e.target.value;
+      render();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (
+      page !== "town" ||
+      $("modal").open ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey ||
+      ["SELECT", "TEXTAREA", "INPUT", "SUMMARY"].includes(e.target.tagName)
+    )
+      return;
+    if (e.key === " " && !e.target.closest("button,a")) {
+      e.preventDefault();
+      toggle();
+    }
+    if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+      dispatch(
+        "day:" +
+          Math.max(1, Math.min(7, day + (e.key === "ArrowRight" ? 1 : -1))),
+      );
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    dynamic();
+  });
+  reduced.addEventListener?.("change", dynamic);
+  render();
+})();
+</script>
+</body></html>
