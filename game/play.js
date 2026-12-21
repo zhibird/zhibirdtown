@@ -1,6 +1,8 @@
 // zhibirdtown · The Lantern Post. All NPC decisions are part of the edition.
 (() => {
   "use strict";
+  // A pasted share link can change only the fragment of the current page.
+  window.addEventListener("hashchange", () => location.reload());
   const $ = (id) => document.getElementById(id);
   const data = JSON.parse($("records").textContent),
     model = Harbor.create(data);
@@ -729,8 +731,7 @@
     );
   }
   function interview(topicName = "fact") {
-    const i = selected,
-      person = state.people[i];
+    const i = selected;
     const lines = data.conversations[data.morning[route][i]];
     const qs = {
       fact: t("你掌握了什么线索？", "What do you actually know?"),
@@ -740,8 +741,8 @@
     const key = Object.hasOwn(qs, topicName) ? topicName : "fact";
     const localized = (s) =>
       zh
-        ? s.replace(/\b(Mina|Kit|Ada|Sol|Rue|Pip)\b/g, (n) =>
-            name(ids.findIndex((_, j) => actor(j).name === n)),
+        ? s.replace(/ *\b(Mina|Kit|Ada|Sol|Rue|Pip)\b */g, (n) =>
+            name(ids.findIndex((_, j) => actor(j).name === n.trim())),
           )
         : s;
     return (
@@ -988,6 +989,9 @@
       t("和最近的人交谈", "Talk nearby") +
       "</div>";
     let controls =
+      (data.guests
+        ? button("guests", icon("star") + " " + t("对战 AI", "Race AI"), "pale")
+        : "") +
       button("ledger", icon("ledger") + " " + t("天气表", "Ledger"), "pale") +
       button(
         "journal",
@@ -995,7 +999,7 @@
         "pale",
       ) +
       button(
-        "about",
+        "findings",
         icon("branch") + " " + t("1,728 条路线", "1,728 paths"),
         "pale",
       );
@@ -1454,6 +1458,15 @@
         "btn blue",
       ) +
       "</div>";
+    if (data.guests)
+      v +=
+        '<div class="sides">' +
+        button(
+          "guests",
+          t("与 AI 邮差同场", "Race the AI courier"),
+          "btn main",
+        ) +
+        "</div>";
     const last = past.last;
     if (last && Harbor.valid(last.r) && last.r.length > 0 && !route)
       v +=
@@ -1497,6 +1510,478 @@
         : "")
     );
   }
+  let registry;
+  let opener = ids.includes(P.get("first")) ? P.get("first") : "",
+    sampleRound = ["1", "2", "3", "4"].includes(P.get("pair"))
+      ? Number(P.get("pair"))
+      : 1;
+  let rule = Harbor.ruleOK(P.get("rule")) ? P.get("rule") : "ni6f";
+  function coachPanel() {
+    const [view, priority] = [...rule];
+    const rows = model.coach(rule);
+    const guest = data.guests.plays.filter(
+      (g) => g.arm === (view === "n" ? "names" : "counts"),
+    );
+    const wins = rows.filter((r) => r.win).length;
+    const theirs = guest.filter((g) => g.result.win).length;
+    const ribbon = (n) =>
+      '<div class="ribbon"><i style="width:' + (n / 24) * 100 + '%"></i></div>';
+    const pairScore = (label, n) =>
+      "<div>" +
+      mini(label) +
+      "<strong>" +
+      n +
+      " / 24</strong>" +
+      ribbon(n) +
+      "</div>";
+    const toggle = (i, label, items) => {
+      const cells = items
+        .map(([k, title]) =>
+          button("rule:" + i + k, title, "", checked(rule[i] === k)),
+        )
+        .join("");
+      return (
+        '<div class="criteria"><b>' +
+        label +
+        '</b><div class="segment" role="group" aria-label="' +
+        esc(label) +
+        '">' +
+        cells +
+        "</div></div>"
+      );
+    };
+    const blurb = {
+      i: t(
+        "优先找能从最少已知持表者那里收到信的人。",
+        "Deliver to whoever has the fewest possible senders among known holders.",
+      ),
+      b: t(
+        "优先找能联系到最多尚未确认持表邻居的人。",
+        "Deliver to whoever can write to the most neighbors outside the known list.",
+      ),
+      o: t(
+        "按本局排列，找第一位尚未确认持表的人。",
+        "Deliver to the first neighbor outside the known list in this round’s order.",
+      ),
+    }[priority];
+    const exact = (row, rival) => {
+      const s =
+        t("周三先给", "Start with ") +
+        name(at(row.first)) +
+        t("，第 ", " · Pair ") +
+        row.pair +
+        t(" 局", "") +
+        " · " +
+        row.route +
+        " · " +
+        t("持表 ", "Readers ") +
+        row.informed +
+        "/6 · " +
+        t("灯 ", "Lights ") +
+        row.lights +
+        " · " +
+        t("AI 邮差 ", "AI courier ") +
+        rival.route +
+        (rival.result.win ? t(" 通关", " cleared") : t(" 未过关", " missed"));
+      return (
+        '<a class="racecell ' +
+        (row.win ? "won" : "miss") +
+        '" href="index.html' +
+        esc(url(row.route, row.paper, "done", 0)) +
+        '" rel="noopener noreferrer" target="_blank" ' +
+        aria(s) +
+        ">" +
+        "<b>" +
+        row.route +
+        "</b><small>" +
+        (row.win ? "✓ " : "× ") +
+        row.informed +
+        " · " +
+        row.lights +
+        "</small></a>"
+      );
+    };
+    const cases = ids
+      .map(
+        (first, i) =>
+          '<div class="racerow"><strong>' +
+          name(i) +
+          "</strong>" +
+          rows
+            .map((r, j) => (r.first === first ? exact(r, guest[j]) : ""))
+            .join("") +
+          "</div>",
+      )
+      .join("");
+    const shareURL =
+      canonical + "#lang=" + (zh ? "zh" : "en") + "&view=coach&rule=" + rule;
+    return (
+      tagline(
+        mini(t("同一开局 · 24 局四灯挑战", "Classic · 24 matched starts")),
+        chip(rule, "sky"),
+      ) +
+      '<div class="raceboard" role="status" aria-live="polite">' +
+      pairScore(t("你的规则通关", "Your rule clears"), wins) +
+      pairScore(t("模型邮差通关", "AI courier clears"), theirs) +
+      "</div>" +
+      '<div class="coachdesk">' +
+      toggle(0, t("邮差能看到", "Your courier sees"), [
+        ["c", t("人数", "Counts")],
+        ["n", t("人数与名单", "Counts + names")],
+      ]) +
+      toggle(1, t("送表优先给", "Deliver first to"), [
+        ["o", t("排在前面", "First in line")],
+        ["i", t("少人联系", "Few senders")],
+        ["b", t("能多转寄", "Wide reach")],
+      ]) +
+      toggle(
+        2,
+        t("有几人持表就改去补灯", "Light at this many readers"),
+        [..."23456"].map((n) => [n, n]),
+      ) +
+      toggle(3, t("并列与挂灯顺序", "Ties and lamp visits"), [
+        ["f", t("顺序", "Forward")],
+        ["r", t("倒序", "Reverse")],
+      ]) +
+      "</div>" +
+      note(
+        blurb +
+          " " +
+          t(
+            "原表优先给还没有确认持表的人。灯满四盏后继续送表。周六由程序按天气各半算出头版。",
+            "Known holders are skipped when possible. Once four lights are up, resume deliveries. The rule computes Saturday’s headline from the raw counts.",
+          ),
+      ) +
+      txt(
+        t(
+          "每行是周三的一位收件人。四列使用不同的名单顺序。点路线看信。",
+          "Rows show Wednesday’s recipient. Columns rotate the roster. Open any route to read the mail.",
+        ),
+      ) +
+      '<div class="racegrid"><div class="racerow"><b>' +
+      t("起点", "Start") +
+      "</b>" +
+      [1, 2, 3, 4]
+        .map((n) => "<b>" + t("第 " + n + " 局", "Pair " + n) + "</b>")
+        .join("") +
+      "</div>" +
+      cases +
+      "</div>" +
+      txt(
+        small(
+          t(
+            "✓ 通关，× 未通关。下面两个数字是持表人数和灯数。模型邮差用相同的起点和信息条件，自己选择头版。两种成绩都只对这套记录有效。",
+            "✓ Cleared, × missed. Small numbers show readers and lights. AI couriers share the starts and visibility setting but pick their own headline. Both scores apply to this edition only.",
+          ),
+        ),
+      ) +
+      '<label for="perma">' +
+      t("分享这条规则", "Share this rule") +
+      '</label><input class="copyinput" id="perma" readonly value="' +
+      esc(shareURL) +
+      '">' +
+      '<div class="sides">' +
+      button("copy", t("复制规则链接", "Copy rule link"), "btn main") +
+      button("guests", t("看模型邮差", "AI playbook")) +
+      '</div><div role="status" id="copyresult"></div>' +
+      link(
+        repo + "/blob/main/docs/COURIERS.md",
+        t("自己写个 Python 邮差 ↗", "Build your own courier in Python ↗"),
+        "smallbtn",
+      )
+    );
+  }
+  function guestPanel() {
+    if (!data.guests) return about();
+    const rows = data.guests.plays;
+    if (!opener) opener = route && log(route[0]) ? route[0] : "b";
+    const titleArm = (arm) =>
+      arm === "counts"
+        ? t("只报人数", "Counts only")
+        : t("附持表名单", "Names too");
+    const stats = (arm) => {
+      const games = rows.filter((x) => x.arm === arm);
+      const numWins = games.filter((r) => r.result.win).length;
+      return (
+        '<div class="tile">' +
+        mini(titleArm(arm)) +
+        '<h3 style="padding:7px 0">' +
+        numWins +
+        " / " +
+        games.length +
+        " " +
+        t("通关", "cleared") +
+        "</h3>" +
+        '<div class="ribbon"><i style="width:' +
+        (100 * numWins) / games.length +
+        '%"></i></div>' +
+        txt(
+          t("全员持表 ", "Full reach ") +
+            games.filter((x) => x.result.informed === 6).length +
+            " · " +
+            t("不同路线 ", "Distinct paths ") +
+            new Set(games.map((x) => x.route)).size,
+        ) +
+        "</div>"
+      );
+    };
+
+    const paired = rows.filter(
+      (p) => p.first === opener && p.round === sampleRound,
+    );
+    function allChoices(k) {
+      return button("guestFirst:" + k, name(at(k)), "", checked(opener === k));
+    }
+    const describe = (arm) => {
+      const r = paired.find((x) => x.arm === arm),
+        s = r.result;
+      const moves = r.turns
+        .map((p, d) => {
+          const isVote = d === 2,
+            move = p.decision.pick,
+            report = p.observation,
+            text = t(p.decision.zh, p.decision.line);
+          const x = report.readers
+            ? report.readers.map((c) => name(at(c))).join(t("、", ", "))
+            : t("名单隐藏", "Names hidden");
+          return (
+            '<div class="trackletter"><b>' +
+            dayMini(d + 1) +
+            "　" +
+            (isVote ? vote(move) : symbolName(move)) +
+            "</b>" +
+            "<small>" +
+            t("当时持表 ", "Holders ") +
+            report.seen +
+            "/6 · " +
+            t("灯 ", "Lights ") +
+            report.lights +
+            " · " +
+            x +
+            "</small>" +
+            txt(esc(text)) +
+            "</div>"
+          );
+        })
+        .join("");
+      return (
+        '<div class="tile">' +
+        tagline(
+          "<b>" + titleArm(arm) + "</b>",
+          chip(
+            s.win ? t("通关", "Cleared") : t("未过关", "Missed"),
+            s.win ? "" : "warm",
+          ),
+        ) +
+        txt(
+          t("路线 ", "Route ") +
+            esc(r.route) +
+            " · " +
+            t("选对 ", "Correct ") +
+            s.correct +
+            "/6 · " +
+            t("灯 ", "Lights ") +
+            s.lights,
+        ) +
+        moves +
+        link(
+          "index.html" + url(r.route, s.headline, "done", 0),
+          t("读这局原信 ↗", "Open the mail ↗"),
+          "btn",
+        ) +
+        "</div>"
+      );
+    };
+    return (
+      mini(t("同一座镇 · 邮鸟换人来当", "Same town · New players")) +
+      "<h3>" +
+      t(
+        "给 AI 邮差一份名单，会更有用吗？",
+        "Does giving the courier a list of names help?",
+      ) +
+      "</h3>" +
+      txt(
+        t(
+          "周三先把原表交给指定的一人。之后由 AI 决定两次拜访和头版。两组都知道持表人数、灯数、联系人和自己的路线，第二组还能看到谁手里有表。每个起点各玩四次，统一用四灯目标。",
+          "Wednesday’s log recipient is assigned. The model chooses two more visits and the headline. Both arms see holder and light counts, contacts and their own visits. One also sees holder names. Each of six starts gets four pairs at the four-light goal.",
+        ),
+      ) +
+      '<div class="tiles">' +
+      stats("counts") +
+      stats("names") +
+      "</div>" +
+      '<div class="sides">' +
+      button(
+        "coach",
+        icon("filter") + t("给自己的邮差定规则", "Build a courier rule"),
+        "btn main",
+      ) +
+      "</div>" +
+      note(
+        t(
+          "参考值　周三从递表开始，后两天共有 864 条路线。假设头版选对，其中 300 条通关。模型样本很小，重复路线也会计入。",
+          "Reference · If the headline is correct, 300 of the 864 log-first histories clear this level. This is a small, repeated set of model plays.",
+        ),
+      ) +
+      "<h3>" +
+      t("周三的第一位收件人", "Choose the Wednesday recipient") +
+      '</h3><div class="segment" style="margin-top:10px">' +
+      ids.map(allChoices).join("") +
+      "</div>" +
+      pairedInvite() +
+      '<div class="segment">' +
+      [1, 2, 3, 4]
+        .map((n) =>
+          button(
+            "guestRound:" + n,
+            t("第 " + n + " 局", "Pair " + n),
+            "",
+            checked(sampleRound === n),
+          ),
+        )
+        .join("") +
+      "</div>" +
+      '<div class="tiles">' +
+      describe("counts") +
+      describe("names") +
+      "</div>" +
+      txt(
+        small(
+          t(
+            "AI 台词只表述当时的选择，访谈和居民原信没有提供给它。记录的最终分数由同一套游戏规则复算。",
+            "Player dispatches report a choice. Neither courier gets the residents’ mail or interviews. Final scores are recomputed by the same game.",
+          ),
+        ),
+      ) +
+      link(
+        repo + "/blob/main/stories/COURIER-PLAN.md",
+        t("看实验设计 ↗", "Read the design ↗"),
+        "smallbtn",
+      )
+    );
+    function pairedInvite() {
+      let line = link(
+        "index.html" + url(opener, null, "day", 0),
+        t("同一起点，我来试 ↗", "Try this start ↗"),
+        "btn main",
+      );
+      if (mode === "done" && route[0] === opener) {
+        line +=
+          "<b>" +
+          t("你的四灯结果　", "Your classic result · ") +
+          (model.test(state.end, headline, data.goals[0]).win
+            ? t("通关", "Cleared")
+            : t("未通过", "Missed")) +
+          "</b>";
+      }
+      return '<div class="row" style="margin:12px 0 18px">' + line + "</div>";
+    }
+  }
+
+  function findings() {
+    if (!registry) registry = model.switches();
+    const { byDay, surprises } = registry;
+    const table =
+      '<div class="tablewrap"><table><thead><tr>' +
+      [
+        t("只改这天", "Change"),
+        t("更多人", "More"),
+        t("人数不变", "Same"),
+        t("更少人", "Fewer"),
+      ]
+        .map((s) => "<th>" + s + "</th>")
+        .join("") +
+      "</tr></thead><tbody>" +
+      byDay
+        .map(
+          (n, i) =>
+            "<tr><th>" +
+            day(i) +
+            "</th><td><b>" +
+            n.more +
+            "</b></td><td>" +
+            n.same +
+            "</td><td>" +
+            n.less +
+            "</td></tr>",
+        )
+        .join("") +
+      "</tbody></table></div>";
+    const exceptions = surprises
+      .map(({ route: r, other, i, had, difference: d }) => {
+        const label =
+          dayMini(i) +
+          t(" · 给", " · ") +
+          name(at(r[i])) +
+          t("挂灯", " · lamp");
+        const count = d.before.informed + " → " + d.after.informed;
+        return (
+          '<div class="inrow"><div class="fill"><b>' +
+          label +
+          "</b><br>" +
+          small(
+            r +
+              " → " +
+              other +
+              "　" +
+              (had
+                ? t("已有原表", "Already held")
+                : t("当时没表", "No prior log")),
+          ) +
+          '</div><b class="mono">' +
+          count +
+          "</b>" +
+          link(
+            "index.html" + url(r, "C", "done", difficulty) + "&flip=" + i,
+            t("对照 ↗", "Compare ↗"),
+            "btn",
+          ) +
+          "</div>"
+        );
+      })
+      .join("");
+    return (
+      mini(t("1,728 条路线 · 2,592 组对照", "1,728 routes · 2,592 pairs")) +
+      "<h3>" +
+      t(
+        "少送一份表，怎么多了一位读者？",
+        "Can delivering one less log reach more people?",
+      ) +
+      "</h3>" +
+      txt(
+        t(
+          "选定一天，保持拜访对象相同，只把递表改为挂灯。其余两天原样保留。下表比较周六拿到原表的人数。",
+          "Change a log visit to a lantern for the same resident. Leave both other visits untouched. Compare how many people hold the log on Saturday.",
+        ),
+      ) +
+      table +
+      note(
+        t(
+          "9 组对照中，换成挂灯反而多了一位读者。其中 8 组本来就是重复送表。点开一组，找出寄信人换了谁。",
+          "Nine switches reached an extra reader. Eight were repeat deliveries to a person who already had the log. Open a pair and trace the changed letters.",
+        ),
+      ) +
+      "<h3>" +
+      t("九个例外", "Nine exceptions") +
+      "</h3>" +
+      exceptions +
+      txt(
+        t(
+          "对照在新标签页打开，头版固定选 Mist。结果描述同一组模拟记录，共享角色决定，不能用作现实人群的概率估计。",
+          "Comparisons open in a new tab with Mist on the front page. These routes share recorded decisions. They do not estimate a frequency in real populations.",
+        ),
+      ) +
+      '<div class="sides">' +
+      button("about", t("核实来源", "How it works")) +
+      link(
+        repo + "/blob/main/docs/FINDINGS.md",
+        t("数据与复算 ↗", "Analysis ↗"),
+        "btn",
+      ) +
+      "</div>"
+    );
+  }
+
   function about() {
     return (
       mini(t("这座小镇怎样运转", "Inside this town")) +
@@ -2031,6 +2516,9 @@
       journal: [t("邮袋", "Postbag"), journal],
       memory: [t("居民的记忆", "Personal memory"), () => memory(+arg)],
       letters: [t("六个决定", "Six decisions"), () => letters(+arg)],
+      guests: [t("AI 邮差挑战", "AI couriers"), guestPanel],
+      coach: [t("邮差训练场", "Courier workshop"), coachPanel],
+      findings: [t("换一次拜访", "One small switch"), findings],
       about: [t("镇上的六个智能体", "Six agents in a harbor"), about],
       goals: [t("灯节挑战簿", "Lantern challenges"), goals],
       fork: [t("如果只改一天", "Change one visit"), alts],
@@ -2055,11 +2543,18 @@
     if (!definitions[which]) return;
     const panel = $("modal"),
       [title, body] = definitions[which],
-      scroll = which === "fork" && modalName === "fork" ? panel.scrollTop : 0;
+      scroll =
+        ["fork", "guests", "coach"].includes(which) && modalName === which
+          ? panel.scrollTop
+          : 0;
     modalName = which;
     modalArg = arg;
     $("dialogtitle").textContent = title;
-    panel.classList.toggle("wide", ["fork", "choose"].includes(which));
+    panel.classList.toggle(
+      "wide",
+      ["fork", "choose", "guests", "coach"].includes(which),
+    );
+    panel.classList.toggle("coaching", which === "coach");
     $("body").innerHTML = body();
     drawFaces();
     if (!panel.open) panel.showModal();
@@ -2285,6 +2780,24 @@
   }
   function handle(command) {
     const [op, arg] = command.split(":");
+    if (op === "rule" && arg && /^[0-3][a-z2-6]$/.test(arg)) {
+      const i = Number(arg[0]),
+        candidate = rule.slice(0, i) + arg[1] + rule.slice(i + 1);
+      if (Harbor.ruleOK(candidate)) {
+        rule = candidate;
+        modal("coach");
+        $("body")
+          .querySelector('[data-do="rule:' + arg + '"]')
+          .focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (op === "guestFirst" || op === "guestRound") {
+      if (op === "guestFirst") opener = arg;
+      else sampleRound = +arg;
+      modal("guests");
+      return;
+    }
     if (op === "hide") {
       hide();
       return;
@@ -2556,4 +3069,16 @@
   });
   draw();
   $("icon").href = $("logo").toDataURL("image/png");
+  if (P.get("view") === "findings") modal("findings");
+  if (P.get("view") === "couriers" && data.guests) modal("guests");
+  if (P.get("view") === "coach" && data.guests) modal("coach");
+  const matched = P.get("flip");
+  if (mode === "done" && ["0", "1", "2"].includes(matched)) {
+    comparedAt = Number(matched);
+    const earlier = route[comparedAt];
+    const later = log(earlier) ? earlier.toUpperCase() : earlier.toLowerCase();
+    alternative =
+      route.slice(0, comparedAt) + later + route.slice(comparedAt + 1);
+    modal("fork");
+  }
 })();

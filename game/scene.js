@@ -377,6 +377,17 @@ const HarborScene = (() => {
             );
       } else rect(c, x - 1, y, 3, 4, "#524564");
     }
+    for (let k = 16; k < lights && k < 50; k++) {
+      const row = Math.floor((k - 16) / 17),
+        i = (k - 16) % 17;
+      bulb(
+        c,
+        32 + i * 27,
+        18 + row * 18 + Math.round(Math.sin(i * 0.7) * 5),
+        true,
+        time,
+      );
+    }
     if (night) {
       for (const [x, y] of [
         [35, 111],

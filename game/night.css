@@ -4,7 +4,7 @@
   --paper: #fff9e9;
   --faint: #abcecb;
 }
-.dock .sky {
+.dock > .sky {
   background:
     radial-gradient(ellipse at 8% 5%, #394672, transparent 65%),
     radial-gradient(ellipse at 90% 5%, #3e354b, transparent 70%);
@@ -616,5 +616,65 @@
   }
   .dock .stats .metric {
     font-size: 12px;
+  }
+}
+
+.dock #skyhint {
+  color: #fff8df;
+  z-index: 20;
+  white-space: normal;
+  width: max-content;
+  max-width: 90%;
+  padding: 8px 13px;
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1.35;
+  text-wrap: balance;
+  top: 2%;
+}
+.dock #skyhint b {
+  font-weight: 750;
+  color: #ffdb84;
+}
+.dock #skyhint:empty {
+  display: none;
+}
+.dock .pin.speaks span {
+  color: #132937;
+  background: #ffd978;
+  border-color: #fff0c5;
+}
+.dock .pin.speaks span em {
+  color: #19566b;
+}
+.dock .nightbuttons button[aria-pressed="true"] {
+  background: #456981;
+  border-color: #75a4b7;
+  color: #fcfcf4;
+}
+@media (max-width: 700px) {
+  .dock #skyhint {
+    font-size: 11px;
+    padding: 5px 8px;
+    line-height: 1.27;
+    max-width: 96%;
+    width: 96%;
+  }
+  .dock .nightbuttons .ticks {
+    display: none;
+  }
+  .dock .nightbuttons {
+    justify-content: space-between;
+  }
+  .dock .nightbuttons .btn {
+    font-size: 12px;
+    min-height: 32px;
+    padding: 5px 8px;
+  }
+}
+@media (max-width: 380px) {
+  .dock .nightbuttons .btn {
+    padding: 4px 6px;
+    font-size: 11px;
   }
 }

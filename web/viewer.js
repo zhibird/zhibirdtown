@@ -1,6 +1,8 @@
 // Offline viewer. Quoted model text is escaped. Replay data is inert JSON.
 (() => {
   "use strict";
+  // A pasted share link can change only the fragment of the current page.
+  window.addEventListener("hashchange", () => location.reload());
   const $ = (k) => document.getElementById(k),
     D = JSON.parse($("data").textContent);
   const N = D.notes,

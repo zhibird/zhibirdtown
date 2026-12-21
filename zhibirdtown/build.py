@@ -12,6 +12,7 @@ from claimtown.gallery import boats
 from claimtown.protocol import digest, load, require
 
 from .compiler import check_book
+from .couriers import COURIERS, verify_couriers
 from .interviews import QUESTIONS, verify_chats
 from .night import NIGHT, verify_night
 from .story import BOOK, CAST, IDS, ROOT, start, step
@@ -173,6 +174,8 @@ def main():
     pages = check_book(book, with_index=True)
     data = bundle(book, pages)
     add_chats(data, book, load(QUESTIONS))
+    data["guests"] = load(COURIERS)
+    verify_couriers(book, data["guests"])
     live = night_bundle(data, book, load(NIGHT))
     require(all(n > 0 for n in data["report"]["wins"]), "unwinnable target")
     page = pack(data)

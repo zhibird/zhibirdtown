@@ -1,6 +1,8 @@
 // The night shift has its own clock. Visitors can freeze, intervene and replay.
 (() => {
   "use strict";
+  // A pasted share link can change only the fragment of the current page.
+  window.addEventListener("hashchange", () => location.reload());
   const $ = (id) => document.getElementById(id),
     data = JSON.parse($("records").textContent);
   const params = new URLSearchParams(location.hash.slice(1)),
@@ -63,7 +65,9 @@
     startTime = 0,
     frame = 0,
     picked = false,
-    announcement = 0;
+    announcement = 0,
+    captions = true,
+    lastCue = "";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const controlled = (params.get("play") || "").split(".").filter(Boolean);
   if (
@@ -650,6 +654,12 @@
       button("tick", t("走一轮", "Step"), "btn", done ? "disabled" : "") +
       button("speed", speed + "×", "btn", aria(t("切换速度", "Speed"))) +
       button(
+        "captions",
+        "CC",
+        "btn",
+        pressed(captions) + " " + aria(t("居民字幕", "Resident captions")),
+      ) +
+      button(
         "undo",
         "↶ " + t("上一轮", "Back"),
         "btn",
@@ -832,10 +842,36 @@
       win: done && game.measure(current).complete,
       avatar: av,
     });
+    const speaker =
+      active && !done && captions
+        ? picked
+          ? selected
+          : (tick * 2 + (speed === 1 && progress > 0.5 ? 1 : 0)) % 6
+        : -1;
+    const cueKey = [
+      speaker,
+      tick,
+      zh,
+      action,
+      settings.copies,
+      settings.paper,
+    ].join("/");
+    if (lastCue !== cueKey) {
+      lastCue = cueKey;
+      $("skyhint").innerHTML =
+        speaker < 0
+          ? ""
+          : "<b>" +
+            name(speaker) +
+            "</b>　" +
+            say(next.log.at(-1).actions[speaker]);
+    }
     const labels = $("pins").children,
       stacked = [];
     points.forEach(([x, y], i) => {
       const l = labels[i];
+      if (l.classList.contains("speaks") !== (i === speaker))
+        l.classList.toggle("speaks", i === speaker);
       if (!done && progress > 0.06) {
         const a = next.log.at(-1).actions[i];
         if (a.job === "light")
@@ -1413,6 +1449,8 @@
       deliver();
     } else if (op === "speed") {
       speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
+    } else if (op === "captions") {
+      captions = !captions;
     } else if (op === "undo") {
       if (tick) rewind(tick - 1, true);
     } else if (op === "jump") {

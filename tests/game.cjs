@@ -213,3 +213,36 @@ for (const goal of story.goals) {
 console.log(
   "Hints OK: every tested prefix has a verified minimum-change continuation.",
 );
+
+const switches = engine.switches();
+assert.equal(switches.surprises.length, 9);
+assert.equal(switches.surprises.filter((x) => x.had).length, 8);
+assert.equal(
+  switches.byDay.reduce((v, r) => v + r.less + r.more + r.same, 0),
+  2592,
+);
+assert.deepEqual(
+  switches.byDay.map((r) => r.more),
+  [1, 2, 6],
+);
+if (story.guests) {
+  assert.equal(story.guests.plays.length, 48);
+  for (const trial of story.guests.plays) {
+    const path = engine.summary(trial.route);
+    const trialScore = engine.test(path, trial.result.headline);
+    assert.equal(trial.result.win, trialScore.win);
+    assert.equal(path.votes, trial.result.votes);
+    for (const event of trial.turns) {
+      const simulation = engine.play(event.observation.route);
+      assert.equal(simulation.informed, event.observation.seen);
+      assert.equal(simulation.lights, event.observation.lights);
+      assert.deepEqual(
+        event.observation.readers,
+        trial.arm === "counts"
+          ? null
+          : simulation.people.filter((p) => p.has).map((p) => p.id),
+      );
+    }
+  }
+  console.log("Verified all AI courier observations, moves and scores.");
+}

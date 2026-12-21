@@ -19,6 +19,7 @@ from zhibirdtown.build import (
     table,
 )
 from zhibirdtown.compiler import check_book
+from zhibirdtown.couriers import COURIERS, verify_couriers
 from zhibirdtown.interviews import QUESTIONS, verify_chats
 from zhibirdtown.night import NIGHT, verify_night
 from zhibirdtown.story import BOOK, IDS, ROOT, routes
@@ -33,7 +34,24 @@ class PublishedEdition(unittest.TestCase):
         cls.pages = check_book(cls.story, with_index=True)
         cls.day = bundle(cls.story, cls.pages)
         add_chats(cls.day, cls.story, cls.talk)
+        cls.day["guests"] = load(COURIERS)
         cls.quay = night_bundle(cls.day, cls.story, cls.night)
+
+    def test_couriers_see_the_right_amount_of_information(self):
+        games = self.day["guests"]
+        self.assertEqual(verify_couriers(self.story, games), 48)
+        for idx in range(0, 48, 2):
+            pair = games["plays"][idx : idx + 2]
+            self.assertEqual({x["arm"] for x in pair}, {"counts", "names"})
+            obs = [dict(x["turns"][0]["observation"]) for x in pair]
+            for i, entry in enumerate(pair):
+                identifiers = obs[i].pop("readers")
+                if entry["arm"] == "names":
+                    self.assertIn(entry["first"], identifiers)
+                    self.assertEqual(len(identifiers), obs[i]["seen"])
+                else:
+                    self.assertIsNone(identifiers)
+            self.assertEqual(obs[0], obs[1])
 
     def test_all_player_paths(self):
         r = self.story["results"]
