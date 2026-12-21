@@ -1,5 +1,7 @@
 # A good first case
 
+Want to start with a single function? Edit [the starter courier](examples/courier.py), run `python -m examples.courier` and inspect one route where the courier missed its goal. Include both visibility scores and your favorite failure in the change description. The [courier rules](docs/COURIERS.md) explain which information each agent sees.
+
 Make the headline tempting, the evidence small, and the ground truth inspectable without a model.
 
 1. Use fictional people and data you have permission to publish. Check consent and licensing before using real materials. The complete text of a replay travels with the HTML.

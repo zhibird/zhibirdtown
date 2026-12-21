@@ -6,6 +6,24 @@ const Harbor = (() => {
   const index = (i) => ids.indexOf(i.toLowerCase());
   const isLog = (i) => i.toLowerCase() === i;
   const valid = (s) => typeof s === "string" && /^[a-fA-F]{0,3}$/.test(s);
+  const ruleOK = (s) => typeof s === "string" && /^[cn][oib][2-6][fr]$/.test(s);
+  // The courier only gets this morning's public observation. No mailbox,
+  // other votes, full game object or future data are provided to the rule.
+  function coachPick(code, order, { route, readers, seen, lights }, actors) {
+    const [view, priority, threshold, tie] = [...code];
+    const queue = tie === "f" ? [...order] : [...order].reverse();
+    if (seen >= Number(threshold) && lights < 4) return queue[0].toUpperCase();
+    const known = new Set(view === "c" ? [...route].filter(isLog) : readers);
+    const options = queue.filter((i) => !known.has(i));
+    const rank = (i) => {
+      if (priority === "i")
+        return -[...known].filter((k) => actors[k].links.includes(i)).length;
+      if (priority === "b")
+        return [...actors[i].links].filter((k) => !known.has(k)).length;
+      return 0;
+    };
+    return options.sort((i, j) => rank(j) - rank(i))[0] || queue[0];
+  }
   function invariant(ok, message) {
     if (!ok) throw Error(message);
   }
@@ -199,6 +217,67 @@ const Harbor = (() => {
       }
       return best && { ...best, count, keep };
     }
+    function coach(code) {
+      invariant(ruleOK(code), "Unknown courier rule");
+      const runs = [];
+      for (let n = 0; n < 4; n++)
+        for (const first of ids) {
+          const offset = (index(first) + n) % ids.length;
+          const order = ids.slice(offset).concat(ids.slice(0, offset));
+          let route = first;
+          for (let shift = 1; shift <= 2; shift++) {
+            const morning = play(route);
+            const obs = {
+              route,
+              readers:
+                code[0] === "n"
+                  ? morning.people.filter((p) => p.has).map((p) => p.id)
+                  : null,
+              seen: morning.informed,
+              lights: morning.lights,
+            };
+            route += coachPick(code, order, obs, actors);
+          }
+          const end = summary(route);
+          runs.push({
+            ...end,
+            first,
+            pair: n + 1,
+            paper: winner,
+            win: test(end, winner).win,
+          });
+        }
+      return runs;
+    }
+    function switches() {
+      const byDay = Array.from({ length: 3 }, () => ({
+        more: 0,
+        same: 0,
+        less: 0,
+      }));
+      const surprises = [];
+      for (const route of Object.keys(pages).sort()) {
+        if (route.length !== 3 || !valid(route)) continue;
+        for (let i = 0; i < 3; i++) {
+          if (!isLog(route[i])) continue;
+          const other =
+            route.slice(0, i) + route[i].toUpperCase() + route.slice(i + 1);
+          const difference = compare(route, other);
+          byDay[i][
+            difference.informed > 0
+              ? "more"
+              : difference.informed < 0
+                ? "less"
+                : "same"
+          ]++;
+          if (difference.informed > 0) {
+            const previous = play(route).days[i][index(route[i])];
+            surprises.push({ route, other, i, had: previous.has, difference });
+          }
+        }
+      }
+      return { byDay, surprises };
+    }
     function test(r, headline, target = goals[0]) {
       return {
         win: goal(r, target) && headline === winner,
@@ -216,6 +295,8 @@ const Harbor = (() => {
       compare,
       neighbors,
       nearest,
+      coach,
+      switches,
       sum,
       goal,
       test,
@@ -223,6 +304,6 @@ const Harbor = (() => {
       winner,
     };
   }
-  return { create, index, isLog, ids, valid, symbols };
+  return { create, index, isLog, ids, valid, symbols, ruleOK };
 })();
 if (typeof module !== "undefined") module.exports = Harbor;
