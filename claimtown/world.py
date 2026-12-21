@@ -6,6 +6,7 @@ import contextlib
 import io
 import json
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from importlib.metadata import version
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 from .decision import PROMPT_REVISION, ask
 from .protocol import (
     SIDES,
+    audit,
     check_case,
     check_move,
     digest,
@@ -66,6 +68,19 @@ class PostOffice(TinyWorld):
         require(self.get_agent_by_name(target) is not None, "unknown target")
         self.mail.append((source_agent, content, target))
 
+    def _step_in_parallel(self, timedelta_per_step=None):
+        """Submit independent inbox decisions concurrently, commit in actor order.
+
+        Do not swallow exceptions from failed service calls. Each worker owns one
+        person's memory. Delivery remains at the next day boundary.
+        """
+        with ThreadPoolExecutor(max_workers=self.workers) as pool:
+            tasks = [(p, pool.submit(p.act, return_actions=True)) for p in self.agents]
+            decisions = {p.name: task.result() for p, task in tasks}
+        for p in self.agents:
+            self._handle_actions(p, p.pop_latest_actions())
+        return decisions
+
     def begin(self, day, issued):
         self.skip(1, timedelta_per_step=timedelta(days=1))
         require(self.current_datetime.isoweekday() == day, "clock mismatch")
@@ -117,6 +132,7 @@ class LetterPolicy(ActionGenerator):
             enable_reasoning_step=False,
         )
         self.c, self.provider, self.seed, self.cache = c, provider, seed, cache
+        self.reference = None
         self.snapshot = None
         self.side = "quiet"
 
@@ -135,6 +151,12 @@ class LetterPolicy(ActionGenerator):
         sig = digest([self.cache["signature"], header, past[-2:]])
         # Recreate shared episodes in the second world's own memories.
         key = f"{self.side if day >= self.c['fork']['day'] else 'both'}:{day}:{aid}"
+        if self.reference and (self.side == "open" or day < self.c["fork"]["day"]):
+            previous = self.reference["paths"]["open"][day - 1]
+            event = next(item for item in previous if item["id"] == aid)
+            if key not in self.cache["events"]:
+                self.cache["events"][key] = {"sig": sig, "event": event}
+            require(self.cache["events"][key]["event"] == event, "reference turn changed")
         if key in self.cache["events"]:
             entry = self.cache["events"][key]
             require(entry["sig"] == sig, f"incompatible checkpoint {key}")
@@ -169,10 +191,22 @@ class LetterPolicy(ActionGenerator):
         return actions, "assistant", {"cognitive_state": state}, []
 
 
-def simulate(c, provider, seed=17, checkpoint=None, progress=print):
+def simulate(c, provider, seed=17, checkpoint=None, progress=print, reference=None):
     """Run both arms. Interruptions resume from complete events if a checkpoint is given."""
     check_case(c)
     sig = digest([digest(c), seed, provider.name, PROMPT_REVISION, version("tinytroupe")])
+    if reference is not None:
+        audit(reference)
+        base = reference["case"]
+        candidate = {**base, "fork": {**base["fork"], "first": c["fork"]["first"]}}
+        ref = reference["meta"]
+        require(digest(candidate) == digest(c), "only the first recipient may differ")
+        require(
+            (ref["model"], ref["seed"], ref["prompt"], ref["version"])
+            == (provider.name, seed, PROMPT_REVISION, version("tinytroupe")),
+            "reference configuration mismatch",
+        )
+        sig = digest([sig, digest(reference)])
     memo = {"signature": sig, "events": {}, "usage": {}}
     if checkpoint and Path(checkpoint).exists():
         memo = load(checkpoint)
@@ -196,6 +230,7 @@ def simulate(c, provider, seed=17, checkpoint=None, progress=print):
             for aid, a in c["agents"].items():
                 policy = LetterPolicy(c, provider, seed, memo)
                 policy.side = side
+                policy.reference = reference
                 p = TinyPerson(aid, action_generator=policy)
                 # Similarity alone cannot invalidate two independently sampled decisions.
                 p.enable_basic_action_repetition_prevention = False
@@ -204,6 +239,7 @@ def simulate(c, provider, seed=17, checkpoint=None, progress=print):
                 p.define("alias", a["name"])
                 people.append(p)
             town = PostOffice(people)
+            town.workers = max(1, min(6, getattr(provider, "workers", 1)))
             paths[side] = []
             for day in range(1, 8):
                 town.begin(day, releases(c, side, day))
@@ -211,7 +247,7 @@ def simulate(c, provider, seed=17, checkpoint=None, progress=print):
                     1,
                     return_actions=True,
                     randomize_agents_order=False,
-                    parallelize=False,
+                    parallelize=town.workers > 1,
                 )[0]
                 require(
                     len(town.mail) == len(people) and len(result) == len(people),
@@ -235,6 +271,12 @@ def simulate(c, provider, seed=17, checkpoint=None, progress=print):
             "distinct": len(memo["events"]),
             "delivery": "next-morning",
         }
+        if reference is not None:
+            meta["sharedWith"] = digest(reference)
+            meta["reusedCalls"] = sum(
+                e["calls"] for es in reference["paths"]["open"] for e in es
+            )
+            meta["reusedTurns"] = len(c["agents"]) * len(c["days"])
         return package(c, paths, meta)
     finally:
         flush()

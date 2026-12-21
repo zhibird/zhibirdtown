@@ -56,6 +56,9 @@ def main(argv=None):
         action="store_true",
         help="Send the case and simulated letters to OpenAI.",
     )
+    gen.add_argument(
+        "--reference", type=Path, help="Reuse a matching replay's pre-fork days and open branch"
+    )
     gen.add_argument("--resume", action="store_true")
     check = commands.add_parser(
         "verify", help="Check provenance and delayed delivery. No third-party packages."
@@ -110,6 +113,7 @@ def main(argv=None):
     if opts.mlx and opts.allow_upload:
         p.error("remove --allow-upload for local inference")
     modelpath = opts.mlx.resolve() if opts.mlx else None
+    reference = load(opts.reference) if opts.reference else None
     from .providers import LocalMLX, OpenAI
 
     with isolated():
@@ -121,6 +125,7 @@ def main(argv=None):
             provider,
             seed=opts.seed,
             checkpoint=checkpoint,
+            reference=reference,
             progress=lambda x: print(x, flush=True),
         )
     dump(out, replay)

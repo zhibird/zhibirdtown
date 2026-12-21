@@ -44,6 +44,25 @@ class TestProvider(Usage):
 
 @unittest.skipUnless(importlib.util.find_spec("tinytroupe"), "optional TinyTroupe integration")
 class LiveWorld(unittest.TestCase):
+    def test_recipient_fork_reuses_only_unchanged_episodes(self):
+        with isolated():
+            from claimtown.world import simulate
+
+            reference = simulate(load(CASE), TestProvider(), 17, progress=lambda _: None)
+            case = load(CASE)
+            case["fork"]["first"] = "d"
+            engine = TestProvider()
+            engine.workers = 3
+            fork = simulate(case, engine, 17, progress=lambda _: None, reference=reference)
+            self.assertEqual(fork["paths"]["open"], reference["paths"]["open"])
+            self.assertEqual(fork["paths"]["quiet"][:2], reference["paths"]["quiet"][:2])
+            self.assertEqual(audit(fork)["quiet"][2]["reach"], ["d"])
+            self.assertEqual(fork["meta"]["usage"]["calls"], 30)
+            self.assertEqual(fork["meta"]["reusedTurns"], 42)
+            case["cards"]["W"]["fact"] = "A different log"
+            with self.assertRaises(ValueError):
+                simulate(case, TestProvider(), 17, reference=reference)
+
     def test_resume_and_replay(self):
         with isolated(), tempfile.TemporaryDirectory() as td:
             from claimtown.world import simulate

@@ -132,8 +132,6 @@ def parse(text):
 def validate_text(c, aid, known, past, obj):
     record = check_move(c, aid, known, obj)
     text = record["say"]
-    if any(text == p["say"] for p in past):
-        raise ValueError("write a different message")
 
     # Catch transcribed/fabricated numerals. This cannot check semantic entailment.
     def nums(s):
@@ -166,16 +164,23 @@ def validate_text(c, aid, known, past, obj):
 
 def ask(c, aid, day, known, inbox, past, provider, seed):
     msgs = messages(c, aid, day, known, inbox, past)
-    before = provider.calls
+    repeat = None
     for attempt in range(4):
         # No branch name in the prompt or random stream.
         key = int(digest([seed, day, aid, attempt])[:8], 16)
         raw = provider.complete(msgs, key)
         try:
             record = validate_text(c, aid, known, past, parse(raw))
-            return record, provider.calls - before, digest(msgs)
+            previous = next((v for v in past if v["say"] == record["say"]), None)
+            if previous:
+                repeat = ({**record, "repeatOf": previous["day"]}, digest(msgs))
+                raise ValueError("write a different message")
+            return record, attempt + 1, digest(msgs)
         except ValueError as exc:
             if attempt == 3:
+                # A genuine repeat is preferable to an invented replacement.
+                if repeat is not None:
+                    return repeat[0], attempt + 1, repeat[1]
                 raise RuntimeError(f"No valid decision from {aid} on day {day}: {exc}") from exc
             msgs[1]["content"] += (
                 "\nFormat repair: " + str(exc)[:220] + ". Return only valid JSON."

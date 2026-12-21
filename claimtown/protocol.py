@@ -182,6 +182,15 @@ def audit(run):
                     f"forged inventory on {side} day {d} agent {aid}",
                 )
                 check_move(c, aid, e["known"], e)
+                repeated = next(
+                    (
+                        es[ids.index(aid)]["day"]
+                        for es in days[: d - 1]
+                        if es[ids.index(aid)]["say"] == e["say"]
+                    ),
+                    None,
+                )
+                require(e.get("repeatOf") == repeated, "incorrect repetition marker")
                 require(
                     1 <= e["calls"] <= 4 and re.fullmatch(r"[a-f0-9]{64}", e["promptHash"]),
                     "invalid turn receipt",
@@ -207,8 +216,16 @@ def audit(run):
                 }
             )
         result[side] = trace
+    reused = run["meta"].get("reusedCalls", 0)
+    if reused:
+        require(
+            re.fullmatch(r"[a-f0-9]{64}", run["meta"].get("sharedWith", ""))
+            and reused == sum(e["calls"] for es in run["paths"]["open"] for e in es)
+            and run["meta"].get("reusedTurns") == 42,
+            "invalid reuse receipt",
+        )
     require(
-        run["meta"]["usage"]["calls"] >= total_calls,
+        run["meta"]["usage"]["calls"] + reused >= total_calls,
         "reported usage below logged requests",
     )
     return result

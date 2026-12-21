@@ -119,6 +119,24 @@ class ReplayTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse('["vote"]')
 
+    def test_genuine_repeat_is_flagged_after_retries(self):
+        obj = {
+            "to": "b",
+            "card": "H",
+            "say": "The headline cannot settle this.",
+            "vote": "B",
+            "move": "4",
+        }
+
+        class Repeat:
+            def complete(self, *_):
+                return json.dumps(obj)
+
+        record, calls, _ = ask(self.c, "a", 2, ["H"], [], [dict(**obj, day=1)], Repeat(), 17)
+        self.assertEqual(calls, 4)
+        self.assertEqual(record["repeatOf"], 1)
+        self.assertEqual(record["say"], obj["say"])
+
     def test_invalid_output_has_bounded_retries(self):
         class Invalid:
             calls = 0
