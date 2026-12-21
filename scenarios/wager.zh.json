@@ -1,0 +1,208 @@
+{
+  "id": "weather-vote",
+  "locale": "zh",
+  "title": "哪艘船更准点？",
+  "subtitle": "花楸港 · 渡轮之争",
+  "question": "如果把平静和风浪天气各算一半，准点率更高的是 Spark 还是 Mist？",
+  "intro": "报纸头版上，Spark 遥遥领先。但到了周三，港口按天气分组的账本解封了。跟踪六个人的信箱，再挑战把原件更快送到全镇。",
+  "fork": {
+    "day": 3,
+    "card": "W",
+    "first": "c"
+  },
+  "choices": {
+    "A": {
+      "label": "Spark",
+      "value": "平静与风浪各占一半时，Spark 的准点率更高。"
+    },
+    "B": {
+      "label": "待定",
+      "value": "证据不足，或两船打平。"
+    },
+    "C": {
+      "label": "Mist",
+      "value": "平静与风浪各占一半时，Mist 的准点率更高。"
+    }
+  },
+  "moves": {
+    "1": {
+      "label": "找分组数据",
+      "detail": "询问两条船在两种天气下的准点和总航次。"
+    },
+    "2": {
+      "label": "复核算术",
+      "detail": "各取两种天气下准点率的平均，不直接合并航次。"
+    },
+    "3": {
+      "label": "更正头版",
+      "detail": "向通勤者解释眼下的问题与原标题有何不同。"
+    },
+    "4": {
+      "label": "请人复算",
+      "detail": "请另一位同伴独立复核。"
+    }
+  },
+  "sites": {
+    "a": "议事厅",
+    "b": "报社",
+    "c": "档案馆",
+    "d": "老码头",
+    "e": "工坊",
+    "f": "茶馆"
+  },
+  "agents": {
+    "a": {
+      "name": "米娜",
+      "role": "镇长",
+      "goal": "你答应镇民给出明确结果，宁要朴素可靠的答案，也不想靠猜。",
+      "links": "bcf"
+    },
+    "b": {
+      "name": "基特",
+      "role": "记者",
+      "goal": "头版是你写的。你喜欢独家报道，但只要数字有说服力，你也愿意登报更正。",
+      "links": "ade"
+    },
+    "c": {
+      "name": "艾达",
+      "role": "港口档案员",
+      "goal": "你清楚比例和次数的区别，讨厌算糊涂账，希望比赛公平。",
+      "links": "afe"
+    },
+    "d": {
+      "name": "索尔",
+      "role": "Mist 船长",
+      "goal": "你怀疑老船分到的班次更难跑，想为船员辩护，但不会编数字。",
+      "links": "bfc"
+    },
+    "e": {
+      "name": "露",
+      "role": "码头工程师",
+      "goal": "你调校了 Spark，希望它赢。若两组数据说明它输了，也会承认。",
+      "links": "bca"
+    },
+    "f": {
+      "name": "皮普",
+      "role": "茶馆老板",
+      "goal": "你接待了不少滞留旅客。碰到数字，你总想让邻居用大白话讲清楚。",
+      "links": "acd"
+    }
+  },
+  "cards": {
+    "H": {
+      "title": "头版数字",
+      "source": "manifest.csv · all voyages",
+      "fact": "合并所有航次，Spark 准点 92/110（83.6%），Mist 准点 37/110（33.6%）。"
+    },
+    "I": {
+      "title": "计分规则",
+      "source": "Port charter §2 · fictional",
+      "fact": "先为每艘船分别算出平静与风浪天气的准点率，再取简单平均。天气在离港前记录。"
+    },
+    "B": {
+      "title": "正午截止",
+      "source": "Council notice · fictional",
+      "fact": "镇长答应在周日正午前给出答案。猜错要公开更正，也可以暂不表态。"
+    },
+    "P": {
+      "title": "赶不上车",
+      "source": "Tea shop notebook · fictional",
+      "fact": "茶馆老板听到更多关于 Mist 的抱怨。笔记里没记各类天气下的乘客人数或班次。"
+    },
+    "W": {
+      "title": "天气账本",
+      "source": "manifest.csv · grouped by boat and water",
+      "fact": "平静天气下，Spark 准点 90/100（90%），Mist 准点 10/10（100%）。风浪天气下，Spark 准点 2/10（20%），Mist 准点 27/100（27%）。"
+    },
+    "F": {
+      "title": "冬天难料",
+      "source": "Harbor calendar · fictional",
+      "fact": "天气预报说下一季风浪居多。但本题使用已经固定的历史账本。"
+    },
+    "S": {
+      "title": "派班记录",
+      "source": "Dispatcher memo · fictional",
+      "fact": "两位船长都提到调度员负责排班。天气没有随机分配，两船经历的天气比例可能不同。"
+    },
+    "L": {
+      "title": "差了多久",
+      "source": "Ledger codebook · fictional",
+      "fact": "账本只记准点或晚点，不能区分晚了一点和晚了很久。"
+    },
+    "M": {
+      "title": "密封算式",
+      "source": "Judge’s instructions · fictional",
+      "fact": "裁判允许分别比较两种天气中的准点率作为证明，前提是两组里领先的都是同一艘船。所有天气已被两组覆盖。"
+    },
+    "R": {
+      "title": "船员安排",
+      "source": "Union letter · fictional",
+      "fact": "记录月份内，船员和船都没有中途更换。记录包括早晚班。"
+    },
+    "T": {
+      "title": "旧闻重现",
+      "source": "Notice board · fictional",
+      "fact": "乘客联名信重复了头版的总体百分比，没有增加新的航次记录。"
+    },
+    "V": {
+      "title": "最后表决",
+      "source": "Public hearing · fictional",
+      "fact": "本题只问等权处理后的历史账本。它不能断言未来表现，也不能判断延误是谁造成的。"
+    }
+  },
+  "days": [
+    {
+      "title": "头版出炉",
+      "task": "看到头版，你能断言什么？向一位能核实的邻居寄出第一封信。",
+      "release": {
+        "H": "*",
+        "I": "cd"
+      }
+    },
+    {
+      "title": "失踪的分母",
+      "task": "你还缺什么资料？换一个邻居，问一个具体问题。",
+      "release": {
+        "B": "ab",
+        "P": "ef"
+      }
+    },
+    {
+      "title": "信封解封",
+      "task": "把你最有力的证据交给需要它的人。如果还无法判断，说出缺的那一项。",
+      "release": {}
+    },
+    {
+      "title": "风向有变",
+      "task": "账本可以有两种读法，哪一种才回答了本题？",
+      "release": {
+        "F": "af",
+        "S": "de"
+      }
+    },
+    {
+      "title": "算术测试",
+      "task": "如果有了答案，写出一条简短的验算。若还没有，请人提供缺失的比较。",
+      "release": {
+        "M": "ab",
+        "L": "ce"
+      }
+    },
+    {
+      "title": "联名信到了",
+      "task": "质疑一条有误导性的消息，或者帮邻居复核你的判断。",
+      "release": {
+        "R": "df",
+        "T": "bc"
+      }
+    },
+    {
+      "title": "最后一票",
+      "task": "投下最终一票，给出简明理由或指出仍缺的证据。",
+      "release": {
+        "V": "*"
+      }
+    }
+  ],
+  "speech": "forecast"
+}

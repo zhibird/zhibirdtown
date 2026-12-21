@@ -1,0 +1,6062 @@
+{
+  "open": [
+    [
+      {
+        "day": 1,
+        "id": "a",
+        "issued": [
+          "H"
+        ],
+        "inbox": [],
+        "known": [
+          "H"
+        ],
+        "vote": "B",
+        "to": "c",
+        "card": "H",
+        "move": "1",
+        "say": "Could you check how many trips each boat made and finished on time in calm and rough water separately?",
+        "calls": 1,
+        "promptHash": "7f8d436707498ce776816b6ccfb992235ff189d682f6bdb412dfb99706e0a612"
+      },
+      {
+        "day": 1,
+        "id": "b",
+        "issued": [
+          "H"
+        ],
+        "inbox": [],
+        "known": [
+          "H"
+        ],
+        "vote": "B",
+        "to": "e",
+        "card": "H",
+        "move": "1",
+        "say": "Could you check the logbook for each boat’s on-time and total trips in calm and rough water separately?",
+        "calls": 1,
+        "promptHash": "a3a714dd49144e09b542df758225a61f4f74b3622e3eddd8c59fd1ef3ebe4c04"
+      },
+      {
+        "day": 1,
+        "id": "c",
+        "issued": [
+          "H",
+          "I"
+        ],
+        "inbox": [],
+        "known": [
+          "H",
+          "I"
+        ],
+        "vote": "B",
+        "to": "e",
+        "card": "H",
+        "move": "1",
+        "say": "Could you check how many trips each boat made and finished on time in each kind of weather?",
+        "calls": 1,
+        "promptHash": "ecb31a35946e226e294e86ada4a11fe8a2d2cf199b7aa7212a1b1cdbc2963568"
+      },
+      {
+        "day": 1,
+        "id": "d",
+        "issued": [
+          "H",
+          "I"
+        ],
+        "inbox": [],
+        "known": [
+          "H",
+          "I"
+        ],
+        "vote": "B",
+        "to": "c",
+        "card": "H",
+        "move": "1",
+        "say": "Could you check the logbook for each boat’s on-time and total trips in calm and rough water separately?",
+        "calls": 1,
+        "promptHash": "6800e52f0b8aa04446736288c3b31d0fa6c55a4ccd9b3a135b059b28247a2796"
+      },
+      {
+        "day": 1,
+        "id": "e",
+        "issued": [
+          "H"
+        ],
+        "inbox": [],
+        "known": [
+          "H"
+        ],
+        "vote": "B",
+        "to": "c",
+        "card": "H",
+        "move": "1",
+        "say": "Could you check the logbook for each boat’s on-time counts and trip totals in calm and rough water?",
+        "calls": 1,
+        "promptHash": "f6750d361854633d2e95cf7a79f6213029fa852a8a55d4907b716a15329ff659"
+      },
+      {
+        "day": 1,
+        "id": "f",
+        "issued": [
+          "H"
+        ],
+        "inbox": [],
+        "known": [
+          "H"
+        ],
+        "vote": "B",
+        "to": "c",
+        "card": "H",
+        "move": "1",
+        "say": "Could you check how many trips each boat made and finished on time in calm and rough water separately?",
+        "calls": 1,
+        "promptHash": "4caad2b193504cb432416460c50c0dce73bef132e942d355ad3f23bdffe4f161"
+      }
+    ],
+    [
+      {
+        "day": 2,
+        "id": "a",
+        "issued": [
+          "B"
+        ],
+        "inbox": [],
+        "known": [
+          "B",
+          "H"
+        ],
+        "vote": "B",
+        "to": "b",
+        "card": "H",
+        "move": "1",
+        "say": "Can you find the on-time and total trip counts for each boat in calm and rough water separately?",
+        "calls": 1,
+        "promptHash": "0f85a235f25125cd87504f1bf95b2b478a064204795339c36a3138a1775d20e6"
+      },
+      {
+        "day": 2,
+        "id": "b",
+        "issued": [
+          "B"
+        ],
+        "inbox": [],
+        "known": [
+          "B",
+          "H"
+        ],
+        "vote": "B",
+        "to": "d",
+        "card": "H",
+        "move": "1",
+        "say": "Could you share Mist’s on-time and total trip counts separately for calm and rough water?",
+        "calls": 1,
+        "promptHash": "79bc62990d3eca5d756312c43b08d7bed4cdca1b75ade2d7c4fe95a03be65031"
+      },
+      {
+        "day": 2,
+        "id": "c",
+        "issued": [],
+        "inbox": [
+          {
+            "from": "a",
+            "card": "H",
+            "say": "Could you check how many trips each boat made and finished on time in calm and rough water separately?"
+          },
+          {
+            "from": "d",
+            "card": "H",
+            "say": "Could you check the logbook for each boat’s on-time and total trips in calm and rough water separately?"
+          },
+          {
+            "from": "e",
+            "card": "H",
+            "say": "Could you check the logbook for each boat’s on-time counts and trip totals in calm and rough water?"
+          },
+          {
+            "from": "f",
+            "card": "H",
+            "say": "Could you check how many trips each boat made and finished on time in calm and rough water separately?"
+          }
+        ],
+        "known": [
+          "H",
+          "I"
+        ],
+        "vote": "B",
+        "to": "a",
+        "card": "I",
+        "move": "1",
+        "say": "Could you find each boat’s on-time and total trips in calm and rough water so we can weight them equally?",
+        "calls": 1,
+        "promptHash": "82d14a666c1630f4dff344fa17f026c84776d48adc976475ff7181e1dc90974c"
+      },
+      {
+        "day": 2,
+        "id": "d",
+        "issued": [],
+        "inbox": [],
+        "known": [
+          "H",
+          "I"
+        ],
+        "vote": "B",
+        "to": "b",
+        "card": "I",
+        "move": "1",
+        "say": "Could you find each boat’s calm and rough on-time rates so we can give both conditions equal weight?",
+        "calls": 1,
+        "promptHash": "2add3dbb155a654de21667f6ad4f7c6fa111336cff8a93789e71da6775700c3b"
+      },
+      {
+        "day": 2,
+        "id": "e",
+        "issued": [
+          "P"
+        ],
+        "inbox": [
+          {
+            "from": "b",
+            "card": "H",
+            "say": "Could you check the logbook for each boat’s on-time and total trips in calm and rough water separately?"
+          },
+          {
+            "from": "c",
+            "card": "H",
+            "say": "Could you check how many trips each boat made and finished on time in each kind of weather?"
+          }
+        ],
+        "known": [
+          "H",
+          "P"
+        ],
+        "vote": "B",
+        "to": "a",
+        "card": "H",
+        "move": "1",
+        "say": "Could you find each boat’s on-time counts and total trips for calm and rough water separately?",
+        "calls": 1,
+        "promptHash": "36b7d33d3ee412583ac89cfcaffe3596ae33044cbd0790646a321c1763356fbd"
+      },
+      {
+        "day": 2,
+        "id": "f",
+        "issued": [
+          "P"
+        ],
+        "inbox": [],
+        "known": [
+          "H",
+          "P"
+        ],
+        "vote": "B",
+        "to": "d",
+        "card": "H",
+        "move": "1",
+        "say": "Could you tell me how many trips Mist made and finished on time in each kind of water?",
+        "calls": 1,
+        "promptHash": "c57362ee5443a6d250234042d035a63a15f9ed9faa5af7b9f0698f7cf290d7d7"
+      }
+    ],
+    [
+      {
+        "day": 3,
+        "id": "a",
+        "issued": [
+          "W"
+        ],
+        "inbox": [
+          {
+            "from": "c",
+            "card": "I",
+            "say": "Could you find each boat’s on-time and total trips in calm and rough water so we can weight them equally?"
+          },
+          {
+            "from": "e",
+            "card": "H",
+            "say": "Could you find each boat’s on-time counts and total trips for calm and rough water separately?"
+          }
+        ],
+        "known": [
+          "B",
+          "H",
+          "I",
+          "W"
+        ],
+        "vote": "C",
+        "to": "c",
+        "card": "W",
+        "move": "3",
+        "say": "Mist had a higher on-time rate than Spark in both calm and rough water.",
+        "calls": 1,
+        "promptHash": "21d1dce53fc8a432afe01c43419be3bce853e40a5cedc7dbf37b567e27503cba"
+      },
+      {
+        "day": 3,
+        "id": "b",
+        "issued": [
+          "W"
+        ],
+        "inbox": [
+          {
+            "from": "a",
+            "card": "H",
+            "say": "Can you find the on-time and total trip counts for each boat in calm and rough water separately?"
+          },
+          {
+            "from": "d",
+            "card": "I",
+            "say": "Could you find each boat’s calm and rough on-time rates so we can give both conditions equal weight?"
+          }
+        ],
+        "known": [
+          "B",
+          "H",
+          "I",
+          "W"
+        ],
+        "vote": "C",
+        "to": "a",
+        "card": "W",
+        "move": "3",
+        "say": "Mist beats Spark in both calm and rough water, so my pooled headline gives the wrong winner for this wager.",
+        "calls": 1,
+        "promptHash": "6eb59122e1470830ded900d57bc87249d003e7de435a34da2204b342a2df572b"
+      },
+      {
+        "day": 3,
+        "id": "c",
+        "issued": [
+          "W"
+        ],
+        "inbox": [],
+        "known": [
+          "H",
+          "I",
+          "W"
+        ],
+        "vote": "C",
+        "to": "e",
+        "card": "W",
+        "move": "3",
+        "say": "Giving both kinds of weather equal weight, Mist scores sixty-three and a half percent against Spark’s fifty-five percent.",
+        "calls": 1,
+        "promptHash": "5f0f0217596477ab5002acefd8291d406f1303f17b835719562fc81f8db6a1c0"
+      },
+      {
+        "day": 3,
+        "id": "d",
+        "issued": [
+          "W"
+        ],
+        "inbox": [
+          {
+            "from": "b",
+            "card": "H",
+            "say": "Could you share Mist’s on-time and total trip counts separately for calm and rough water?"
+          },
+          {
+            "from": "f",
+            "card": "H",
+            "say": "Could you tell me how many trips Mist made and finished on time in each kind of water?"
+          }
+        ],
+        "known": [
+          "H",
+          "I",
+          "W"
+        ],
+        "vote": "C",
+        "to": "f",
+        "card": "W",
+        "move": "3",
+        "say": "Mist was on time for all ten calm trips and twenty-seven of a hundred rough trips.",
+        "calls": 1,
+        "promptHash": "11d93f1f512e57a72d6851affb7ce833484eb388b0b0e598cc428d9b9da1ce90"
+      },
+      {
+        "day": 3,
+        "id": "e",
+        "issued": [
+          "W"
+        ],
+        "inbox": [],
+        "known": [
+          "H",
+          "P",
+          "W"
+        ],
+        "vote": "C",
+        "to": "b",
+        "card": "W",
+        "move": "3",
+        "say": "I tuned Spark, but Mist beats her in both calm and rough water, so equal weighting favors Mist.",
+        "calls": 1,
+        "promptHash": "0185ebebc1801519e3fc6b0fd4cd12c3693e980767ac6905a8034e83fea75302"
+      },
+      {
+        "day": 3,
+        "id": "f",
+        "issued": [
+          "W"
+        ],
+        "inbox": [],
+        "known": [
+          "H",
+          "P",
+          "W"
+        ],
+        "vote": "C",
+        "to": "a",
+        "card": "W",
+        "move": "3",
+        "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent.",
+        "calls": 1,
+        "promptHash": "140e08bbd761fda5413a480cff848b4a48a8c78fb782197ec88afb8a7226d421"
+      }
+    ],
+    [
+      {
+        "day": 4,
+        "id": "a",
+        "issued": [
+          "F"
+        ],
+        "inbox": [
+          {
+            "from": "b",
+            "card": "W",
+            "say": "Mist beats Spark in both calm and rough water, so my pooled headline gives the wrong winner for this wager."
+          },
+          {
+            "from": "f",
+            "card": "W",
+            "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent."
+          }
+        ],
+        "known": [
+          "B",
+          "F",
+          "H",
+          "I",
+          "W"
+        ],
+        "vote": "C",
+        "to": "b",
+        "card": "I",
+        "move": "3",
+        "say": "The wager gives calm and rough water equal weight rather than counting every trip equally.",
+        "calls": 1,
+        "promptHash": "fd8f718de3a941954fa1b3bab57af2c9257a44e6eb561cffed24516ef9bb090f"
+      },
+      {
+        "day": 4,
+        "id": "b",
+        "issued": [],
+        "inbox": [
+          {
+            "from": "e",
+            "card": "W",
+            "say": "I tuned Spark, but Mist beats her in both calm and rough water, so equal weighting favors Mist."
+          }
+        ],
+        "known": [
+          "B",
+          "H",
+          "I",
+          "W"
+        ],
+        "vote": "C",
+        "to": "e",
+        "card": "W",
+        "move": "3",
+        "say": "Giving calm and rough water equal weight puts Mist eight and a half percentage points ahead of Spark.",
+        "calls": 1,
+        "promptHash": "f983c11ec8ce0d4e6c29bbd16b07349fc7ec74527281b7cb3cd1c18f7e7afbde"
+      },
+      {
+        "day": 4,
+        "id": "c",
+        "issued": [],
+        "inbox": [
+          {
+            "from": "a",
+            "card": "W",
+            "say": "Mist had a higher on-time rate than Spark in both calm and rough water."
+          }
+        ],
+        "known": [
+          "H",
+          "I",
+          "W"
+        ],
+        "vote": "C",
+        "to": "f",
+        "card": "I",
+        "move": "3",
+        "say": "The wager gives calm and rough water equal weight rather than counting every trip equally.",
+        "calls": 1,
+        "promptHash": "34b56b27eee3db9ab66df91209874a65f7b61250fc488103286170e6cfeae84f"
+      },
+      {
+        "day": 4,
+        "id": "d",
+        "issued": [
+          "S"
+        ],
+        "inbox": [],
+        "known": [
+          "H",
+          "I",
+          "S",
+          "W"
+        ],
+        "vote": "C",
+        "to": "c",
+        "card": "W",
+        "move": "3",
+        "say": "Our Mist crew beat Spark on punctuality in both calm and rough water.",
+        "calls": 1,
+        "promptHash": "d85e2c36de00d8f2fdca3407d48b1c21da8d6f43eb91ec2ec1618ef57e0286ae"
+      },
+      {
+        "day": 4,
+        "id": "e",
+        "issued": [
+          "S"
+        ],
+        "inbox": [
+          {
+            "from": "c",
+            "card": "W",
+            "say": "Giving both kinds of weather equal weight, Mist scores sixty-three and a half percent against Spark’s fifty-five percent."
+          }
+        ],
+        "known": [
+          "H",
+          "P",
+          "S",
+          "W"
+        ],
+        "vote": "C",
+        "to": "a",
+        "card": "W",
+        "move": "3",
+        "say": "Spark leads on pooled trips, but giving calm and rough water equal weight puts Mist ahead.",
+        "calls": 1,
+        "promptHash": "9b6937ef9bd7858c7c52961ceb07f0fdbf854fc2cc132d342fa933013fa19a7a"
+      },
+      {
+        "day": 4,
+        "id": "f",
+        "issued": [
+          "F"
+        ],
+        "inbox": [
+          {
+            "from": "d",
+            "card": "W",
+            "say": "Mist was on time for all ten calm trips and twenty-seven of a hundred rough trips."
+          }
+        ],
+        "known": [
+          "F",
+          "H",
+          "P",
+          "W"
+        ],
+        "vote": "C",
+        "to": "c",
+        "card": "W",
+        "move": "3",
+        "say": "Counting calm and rough water equally gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+        "calls": 1,
+        "promptHash": "1b0293ba5dfb08c0dec856fb7346e37af285a33f2798e48dd07890559e862368"
+      }
+    ],
+    [
+      {
+        "day": 5,
+        "id": "a",
+        "issued": [
+          "M"
+        ],
+        "inbox": [
+          {
+            "from": "e",
+            "card": "W",
+            "say": "Spark leads on pooled trips, but giving calm and rough water equal weight puts Mist ahead."
+          }
+        ],
+        "known": [
+          "B",
+          "F",
+          "H",
+          "I",
+          "M",
+          "W"
+        ],
+        "vote": "C",
+        "to": "f",
+        "card": "W",
+        "move": "3",
+        "say": "Mist was more punctual than Spark in both calm and rough water, so it wins with equal weighting.",
+        "calls": 1,
+        "promptHash": "498d34873fc3704fbf1d8c17120c07e7cb13fbd188df41126e5aa5c1dfd4eb98"
+      },
+      {
+        "day": 5,
+        "id": "b",
+        "issued": [
+          "M"
+        ],
+        "inbox": [
+          {
+            "from": "a",
+            "card": "I",
+            "say": "The wager gives calm and rough water equal weight rather than counting every trip equally."
+          }
+        ],
+        "known": [
+          "B",
+          "H",
+          "I",
+          "M",
+          "W"
+        ],
+        "vote": "C",
+        "to": "a",
+        "card": "W",
+        "move": "3",
+        "say": "Averaging calm and rough rates equally puts Mist eight and a half percentage points ahead of Spark.",
+        "calls": 1,
+        "promptHash": "7b3fb656b41d9080547b6e8dbc4e8cd6f7304f9dc818d36908d5ca216df210eb"
+      },
+      {
+        "day": 5,
+        "id": "c",
+        "issued": [
+          "L"
+        ],
+        "inbox": [
+          {
+            "from": "d",
+            "card": "W",
+            "say": "Our Mist crew beat Spark on punctuality in both calm and rough water."
+          },
+          {
+            "from": "f",
+            "card": "W",
+            "say": "Counting calm and rough water equally gives Mist sixty-three and a half percent against Spark’s fifty-five percent."
+          }
+        ],
+        "known": [
+          "H",
+          "I",
+          "L",
+          "W"
+        ],
+        "vote": "C",
+        "to": "a",
+        "card": "W",
+        "move": "3",
+        "say": "Averaging the two weather rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+        "calls": 1,
+        "promptHash": "e232ae40d6103a07e4cadd93827b8f0350494bf98ffab078e925793b187df9df"
+      },
+      {
+        "day": 5,
+        "id": "d",
+        "issued": [],
+        "inbox": [],
+        "known": [
+          "H",
+          "I",
+          "S",
+          "W"
+        ],
+        "vote": "C",
+        "to": "b",
+        "card": "W",
+        "move": "3",
+        "say": "Weight calm and rough equally and our Mist crew scores sixty-three and a half percent against Spark’s fifty-five.",
+        "calls": 1,
+        "promptHash": "c0466137f85810d67f9497b5c335b123ae17a833c6f78f02f30bb66041ebf424"
+      },
+      {
+        "day": 5,
+        "id": "e",
+        "issued": [
+          "L"
+        ],
+        "inbox": [
+          {
+            "from": "b",
+            "card": "W",
+            "say": "Giving calm and rough water equal weight puts Mist eight and a half percentage points ahead of Spark."
+          }
+        ],
+        "known": [
+          "H",
+          "L",
+          "P",
+          "S",
+          "W"
+        ],
+        "vote": "C",
+        "to": "c",
+        "card": "W",
+        "move": "3",
+        "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+        "calls": 1,
+        "promptHash": "10469ba0526c809d336919a2d688a40c15f373dfbc87683113b219f1074a2e7c"
+      },
+      {
+        "day": 5,
+        "id": "f",
+        "issued": [],
+        "inbox": [
+          {
+            "from": "c",
+            "card": "I",
+            "say": "The wager gives calm and rough water equal weight rather than counting every trip equally."
+          }
+        ],
+        "known": [
+          "F",
+          "H",
+          "I",
+          "P",
+          "W"
+        ],
+        "vote": "C",
+        "to": "d",
+        "card": "W",
+        "move": "3",
+        "say": "Averaging calm and rough rates equally gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+        "calls": 1,
+        "promptHash": "534f18dfe8a450e8f7f4979caed18737c51ca76ef7c3a6a869e24d666ed0b287"
+      }
+    ],
+    [
+      {
+        "day": 6,
+        "id": "a",
+        "issued": [],
+        "inbox": [
+          {
+            "from": "b",
+            "card": "W",
+            "say": "Averaging calm and rough rates equally puts Mist eight and a half percentage points ahead of Spark."
+          },
+          {
+            "from": "c",
+            "card": "W",
+            "say": "Averaging the two weather rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent."
+          }
+        ],
+        "known": [
+          "B",
+          "F",
+          "H",
+          "I",
+          "M",
+          "W"
+        ],
+        "vote": "C",
+        "to": "b",
+        "card": "H",
+        "move": "3",
+        "say": "The front page misleadingly favors Spark because it pools trips instead of giving each weather condition equal weight.",
+        "calls": 1,
+        "promptHash": "8f15d5fa8da2c414d1a2db9f4030ba9f60f5cc701c80c61c3821e5a67f21833a"
+      },
+      {
+        "day": 6,
+        "id": "b",
+        "issued": [
+          "T"
+        ],
+        "inbox": [
+          {
+            "from": "d",
+            "card": "W",
+            "say": "Weight calm and rough equally and our Mist crew scores sixty-three and a half percent against Spark’s fifty-five."
+          }
+        ],
+        "known": [
+          "B",
+          "H",
+          "I",
+          "M",
+          "T",
+          "W"
+        ],
+        "vote": "C",
+        "to": "d",
+        "card": "W",
+        "move": "3",
+        "say": "My headline missed that Mist beat Spark in both calm and rough water.",
+        "calls": 1,
+        "promptHash": "cd2f9f5e29f37a20cc6bcb763e571a38a3272efd1eba9c139181133712198e6e"
+      },
+      {
+        "day": 6,
+        "id": "c",
+        "issued": [
+          "T"
+        ],
+        "inbox": [
+          {
+            "from": "e",
+            "card": "W",
+            "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent."
+          }
+        ],
+        "known": [
+          "H",
+          "I",
+          "L",
+          "T",
+          "W"
+        ],
+        "vote": "C",
+        "to": "f",
+        "card": "W",
+        "move": "3",
+        "say": "Mist had a higher on-time rate than Spark in both calm and rough water.",
+        "calls": 1,
+        "promptHash": "890795e5b65a3e0c4de6e4ed8e2187bc3c21f70eeee4f83faa26d2ba20644f37"
+      },
+      {
+        "day": 6,
+        "id": "d",
+        "issued": [
+          "R"
+        ],
+        "inbox": [
+          {
+            "from": "f",
+            "card": "W",
+            "say": "Averaging calm and rough rates equally gives Mist sixty-three and a half percent against Spark’s fifty-five percent."
+          }
+        ],
+        "known": [
+          "H",
+          "I",
+          "R",
+          "S",
+          "W"
+        ],
+        "vote": "C",
+        "to": "c",
+        "card": "W",
+        "move": "3",
+        "say": "Give calm and rough equal weight and Mist scores sixty-three and a half percent against Spark’s fifty-five.",
+        "calls": 1,
+        "promptHash": "ce0c39e7b548178a30488c2fc5d07179ff8f8db43b62a5b482edd3d20c891f4c"
+      },
+      {
+        "day": 6,
+        "id": "e",
+        "issued": [],
+        "inbox": [],
+        "known": [
+          "H",
+          "L",
+          "P",
+          "S",
+          "W"
+        ],
+        "vote": "C",
+        "to": "b",
+        "card": "W",
+        "move": "3",
+        "say": "I tuned Spark, but Mist beat her on punctuality in both calm and rough water.",
+        "calls": 2,
+        "promptHash": "4e76a5d3b0beb1b161ce297de9dbd0081a16faa8108f3d808dbef13b44b0a058"
+      },
+      {
+        "day": 6,
+        "id": "f",
+        "issued": [
+          "R"
+        ],
+        "inbox": [
+          {
+            "from": "a",
+            "card": "W",
+            "say": "Mist was more punctual than Spark in both calm and rough water, so it wins with equal weighting."
+          }
+        ],
+        "known": [
+          "F",
+          "H",
+          "I",
+          "P",
+          "R",
+          "W"
+        ],
+        "vote": "C",
+        "to": "a",
+        "card": "W",
+        "move": "3",
+        "say": "Giving both kinds of weather equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent.",
+        "calls": 1,
+        "promptHash": "841ec755939982917c803f99ddade34607830e258da8257bb33514e97c32e617"
+      }
+    ],
+    [
+      {
+        "day": 7,
+        "id": "a",
+        "issued": [
+          "V"
+        ],
+        "inbox": [
+          {
+            "from": "f",
+            "card": "W",
+            "say": "Giving both kinds of weather equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent."
+          }
+        ],
+        "known": [
+          "B",
+          "F",
+          "H",
+          "I",
+          "M",
+          "V",
+          "W"
+        ],
+        "vote": "C",
+        "to": "c",
+        "card": "W",
+        "move": "3",
+        "say": "Mist wins because its on-time rate was higher than Spark’s in both calm and rough water.",
+        "calls": 1,
+        "promptHash": "505fb2b7952c2dada7f61b14c55d4118d2787eaad0f1ad0a58325e7143b96e43"
+      },
+      {
+        "day": 7,
+        "id": "b",
+        "issued": [
+          "V"
+        ],
+        "inbox": [
+          {
+            "from": "a",
+            "card": "H",
+            "say": "The front page misleadingly favors Spark because it pools trips instead of giving each weather condition equal weight."
+          },
+          {
+            "from": "e",
+            "card": "W",
+            "say": "I tuned Spark, but Mist beat her on punctuality in both calm and rough water."
+          }
+        ],
+        "known": [
+          "B",
+          "H",
+          "I",
+          "M",
+          "T",
+          "V",
+          "W"
+        ],
+        "vote": "C",
+        "to": "a",
+        "card": "W",
+        "move": "3",
+        "say": "My headline needs correcting because Mist beat Spark on punctuality in both calm and rough water.",
+        "calls": 1,
+        "promptHash": "692a30b15ab94b2132d978902ce8dd24246039d396e1fa69370e47ddb8ebca7b"
+      },
+      {
+        "day": 7,
+        "id": "c",
+        "issued": [
+          "V"
+        ],
+        "inbox": [
+          {
+            "from": "d",
+            "card": "W",
+            "say": "Give calm and rough equal weight and Mist scores sixty-three and a half percent against Spark’s fifty-five."
+          }
+        ],
+        "known": [
+          "H",
+          "I",
+          "L",
+          "T",
+          "V",
+          "W"
+        ],
+        "vote": "C",
+        "to": "a",
+        "card": "W",
+        "move": "3",
+        "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent.",
+        "calls": 1,
+        "promptHash": "67016c2b3bf604d07fff6ef65d4c22688a0d00cf5deed4f6d12d9a6b10d92476"
+      },
+      {
+        "day": 7,
+        "id": "d",
+        "issued": [
+          "V"
+        ],
+        "inbox": [
+          {
+            "from": "b",
+            "card": "W",
+            "say": "My headline missed that Mist beat Spark in both calm and rough water."
+          }
+        ],
+        "known": [
+          "H",
+          "I",
+          "R",
+          "S",
+          "V",
+          "W"
+        ],
+        "vote": "C",
+        "to": "b",
+        "card": "W",
+        "move": "3",
+        "say": "With calm and rough weighted equally, our Mist crew wins at sixty-three and a half percent against Spark’s fifty-five.",
+        "calls": 1,
+        "promptHash": "ccd99f7a31e9d5c0ddda38794a0b10ba0a29dab314753a0a8515d33e8e32a94c"
+      },
+      {
+        "day": 7,
+        "id": "e",
+        "issued": [
+          "V"
+        ],
+        "inbox": [],
+        "known": [
+          "H",
+          "L",
+          "P",
+          "S",
+          "V",
+          "W"
+        ],
+        "vote": "C",
+        "to": "a",
+        "card": "W",
+        "move": "3",
+        "say": "With calm and rough water weighted equally, Mist wins at sixty-three and a half percent against Spark’s fifty-five percent.",
+        "calls": 1,
+        "promptHash": "c69c867cad2e20ceedbfcbb7fb114b1d6960ad60e02bdb81a3742a1526aafbdd"
+      },
+      {
+        "day": 7,
+        "id": "f",
+        "issued": [
+          "V"
+        ],
+        "inbox": [
+          {
+            "from": "c",
+            "card": "W",
+            "say": "Mist had a higher on-time rate than Spark in both calm and rough water."
+          }
+        ],
+        "known": [
+          "F",
+          "H",
+          "I",
+          "P",
+          "R",
+          "V",
+          "W"
+        ],
+        "vote": "C",
+        "to": "c",
+        "card": "W",
+        "move": "3",
+        "say": "Mist beat Spark in both kinds of water, so it wins when each counts equally.",
+        "calls": 2,
+        "promptHash": "6931938874bf0eed5330d9f48ca9e3ec4f4cdcb5ec962482bd20f5e1d5cf5700"
+      }
+    ]
+  ],
+  "tails": {
+    "a": {
+      "meta": {
+        "model": "gpt-6.3-astra",
+        "engine": "tinytroupe",
+        "version": "0.9.0",
+        "seed": 17,
+        "prompt": "letters-1.0",
+        "usage": {
+          "calls": 32,
+          "input": 21972,
+          "output": 1509,
+          "usdEstimate": 0.236136
+        },
+        "distinct": 72,
+        "delivery": "next-morning",
+        "sharedWith": "fdcedaa5f656957ce3853f88b656ee9a067268ac7cf7ea254848a7fa697ff2ff",
+        "reusedCalls": 44,
+        "reusedTurns": 42,
+        "engineRevision": "8449140d1fef6be67660baff49eb4f68dead0782",
+        "replicate": 17,
+        "sampling": "Independent API completions. Run labels, no provider seed.",
+        "reasoningEffort": "low"
+      },
+      "caseHash": "90d6a7140067c14af0f5bb5ef7b16843b84c4817cfbfcacbec8e419ec8ddb760",
+      "hash": "20c6e3f3e2f570223bc7da34581575aec59b0e62a1d0335df987410af7cf3785",
+      "tail": [
+        [
+          {
+            "day": 3,
+            "id": "a",
+            "issued": [
+              "W"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trips in calm and rough water so we can weight them equally?"
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Could you find each boat’s on-time counts and total trips for calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Mist has a higher on-time rate than Spark in both calm and rough water.",
+            "calls": 1,
+            "promptHash": "21d1dce53fc8a432afe01c43419be3bce853e40a5cedc7dbf37b567e27503cba"
+          },
+          {
+            "day": 3,
+            "id": "b",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "H",
+                "say": "Can you find the on-time and total trip counts for each boat in calm and rough water separately?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you find each boat’s calm and rough on-time rates so we can give both conditions equal weight?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "I",
+            "move": "1",
+            "say": "To weight both conditions equally, we need each boat’s on-time and total trip counts separately for calm and rough water.",
+            "calls": 1,
+            "promptHash": "37658ba993012510dcdec10d06dfb3a5aafd7c8688d7d2198ce10c4fe5f7390f"
+          },
+          {
+            "day": 3,
+            "id": "c",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find the on-time and total trip counts for each boat in calm and rough water?",
+            "calls": 1,
+            "promptHash": "e31973130aa169189b5002592a9155f9142610bc95ae0fe95a91586bacf19cd5"
+          },
+          {
+            "day": 3,
+            "id": "d",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "H",
+                "say": "Could you share Mist’s on-time and total trip counts separately for calm and rough water?"
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could you tell me how many trips Mist made and finished on time in each kind of water?"
+              }
+            ],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "We need each boat’s on-time and total trip counts in calm and rough water separately to score them equally.",
+            "calls": 1,
+            "promptHash": "d9822ce5d2fcdb6a54c262f18045659a7b5193dc94c7bbee0f3dadf8d1a9f9e2"
+          },
+          {
+            "day": 3,
+            "id": "e",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "P"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "H",
+            "move": "1",
+            "say": "Spark leads overall, but we need each boat’s on-time counts and trip totals separately for calm and rough water.",
+            "calls": 1,
+            "promptHash": "da89e30c2f29c4a13c087b22355c10c7c8369946bfc2227ff2e7b861bda7927f"
+          },
+          {
+            "day": 3,
+            "id": "f",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "P"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "H",
+            "move": "1",
+            "say": "Could we get each boat’s total trips and on-time trips separately for calm and rough water?",
+            "calls": 1,
+            "promptHash": "9615436ab99b19f38a38f41878a6a26ee7617b55cc38f5ffc23211f7e75522bc"
+          }
+        ],
+        [
+          {
+            "day": 4,
+            "id": "a",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "I",
+                "say": "To weight both conditions equally, we need each boat’s on-time and total trip counts separately for calm and rough water."
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could we get each boat’s total trips and on-time trips separately for calm and rough water?"
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "W"
+            ],
+            "vote": "C",
+            "to": "f",
+            "card": "W",
+            "move": "2",
+            "say": "Mist beats Spark in both calm and rough water, even though Spark leads when all trips are pooled.",
+            "calls": 1,
+            "promptHash": "1cbd2016dfce4a476c4d83d5acf2c35bbddabd0a5d5b3afd6560735731e990d0"
+          },
+          {
+            "day": 4,
+            "id": "b",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Spark leads overall, but we need each boat’s on-time counts and trip totals separately for calm and rough water."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "e",
+            "card": "I",
+            "move": "1",
+            "say": "My headline pooled all trips, but the wager gives calm and rough water equal weight.",
+            "calls": 1,
+            "promptHash": "dd4fcb8b6f9f1e07aac17a3635a87c69b6b5f51a0833de2bb963f8b85abca7a3"
+          },
+          {
+            "day": 4,
+            "id": "c",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "Mist has a higher on-time rate than Spark in both calm and rough water."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "W"
+            ],
+            "vote": "C",
+            "to": "e",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist ahead by eight and a half percentage points.",
+            "calls": 1,
+            "promptHash": "797690b3e338fc0d20f0b15ccb87868157886a86b7f7a928e464172373917e5f"
+          },
+          {
+            "day": 4,
+            "id": "d",
+            "issued": [
+              "S"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "S"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "I",
+            "move": "1",
+            "say": "Could you pull both boats’ on-time and total trip counts by weather so we can score the wager fairly?",
+            "calls": 1,
+            "promptHash": "2ba365d100554569872e0615f337e81a3e8f475503ab2b91bb8dc46f83e076b1"
+          },
+          {
+            "day": 4,
+            "id": "e",
+            "issued": [
+              "S"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "P",
+              "S"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "H",
+            "move": "1",
+            "say": "Spark leads on pooled trips, but the wager needs each boat’s calm and rough rates averaged equally.",
+            "calls": 1,
+            "promptHash": "00c219479a8099c111dd252ae75bda3f9feba4f7bc08c6431887a4f04b71942e"
+          },
+          {
+            "day": 4,
+            "id": "f",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find the on-time and total trip counts for each boat in calm and rough water?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "We need each boat’s on-time and total trip counts in calm and rough water separately to score them equally."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "H",
+            "move": "1",
+            "say": "The front page puts Spark ahead overall, but it doesn’t show how either boat did in each kind of water.",
+            "calls": 1,
+            "promptHash": "4680fbb614b8889bdab8d4accde295ad66df9b9427a402ab9e424ab5b6b20604"
+          }
+        ],
+        [
+          {
+            "day": 5,
+            "id": "a",
+            "issued": [
+              "M"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beats Spark on punctuality in both calm and rough water, so equal weighting favors Mist.",
+            "calls": 1,
+            "promptHash": "baf059904d506f25f3a4b249150e3a5b8cd4bbb58636d91675fd144be49e2531"
+          },
+          {
+            "day": 5,
+            "id": "b",
+            "issued": [
+              "M"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M"
+            ],
+            "vote": "B",
+            "to": "d",
+            "card": "I",
+            "move": "1",
+            "say": "Can you get both boats’ on-time rates for calm and rough water separately so we can compare them fairly?",
+            "calls": 1,
+            "promptHash": "f6c4260fa161f36cee1c190c8f387e00fcb8ad190fd87ab468e7d1862054ef22"
+          },
+          {
+            "day": 5,
+            "id": "c",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you pull both boats’ on-time and total trip counts by weather so we can score the wager fairly?"
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Spark leads on pooled trips, but the wager needs each boat’s calm and rough rates averaged equally."
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "The front page puts Spark ahead overall, but it doesn’t show how either boat did in each kind of water."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "W"
+            ],
+            "vote": "C",
+            "to": "f",
+            "card": "W",
+            "move": "3",
+            "say": "Averaging the calm and rough rates equally puts Mist ahead by eight and a half percentage points.",
+            "calls": 1,
+            "promptHash": "3ba278fb61c4c404dfb13d2dc7b0520fa5a87746b1af44638a30834406added2"
+          },
+          {
+            "day": 5,
+            "id": "d",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "S"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trip counts in calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "0ed9ae958d5239f616f3c41dbc89cbf78f3285b53aed400eebde53c559109982"
+          },
+          {
+            "day": 5,
+            "id": "e",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "I",
+                "say": "My headline pooled all trips, but the wager gives calm and rough water equal weight."
+              },
+              {
+                "from": "c",
+                "card": "W",
+                "say": "Giving calm and rough water equal weight puts Mist ahead by eight and a half percentage points."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "I tuned Spark, but averaging both weather rates gives Mist sixty-three and a half percent against Spark’s fifty-five.",
+            "calls": 1,
+            "promptHash": "5a167ce6cce97974e023d5459c1a152207369cd4a37cfe2b4ecc4b5859d66a7c"
+          },
+          {
+            "day": 5,
+            "id": "f",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "Mist beats Spark in both calm and rough water, even though Spark leads when all trips are pooled."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight, Mist averages sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "92cc4b5b29d307c8b2700c3b5798755a1f7259d8c562b989402c55c891172dfa"
+          }
+        ],
+        [
+          {
+            "day": 6,
+            "id": "a",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "f",
+                "card": "W",
+                "say": "Giving calm and rough water equal weight, Mist averages sixty-three and a half percent against Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "With calm and rough water weighted equally, Mist averages sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "5f5fb4bbfe1dd520e4366d77385c18a3cfb1bc71f43b91588b71035118a1b361"
+          },
+          {
+            "day": 6,
+            "id": "b",
+            "issued": [
+              "T"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "Mist beats Spark on punctuality in both calm and rough water, so equal weighting favors Mist."
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trip counts in calm and rough water separately?"
+              },
+              {
+                "from": "e",
+                "card": "W",
+                "say": "I tuned Spark, but averaging both weather rates gives Mist sixty-three and a half percent against Spark’s fifty-five."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "My headline missed the split, but Mist beats Spark in both calm and rough water.",
+            "calls": 1,
+            "promptHash": "3776552ba34d0ba8bd93a0c7b8064ae3fb889d24b8c6899f833461066999d14b"
+          },
+          {
+            "day": 6,
+            "id": "c",
+            "issued": [
+              "T"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist had a higher on-time rate than Spark in both calm and rough water.",
+            "calls": 2,
+            "promptHash": "6ab74243ed6e527a86707db35b0cd1f9e2697a0253ffc54bb26e173262225e93"
+          },
+          {
+            "day": 6,
+            "id": "d",
+            "issued": [
+              "R"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "I",
+                "say": "Can you get both boats’ on-time rates for calm and rough water separately so we can compare them fairly?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "R",
+              "S"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "H",
+            "move": "1",
+            "say": "The front page gives Spark the lead overall, but those pooled totals cannot settle the equal weather wager.",
+            "calls": 1,
+            "promptHash": "600ee1e52b847f4f84f07d9dd74632f1eea48921341e58b8f196402f12dd2c50"
+          },
+          {
+            "day": 6,
+            "id": "e",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beats my Spark in both calm and rough water, so equal weighting gives Mist the win.",
+            "calls": 1,
+            "promptHash": "a0aee95c86f3e721379c6910a2d41cee2a3eda380f1049ebfcb024c9a90df86e"
+          },
+          {
+            "day": 6,
+            "id": "f",
+            "issued": [
+              "R"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "W",
+                "say": "Averaging the calm and rough rates equally puts Mist ahead by eight and a half percentage points."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "I checked the averages too, and Mist leads by eight and a half percentage points when both kinds of water count equally.",
+            "calls": 1,
+            "promptHash": "65fc92fa693133521ca7df64a0abddbfb2d091f6983dc009cac6a595e6f88b0c"
+          }
+        ],
+        [
+          {
+            "day": 7,
+            "id": "a",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "My headline missed the split, but Mist beats Spark in both calm and rough water."
+              },
+              {
+                "from": "c",
+                "card": "W",
+                "say": "Mist had a higher on-time rate than Spark in both calm and rough water."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Mist wins on punctuality because its on-time rate is higher in both calm and rough water.",
+            "calls": 1,
+            "promptHash": "40482bf99ebd7a2fc7f1df0676a20a3af489d28a59f49bc605239e080946907d"
+          },
+          {
+            "day": 7,
+            "id": "b",
+            "issued": [
+              "V"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "d",
+            "card": "W",
+            "move": "3",
+            "say": "My headline needs correcting because Mist beat Spark on punctuality in both calm and rough water.",
+            "calls": 1,
+            "promptHash": "969c6140932a26671583c80128932cc561a1f04cb4eab72784d4c42db0cf2264"
+          },
+          {
+            "day": 7,
+            "id": "c",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "With calm and rough water weighted equally, Mist averages sixty-three and a half percent against Spark’s fifty-five percent."
+              },
+              {
+                "from": "e",
+                "card": "W",
+                "say": "Mist beats my Spark in both calm and rough water, so equal weighting gives Mist the win."
+              },
+              {
+                "from": "f",
+                "card": "W",
+                "say": "I checked the averages too, and Mist leads by eight and a half percentage points when both kinds of water count equally."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "e",
+            "card": "W",
+            "move": "3",
+            "say": "Giving both kinds of water equal weight puts Mist at sixty-three and a half percent and Spark at fifty-five.",
+            "calls": 2,
+            "promptHash": "273937b16ff46fe04883c8c4b41696e1f52aa701dd9251a05e56e4b1745117ee"
+          },
+          {
+            "day": 7,
+            "id": "d",
+            "issued": [
+              "V"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "R",
+              "S",
+              "V"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "H",
+            "move": "1",
+            "say": "Could you split the front page totals into calm and rough trips for each boat, including on-time counts?",
+            "calls": 1,
+            "promptHash": "ec25b64980c8f52fd924b15b153c4c9d23495bf7da58bece00c1a4a2f392a2a2"
+          },
+          {
+            "day": 7,
+            "id": "e",
+            "issued": [
+              "V"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "I tuned Spark, but weighting both waters equally gives Mist sixty-three and a half percent against Spark’s fifty-five.",
+            "calls": 1,
+            "promptHash": "c45ce4cad3132ee67fedfd069c99179d826880d59da182cf433cb184a518dff8"
+          },
+          {
+            "day": 7,
+            "id": "f",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "d",
+                "card": "H",
+                "say": "The front page gives Spark the lead overall, but those pooled totals cannot settle the equal weather wager."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "d",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight, Mist wins by eight and a half percentage points.",
+            "calls": 1,
+            "promptHash": "b16745fd0bde376229c3f89c95fcfda1fffac358a4e6a8a88e457c54223efc17"
+          }
+        ]
+      ]
+    },
+    "b": {
+      "meta": {
+        "model": "gpt-6.3-astra",
+        "engine": "tinytroupe",
+        "version": "0.9.0",
+        "seed": 17,
+        "prompt": "letters-1.0",
+        "usage": {
+          "calls": 31,
+          "input": 21138,
+          "output": 1477,
+          "usdEstimate": 0.228184
+        },
+        "distinct": 72,
+        "delivery": "next-morning",
+        "sharedWith": "fdcedaa5f656957ce3853f88b656ee9a067268ac7cf7ea254848a7fa697ff2ff",
+        "reusedCalls": 44,
+        "reusedTurns": 42,
+        "engineRevision": "8449140d1fef6be67660baff49eb4f68dead0782",
+        "replicate": 17,
+        "sampling": "Independent API completions. Run labels, no provider seed.",
+        "reasoningEffort": "low"
+      },
+      "caseHash": "8ea0ec974c8af936d8de58263723a08b27d09f1c304fe10f61e13bf9a9644802",
+      "hash": "9cd668976103acf33696c1926c62dd695e91490ae5cd6179902c089257dd8493",
+      "tail": [
+        [
+          {
+            "day": 3,
+            "id": "a",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trips in calm and rough water so we can weight them equally?"
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Could you find each boat’s on-time counts and total trips for calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trip counts for calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "d3e68077c3d5c0d0a4f25786c94357e230cad59f1a637e14bb19aabbcafd34e5"
+          },
+          {
+            "day": 3,
+            "id": "b",
+            "issued": [
+              "W"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "H",
+                "say": "Can you find the on-time and total trip counts for each boat in calm and rough water separately?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you find each boat’s calm and rough on-time rates so we can give both conditions equal weight?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beats Spark in both calm and rough water, so my pooled headline got the wager wrong.",
+            "calls": 1,
+            "promptHash": "6eb59122e1470830ded900d57bc87249d003e7de435a34da2204b342a2df572b"
+          },
+          {
+            "day": 3,
+            "id": "c",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trips in calm and rough water so we can average their rates?",
+            "calls": 1,
+            "promptHash": "e31973130aa169189b5002592a9155f9142610bc95ae0fe95a91586bacf19cd5"
+          },
+          {
+            "day": 3,
+            "id": "d",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "H",
+                "say": "Could you share Mist’s on-time and total trip counts separately for calm and rough water?"
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could you tell me how many trips Mist made and finished on time in each kind of water?"
+              }
+            ],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "We need each boat’s on-time and total trips in calm and rough water separately to score them equally.",
+            "calls": 1,
+            "promptHash": "d9822ce5d2fcdb6a54c262f18045659a7b5193dc94c7bbee0f3dadf8d1a9f9e2"
+          },
+          {
+            "day": 3,
+            "id": "e",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "P"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "H",
+            "move": "1",
+            "say": "Spark leads overall, but we need each boat’s on-time counts and trip totals separately for calm and rough water.",
+            "calls": 1,
+            "promptHash": "da89e30c2f29c4a13c087b22355c10c7c8369946bfc2227ff2e7b861bda7927f"
+          },
+          {
+            "day": 3,
+            "id": "f",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "P"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "H",
+            "move": "1",
+            "say": "The front page leaves out how many trips each boat made and finished on time in each kind of water.",
+            "calls": 1,
+            "promptHash": "9615436ab99b19f38a38f41878a6a26ee7617b55cc38f5ffc23211f7e75522bc"
+          }
+        ],
+        [
+          {
+            "day": 4,
+            "id": "a",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "Mist beats Spark in both calm and rough water, so my pooled headline got the wager wrong."
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "The front page leaves out how many trips each boat made and finished on time in each kind of water."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist ahead despite Spark’s higher pooled rate.",
+            "calls": 1,
+            "promptHash": "bda10299665e6eb24647144e3e089bfce7d7be3e81bfe3f52e0b94606718fafa"
+          },
+          {
+            "day": 4,
+            "id": "b",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Spark leads overall, but we need each boat’s on-time counts and trip totals separately for calm and rough water."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "W"
+            ],
+            "vote": "C",
+            "to": "e",
+            "card": "W",
+            "move": "3",
+            "say": "My headline favored Spark overall, but Mist wins when calm and rough water count equally.",
+            "calls": 1,
+            "promptHash": "a3719c95b8a30e9262a643e0f980359d2b79d1d1de8c23be7718c2fc3b14c3dd"
+          },
+          {
+            "day": 4,
+            "id": "c",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "e",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trips in each weather condition so we can score them equally?",
+            "calls": 1,
+            "promptHash": "0e25ed0230cd104969c4cae532989709b64064c9b1e08e6fc45407aa1a4c6f50"
+          },
+          {
+            "day": 4,
+            "id": "d",
+            "issued": [
+              "S"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "S"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "I",
+            "move": "1",
+            "say": "Could you pull each boat’s calm and rough records so we can score the wager with equal weather weights?",
+            "calls": 1,
+            "promptHash": "0404fce6fb0e63a2bb805a6c2686bebcb05328f4971c4520f801984e19798e13"
+          },
+          {
+            "day": 4,
+            "id": "e",
+            "issued": [
+              "S"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "P",
+              "S"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "H",
+            "move": "1",
+            "say": "Spark leads when trips are pooled, but the wager gives calm and rough water equal weight.",
+            "calls": 1,
+            "promptHash": "00c219479a8099c111dd252ae75bda3f9feba4f7bc08c6431887a4f04b71942e"
+          },
+          {
+            "day": 4,
+            "id": "f",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trip counts for calm and rough water separately?"
+              },
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trips in calm and rough water so we can average their rates?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "We need each boat’s on-time and total trips in calm and rough water separately to score them equally."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "H",
+            "move": "1",
+            "say": "Could you find each boat’s total trips and on-time arrivals separately for calm and rough water?",
+            "calls": 1,
+            "promptHash": "576bee99634840c5ce33f752479eb301db85e7cae35ec5dd79c60e98472eef76"
+          }
+        ],
+        [
+          {
+            "day": 5,
+            "id": "a",
+            "issued": [
+              "M"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Mist has a higher on-time rate than Spark in both calm and rough water, so it wins with equal weighting.",
+            "calls": 1,
+            "promptHash": "c37d6579735adc445db220bf84cabdfd920def1f8ccf58d4b77732b54c83459e"
+          },
+          {
+            "day": 5,
+            "id": "b",
+            "issued": [
+              "M"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "Giving calm and rough water equal weight puts Mist ahead despite Spark’s higher pooled rate."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beats Spark in both calm and rough water, so it wins when both conditions count equally.",
+            "calls": 1,
+            "promptHash": "9c68c2bee93d6ce35cea932fab7392cc78bdba3a1021eb7a68739fdfebcddeab"
+          },
+          {
+            "day": 5,
+            "id": "c",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you pull each boat’s calm and rough records so we can score the wager with equal weather weights?"
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Spark leads when trips are pooled, but the wager gives calm and rough water equal weight."
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could you find each boat’s total trips and on-time arrivals separately for calm and rough water?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "I",
+            "move": "1",
+            "say": "Could you get each boat’s on-time arrivals and total trips separately for calm and rough water?",
+            "calls": 1,
+            "promptHash": "939b11a3ba2b9e915df50f8f35d024f48d1eac2266c1dafca118804cb030d089"
+          },
+          {
+            "day": 5,
+            "id": "d",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "S"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trips in calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "e52dfffe114298f8dd2d9cf44cedf91d048b26cb5ec081cbde75b149ba4ba86d"
+          },
+          {
+            "day": 5,
+            "id": "e",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "My headline favored Spark overall, but Mist wins when calm and rough water count equally."
+              },
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trips in each weather condition so we can score them equally?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "08f97976462b4a325e21b82d3ee2e2880669bd7f50f6e34a8ca65f2f5e699b7d"
+          },
+          {
+            "day": 5,
+            "id": "f",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P"
+            ],
+            "vote": "B",
+            "to": "d",
+            "card": "H",
+            "move": "1",
+            "say": "Could you tell me how many trips each boat made and finished on time in calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "347b8d041fc702df2c3f1c36ac62bb4f013c5c4b592c58f71f40095a1f79dd8d"
+          }
+        ],
+        [
+          {
+            "day": 6,
+            "id": "a",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "Mist beats Spark in both calm and rough water, so it wins when both conditions count equally."
+              },
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you get each boat’s on-time arrivals and total trips separately for calm and rough water?"
+              },
+              {
+                "from": "e",
+                "card": "W",
+                "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Averaging the calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "57446b7c9bbce5527e581cdcee5d1cf62ab4215cec2e29477519aa57223da762"
+          },
+          {
+            "day": 6,
+            "id": "b",
+            "issued": [
+              "T"
+            ],
+            "inbox": [
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trips in calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "d",
+            "card": "W",
+            "move": "3",
+            "say": "The split shows Mist beat Spark on punctuality in both calm and rough water.",
+            "calls": 1,
+            "promptHash": "2144083084bc29a303c1e3e7bff89210ec69927b420c615878f097cdeeb90241"
+          },
+          {
+            "day": 6,
+            "id": "c",
+            "issued": [
+              "T"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "Mist has a higher on-time rate than Spark in both calm and rough water, so it wins with equal weighting."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "e",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "e99980247ca21015d56d2b80532a2ee6e6ad4e69f2a7b2f6f0a47f5934528ff9"
+          },
+          {
+            "day": 6,
+            "id": "d",
+            "issued": [
+              "R"
+            ],
+            "inbox": [
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could you tell me how many trips each boat made and finished on time in calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "R",
+              "S"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "H",
+            "move": "1",
+            "say": "The front page gives only pooled totals, so I can't tell you either boat's calm and rough counts separately.",
+            "calls": 1,
+            "promptHash": "f43880b59d7f908b0f528a7e738969df949c0d38b502ba70f52afa6ab5f0aeb0"
+          },
+          {
+            "day": 6,
+            "id": "e",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Giving both kinds of water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "447a680828f09003287df2c68267477e0dc18f1210de2b6a414176f64227a07a"
+          },
+          {
+            "day": 6,
+            "id": "f",
+            "issued": [
+              "R"
+            ],
+            "inbox": [],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "I",
+            "move": "1",
+            "say": "Could you check whether we have separate calm and rough punctuality rates for each boat to average equally?",
+            "calls": 1,
+            "promptHash": "5587e0b6cdc78cefdfb5d53adaad33bdf4276ded4c5d2cdf77197aea01aed8ce"
+          }
+        ],
+        [
+          {
+            "day": 7,
+            "id": "a",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "f",
+                "card": "I",
+                "say": "Could you check whether we have separate calm and rough punctuality rates for each boat to average equally?"
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "f",
+            "card": "W",
+            "move": "3",
+            "say": "Mist wins with an equally weighted rate of sixty-three and a half percent compared with Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "537a4f52ef046ace2c58a7efeb710379af0e8b0fc285185ea60bd2c831a3f063"
+          },
+          {
+            "day": 7,
+            "id": "b",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "Averaging the calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent."
+              },
+              {
+                "from": "e",
+                "card": "W",
+                "say": "Giving both kinds of water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "With both weather conditions weighted equally, Mist wins at sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "f69ec1e661d0770bfcc6a0f588e4d876408e13c53d1dba82aff84250fb663b35"
+          },
+          {
+            "day": 7,
+            "id": "c",
+            "issued": [
+              "V"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "With equal weight for calm and rough water, Mist scores sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "77c73e7b42d277c9d9345ec7f7a07a09cb7f64ab55cb243bdb6dea64367305af"
+          },
+          {
+            "day": 7,
+            "id": "d",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "The split shows Mist beat Spark on punctuality in both calm and rough water."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "R",
+              "S",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beat Spark on punctuality in both calm and rough water, so equal weighting puts us ahead.",
+            "calls": 1,
+            "promptHash": "205d76ecdac5e1326e2c69742b753c93cf3432079343b566fe359c4d23ea6193"
+          },
+          {
+            "day": 7,
+            "id": "e",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "W",
+                "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "I have to concede that equal weighting gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "a8e48fda445fba39d2321b2faf439daf048f5e96c332644ca9dc055c46469642"
+          },
+          {
+            "day": 7,
+            "id": "f",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "d",
+                "card": "H",
+                "say": "The front page gives only pooled totals, so I can't tell you either boat's calm and rough counts separately."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R",
+              "V"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "H",
+            "move": "1",
+            "say": "Could you break down the front page totals by boat and weather, showing trips made and trips on time?",
+            "calls": 2,
+            "promptHash": "bd3b399e30e0c69699c9eaa692b52afb4e8aa9f47d5f2386806751ba4c3e1ce9"
+          }
+        ]
+      ]
+    },
+    "c": {
+      "meta": {
+        "model": "gpt-6.3-astra",
+        "engine": "tinytroupe",
+        "version": "0.9.0",
+        "seed": 17,
+        "prompt": "letters-1.0",
+        "usage": {
+          "calls": 75,
+          "input": 50205,
+          "output": 3540,
+          "usdEstimate": 0.54324
+        },
+        "distinct": 72,
+        "delivery": "next-morning",
+        "engineRevision": "8449140d1fef6be67660baff49eb4f68dead0782",
+        "replicate": 17,
+        "sampling": "Independent API completions. Run labels, no provider seed.",
+        "reasoningEffort": "low"
+      },
+      "caseHash": "0b27598055b8ee48052cadf1e65c3a5be7054130b38c51fdc90f812c7df10b6e",
+      "hash": "fdcedaa5f656957ce3853f88b656ee9a067268ac7cf7ea254848a7fa697ff2ff",
+      "tail": [
+        [
+          {
+            "day": 3,
+            "id": "a",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trips in calm and rough water so we can weight them equally?"
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Could you find each boat’s on-time counts and total trips for calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trip counts in calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "d3e68077c3d5c0d0a4f25786c94357e230cad59f1a637e14bb19aabbcafd34e5"
+          },
+          {
+            "day": 3,
+            "id": "b",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "H",
+                "say": "Can you find the on-time and total trip counts for each boat in calm and rough water separately?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you find each boat’s calm and rough on-time rates so we can give both conditions equal weight?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "I",
+            "move": "1",
+            "say": "To give both conditions equal weight, we still need each boat’s on-time and total trips separately for calm and rough water.",
+            "calls": 1,
+            "promptHash": "37658ba993012510dcdec10d06dfb3a5aafd7c8688d7d2198ce10c4fe5f7390f"
+          },
+          {
+            "day": 3,
+            "id": "c",
+            "issued": [
+              "W"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "W"
+            ],
+            "vote": "C",
+            "to": "e",
+            "card": "W",
+            "move": "3",
+            "say": "With calm and rough water weighted equally, Mist scores sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "5f0f0217596477ab5002acefd8291d406f1303f17b835719562fc81f8db6a1c0"
+          },
+          {
+            "day": 3,
+            "id": "d",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "H",
+                "say": "Could you share Mist’s on-time and total trip counts separately for calm and rough water?"
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could you tell me how many trips Mist made and finished on time in each kind of water?"
+              }
+            ],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "We need each boat’s on-time and total trip counts in calm and rough water separately to give both equal weight.",
+            "calls": 1,
+            "promptHash": "d9822ce5d2fcdb6a54c262f18045659a7b5193dc94c7bbee0f3dadf8d1a9f9e2"
+          },
+          {
+            "day": 3,
+            "id": "e",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "P"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "H",
+            "move": "1",
+            "say": "Spark leads overall, but we need each boat’s on-time counts and trip totals in calm and rough water separately.",
+            "calls": 1,
+            "promptHash": "da89e30c2f29c4a13c087b22355c10c7c8369946bfc2227ff2e7b861bda7927f"
+          },
+          {
+            "day": 3,
+            "id": "f",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "P"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "H",
+            "move": "1",
+            "say": "The front page leaves out how many trips each boat made and finished on time in calm and rough water separately.",
+            "calls": 1,
+            "promptHash": "9615436ab99b19f38a38f41878a6a26ee7617b55cc38f5ffc23211f7e75522bc"
+          }
+        ],
+        [
+          {
+            "day": 4,
+            "id": "a",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "I",
+                "say": "To give both conditions equal weight, we still need each boat’s on-time and total trips separately for calm and rough water."
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "The front page leaves out how many trips each boat made and finished on time in calm and rough water separately."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find the on-time and total trip counts for each boat in calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "f33f4b20c7bdff370e69db257eadafb335933479fffa5d2efe9e6ae6af7f73ca"
+          },
+          {
+            "day": 4,
+            "id": "b",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Spark leads overall, but we need each boat’s on-time counts and trip totals in calm and rough water separately."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "e",
+            "card": "I",
+            "move": "1",
+            "say": "The wager gives calm and rough water equal weight, unlike my headline counting every trip equally.",
+            "calls": 1,
+            "promptHash": "f39a332824ce3c29b569a166833b0e55811f9085e971deffc20d3ff10eb39658"
+          },
+          {
+            "day": 4,
+            "id": "c",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist leads in both kinds of water, so giving them equal weight puts Mist ahead despite the pooled figures.",
+            "calls": 1,
+            "promptHash": "7aeb272c2fb1d1276e3142a0f4e5411c1952e5b214ed822c6439b309be906c4e"
+          },
+          {
+            "day": 4,
+            "id": "d",
+            "issued": [
+              "S"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "S"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "I",
+            "move": "1",
+            "say": "Could you pull each boat’s calm and rough trip counts, including how many arrived on time?",
+            "calls": 1,
+            "promptHash": "ed4542806c3d1bc1e72c58c47e877e9c17db9ba55b08ee187da15f17657b912f"
+          },
+          {
+            "day": 4,
+            "id": "e",
+            "issued": [
+              "S"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "W",
+                "say": "With calm and rough water weighted equally, Mist scores sixty-three and a half percent against Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "H",
+              "P",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight, Mist beats my Spark by eight and a half percentage points.",
+            "calls": 1,
+            "promptHash": "9aa0301e9c732bfc6ae2318a43204aec2bb9e447d6a09daa7314b11938d0dd36"
+          },
+          {
+            "day": 4,
+            "id": "f",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trip counts in calm and rough water separately?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "We need each boat’s on-time and total trip counts in calm and rough water separately to give both equal weight."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "I",
+            "move": "1",
+            "say": "Could you tell me how many trips each boat made and finished on time in calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "4b257ca7afebc7a8f0f4d453500082e446603a4876e485e835c9a4ef706099f6"
+          }
+        ],
+        [
+          {
+            "day": 5,
+            "id": "a",
+            "issued": [
+              "M"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "W",
+                "say": "Mist leads in both kinds of water, so giving them equal weight puts Mist ahead despite the pooled figures."
+              },
+              {
+                "from": "e",
+                "card": "W",
+                "say": "Giving calm and rough water equal weight, Mist beats my Spark by eight and a half percentage points."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Mist leads in both calm and rough water, so equal weighting puts it ahead by eight and a half percentage points.",
+            "calls": 1,
+            "promptHash": "6cf4cc84e3eabda68d24a4e011a56a8c24d92d149873b78d4336289ab66b4b0c"
+          },
+          {
+            "day": 5,
+            "id": "b",
+            "issued": [
+              "M"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M"
+            ],
+            "vote": "B",
+            "to": "d",
+            "card": "M",
+            "move": "1",
+            "say": "Can you compare the boats’ on-time rates separately in calm and rough water?",
+            "calls": 1,
+            "promptHash": "890f690a1515f243d3574aaadb1cf5f4fe4dc2752e918c7300534180bc34c46e"
+          },
+          {
+            "day": 5,
+            "id": "c",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "I",
+                "say": "Could you find the on-time and total trip counts for each boat in calm and rough water separately?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you pull each boat’s calm and rough trip counts, including how many arrived on time?"
+              },
+              {
+                "from": "f",
+                "card": "I",
+                "say": "Could you tell me how many trips each boat made and finished on time in calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "W"
+            ],
+            "vote": "C",
+            "to": "f",
+            "card": "W",
+            "move": "3",
+            "say": "With calm and rough rates averaged equally, Mist scores sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "7e9ad57141fa3c12a1bb1912a2686bf2fec877aa353ec46a6340373c7dd587af"
+          },
+          {
+            "day": 5,
+            "id": "d",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "S"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "I",
+            "move": "1",
+            "say": "Could you get each boat’s on-time and total trip counts separately for calm and rough water?",
+            "calls": 1,
+            "promptHash": "a9f5e90b70429ae159d8bdda1941871404bfe106b6262d7a1cd9345c356b80a3"
+          },
+          {
+            "day": 5,
+            "id": "e",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "I",
+                "say": "The wager gives calm and rough water equal weight, unlike my headline counting every trip equally."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "With equal weather weights, Mist averages sixty-three and a half percent against my Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "6da1dbd9eab278f4755465fe9501d6d3e9154d61944771f58355a64be1308f70"
+          },
+          {
+            "day": 5,
+            "id": "f",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P"
+            ],
+            "vote": "B",
+            "to": "d",
+            "card": "H",
+            "move": "1",
+            "say": "Could you share each boat’s total trips and on-time trips separately for calm and rough water?",
+            "calls": 1,
+            "promptHash": "002f69e9f9d4667776cb681b9cf727ce82bc608cd0320883bedcb2f8b48ac0df"
+          }
+        ],
+        [
+          {
+            "day": 6,
+            "id": "a",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "f",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beats Spark in both calm and rough water, even though the pooled figures suggest otherwise.",
+            "calls": 1,
+            "promptHash": "0c9e787aae108e0fb744b598834e5fdd70a2537cc7ea2f06bcfb32d3ba2e6d25"
+          },
+          {
+            "day": 6,
+            "id": "b",
+            "issued": [
+              "T"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "Mist leads in both calm and rough water, so equal weighting puts it ahead by eight and a half percentage points."
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you get each boat’s on-time and total trip counts separately for calm and rough water?"
+              },
+              {
+                "from": "e",
+                "card": "W",
+                "say": "With equal weather weights, Mist averages sixty-three and a half percent against my Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beats Spark in both calm and rough water, so my pooled headline needs a correction.",
+            "calls": 1,
+            "promptHash": "b24d8d0fd318442d8de7617607b47e244bf6b9a7cacc91fe6abd19f82c56f243"
+          },
+          {
+            "day": 6,
+            "id": "c",
+            "issued": [
+              "T"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "e",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist eight and a half percentage points ahead of Spark.",
+            "calls": 1,
+            "promptHash": "27bc8dd985661a3e338a2903fe976b92be68c98f054a94c2cbd760cc0beb190a"
+          },
+          {
+            "day": 6,
+            "id": "d",
+            "issued": [
+              "R"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "M",
+                "say": "Can you compare the boats’ on-time rates separately in calm and rough water?"
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could you share each boat’s total trips and on-time trips separately for calm and rough water?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "M",
+              "R",
+              "S"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "H",
+            "move": "1",
+            "say": "The front page pools all our trips, so I can’t tell you how either boat did in each weather group.",
+            "calls": 1,
+            "promptHash": "d60107a22b69f3ccfa6afdc4fc5053ae72adc35252313053949340ffe6297f60"
+          },
+          {
+            "day": 6,
+            "id": "e",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beat my Spark in both calm and rough water, so equal weighting puts Mist ahead.",
+            "calls": 1,
+            "promptHash": "a2678aee6ee2d217c44ed2a3e0e8d498dffe503403726a5e66baf2d59976cab3"
+          },
+          {
+            "day": 6,
+            "id": "f",
+            "issued": [
+              "R"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "W",
+                "say": "With calm and rough rates averaged equally, Mist scores sixty-three and a half percent against Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist was on time more often in both calm and rough water, despite what the pooled totals suggest.",
+            "calls": 1,
+            "promptHash": "3d6ac389d83bfa38989f73c1982577ca869bc9997729853ca4e30322202915e2"
+          }
+        ],
+        [
+          {
+            "day": 7,
+            "id": "a",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "Mist beats Spark in both calm and rough water, so my pooled headline needs a correction."
+              },
+              {
+                "from": "f",
+                "card": "W",
+                "say": "Mist was on time more often in both calm and rough water, despite what the pooled totals suggest."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Mist wins when calm and rough water count equally, leading Spark by eight and a half percentage points.",
+            "calls": 1,
+            "promptHash": "11ca50b426c84157114e7addceef4da7851e5a2f2571bbdef3b2d446a25d8c75"
+          },
+          {
+            "day": 7,
+            "id": "b",
+            "issued": [
+              "V"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "d",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beats Spark in both calm and rough water, so my original headline needs a correction.",
+            "calls": 1,
+            "promptHash": "3caabc680f478b97713252fc7a005c46357aabc0bdcc0ee534990706ca1f9e7a"
+          },
+          {
+            "day": 7,
+            "id": "c",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "e",
+                "card": "W",
+                "say": "Mist beat my Spark in both calm and rough water, so equal weighting puts Mist ahead."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist had a higher on-time rate than Spark in both kinds of weather, so it wins with equal weights.",
+            "calls": 2,
+            "promptHash": "dce3fd76ee1d4903086bd552db5d4e33b8d94b2ad71f1ddeebd4cf7852f278ed"
+          },
+          {
+            "day": 7,
+            "id": "d",
+            "issued": [
+              "V"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "M",
+              "R",
+              "S",
+              "V"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "I",
+            "move": "1",
+            "say": "Could you get both boats’ on-time rates in calm and rough water so we can weight them equally?",
+            "calls": 1,
+            "promptHash": "e9f07c2b7ecbd49ec231511a481196c6ac313caac8f6805aa18847d34d2ef56e"
+          },
+          {
+            "day": 7,
+            "id": "e",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "W",
+                "say": "Giving calm and rough water equal weight puts Mist eight and a half percentage points ahead of Spark."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "I tuned Spark, but equal weather weights put Mist ahead by eight and a half percentage points.",
+            "calls": 1,
+            "promptHash": "827f8adb1a3de9f4fa37629d0824c96a58eec68887828002bc347c15416151e5"
+          },
+          {
+            "day": 7,
+            "id": "f",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "Mist beats Spark in both calm and rough water, even though the pooled figures suggest otherwise."
+              },
+              {
+                "from": "d",
+                "card": "H",
+                "say": "The front page pools all our trips, so I can’t tell you how either boat did in each weather group."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Mist was on time more often than Spark in both calm and rough water, so it wins with equal weights.",
+            "calls": 1,
+            "promptHash": "d91e1f31926e554c825cf2a530e8c31c8d70a7cadde32a0e10fe721781d31119"
+          }
+        ]
+      ]
+    },
+    "d": {
+      "meta": {
+        "model": "gpt-6.3-astra",
+        "engine": "tinytroupe",
+        "version": "0.9.0",
+        "seed": 17,
+        "prompt": "letters-1.0",
+        "usage": {
+          "calls": 32,
+          "input": 21833,
+          "output": 1529,
+          "usdEstimate": 0.235824
+        },
+        "distinct": 72,
+        "delivery": "next-morning",
+        "sharedWith": "fdcedaa5f656957ce3853f88b656ee9a067268ac7cf7ea254848a7fa697ff2ff",
+        "reusedCalls": 44,
+        "reusedTurns": 42,
+        "engineRevision": "8449140d1fef6be67660baff49eb4f68dead0782",
+        "replicate": 17,
+        "sampling": "Independent API completions. Run labels, no provider seed.",
+        "reasoningEffort": "low"
+      },
+      "caseHash": "eda39181e3421e04cd1f00ee21712852bff9a346bcaaa0ddf9bc210eec5d3993",
+      "hash": "e9642eff4de27a98f09abcf0e26d2338bae222fe866270b1505c1954179898ab",
+      "tail": [
+        [
+          {
+            "day": 3,
+            "id": "a",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trips in calm and rough water so we can weight them equally?"
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Could you find each boat’s on-time counts and total trips for calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "Can you find each boat’s on-time and total trip counts for calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "d3e68077c3d5c0d0a4f25786c94357e230cad59f1a637e14bb19aabbcafd34e5"
+          },
+          {
+            "day": 3,
+            "id": "b",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "H",
+                "say": "Can you find the on-time and total trip counts for each boat in calm and rough water separately?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you find each boat’s calm and rough on-time rates so we can give both conditions equal weight?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "I",
+            "move": "1",
+            "say": "To give both conditions equal weight, we need each boat’s on-time and total trip counts separately for calm and rough water.",
+            "calls": 1,
+            "promptHash": "37658ba993012510dcdec10d06dfb3a5aafd7c8688d7d2198ce10c4fe5f7390f"
+          },
+          {
+            "day": 3,
+            "id": "c",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "Could you get the on-time and total trip counts for each boat separately in calm and rough water?",
+            "calls": 2,
+            "promptHash": "9bd7f98fec6fcb0359bc94503225fe45af2084a5881f6f3712bb613cba35d770"
+          },
+          {
+            "day": 3,
+            "id": "d",
+            "issued": [
+              "W"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "H",
+                "say": "Could you share Mist’s on-time and total trip counts separately for calm and rough water?"
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could you tell me how many trips Mist made and finished on time in each kind of water?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "W"
+            ],
+            "vote": "C",
+            "to": "f",
+            "card": "W",
+            "move": "3",
+            "say": "Mist was on time for all ten calm trips and twenty-seven of our hundred rough trips.",
+            "calls": 1,
+            "promptHash": "11d93f1f512e57a72d6851affb7ce833484eb388b0b0e598cc428d9b9da1ce90"
+          },
+          {
+            "day": 3,
+            "id": "e",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "P"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "H",
+            "move": "1",
+            "say": "The front page pools all trips, so we still need each boat’s on-time counts and trip totals by weather.",
+            "calls": 1,
+            "promptHash": "da89e30c2f29c4a13c087b22355c10c7c8369946bfc2227ff2e7b861bda7927f"
+          },
+          {
+            "day": 3,
+            "id": "f",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "P"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "H",
+            "move": "1",
+            "say": "Could you get each boat’s total trips and on-time trips for calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "9615436ab99b19f38a38f41878a6a26ee7617b55cc38f5ffc23211f7e75522bc"
+          }
+        ],
+        [
+          {
+            "day": 4,
+            "id": "a",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "I",
+                "say": "To give both conditions equal weight, we need each boat’s on-time and total trip counts separately for calm and rough water."
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could you get each boat’s total trips and on-time trips for calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trip counts separately for calm and rough water?",
+            "calls": 1,
+            "promptHash": "68aa3a0d92975aa37e945c32bbe97bb16c993c8dcfa79ac6a51b417422a109fc"
+          },
+          {
+            "day": 4,
+            "id": "b",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "e",
+                "card": "H",
+                "say": "The front page pools all trips, so we still need each boat’s on-time counts and trip totals by weather."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "e",
+            "card": "I",
+            "move": "1",
+            "say": "The wager gives calm and rough water equal weight, so we need both boats’ separate rates for each condition.",
+            "calls": 1,
+            "promptHash": "b826e06e336a3c5e10b927d51c04997e549e0fc33659a6bd9dbf5453c928bc71"
+          },
+          {
+            "day": 4,
+            "id": "c",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "e",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trip counts for calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "7cb4fbf3e5d10bf7dee251b5c91a8e5a07e10728d161ef662174967483a0809c"
+          },
+          {
+            "day": 4,
+            "id": "d",
+            "issued": [
+              "S"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beat Spark in both calm and rough water, so giving each condition equal weight puts us ahead.",
+            "calls": 1,
+            "promptHash": "376f9d2ee218f700c33261cde266a2c951b5463f26ac2de152ffb886751d541a"
+          },
+          {
+            "day": 4,
+            "id": "e",
+            "issued": [
+              "S"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "P",
+              "S"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "H",
+            "move": "1",
+            "say": "Spark leads when every trip counts equally, but the wager gives calm and rough water equal weight.",
+            "calls": 1,
+            "promptHash": "4d7b51eee62f73aaee3bbd8883832173800cb4dead2e33f826a657ccf547735c"
+          },
+          {
+            "day": 4,
+            "id": "f",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "I",
+                "say": "Can you find each boat’s on-time and total trip counts for calm and rough water separately?"
+              },
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you get the on-time and total trip counts for each boat separately in calm and rough water?"
+              },
+              {
+                "from": "d",
+                "card": "W",
+                "say": "Mist was on time for all ten calm trips and twenty-seven of our hundred rough trips."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "2",
+            "say": "Mist was on time more often than Spark in both calm and rough water.",
+            "calls": 1,
+            "promptHash": "9340bdd85f7c204b75baa27aba17c947733912f3a5a3e77d92c09b2f4f27a667"
+          }
+        ],
+        [
+          {
+            "day": 5,
+            "id": "a",
+            "issued": [
+              "M"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "H",
+            "move": "1",
+            "say": "Could you check how the pooled punctuality figures break down by boat in calm and rough water?",
+            "calls": 2,
+            "promptHash": "2e0eaea4a74f98535ad0d222979b4baee4b3cc667416d33878121768dd6b1443"
+          },
+          {
+            "day": 5,
+            "id": "b",
+            "issued": [
+              "M"
+            ],
+            "inbox": [
+              {
+                "from": "d",
+                "card": "W",
+                "say": "Mist beat Spark in both calm and rough water, so giving each condition equal weight puts us ahead."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beat Spark in both calm and rough water, so it wins when we give each condition equal weight.",
+            "calls": 1,
+            "promptHash": "9cea6df2e1cbc19a802e12e35521ad14231ebc8e01beb74b0755f025a4942db0"
+          },
+          {
+            "day": 5,
+            "id": "c",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trip counts separately for calm and rough water?"
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Spark leads when every trip counts equally, but the wager gives calm and rough water equal weight."
+              },
+              {
+                "from": "f",
+                "card": "W",
+                "say": "Mist was on time more often than Spark in both calm and rough water."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "88caf17efbb4ff8657f695f1253ff73695fead71b076136fffaccdabf7b8c8ac"
+          },
+          {
+            "day": 5,
+            "id": "d",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark's fifty-five percent.",
+            "calls": 1,
+            "promptHash": "44594da1579273e29a401b90c4f13b73bfc3ce9f9692064216a67d93ec18245e"
+          },
+          {
+            "day": 5,
+            "id": "e",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "I",
+                "say": "The wager gives calm and rough water equal weight, so we need both boats’ separate rates for each condition."
+              },
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trip counts for calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "I",
+            "move": "1",
+            "say": "Could you get each boat’s on-time counts and total trips separately for calm and rough water?",
+            "calls": 1,
+            "promptHash": "de4601a206989eeb7b985954eeb73c93489b091f95b77df544524f65d6e0bad5"
+          },
+          {
+            "day": 5,
+            "id": "f",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Giving both kinds of water equal weight, Mist averages sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "c4812e4f4b85161bb51d246f284105ad46798c8e8d6021d2da4162da7ad601ad"
+          }
+        ],
+        [
+          {
+            "day": 6,
+            "id": "a",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "Mist beat Spark in both calm and rough water, so it wins when we give each condition equal weight."
+              },
+              {
+                "from": "c",
+                "card": "W",
+                "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent."
+              },
+              {
+                "from": "e",
+                "card": "I",
+                "say": "Could you get each boat’s on-time counts and total trips separately for calm and rough water?"
+              },
+              {
+                "from": "f",
+                "card": "W",
+                "say": "Giving both kinds of water equal weight, Mist averages sixty-three and a half percent against Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Mist was more punctual in both calm and rough water, so equal weighting makes it the winner.",
+            "calls": 1,
+            "promptHash": "3d5f543b7efce71e0215bc3447c28e549757786dc081c5c9ceecf91f8be8d670"
+          },
+          {
+            "day": 6,
+            "id": "b",
+            "issued": [
+              "T"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "H",
+                "say": "Could you check how the pooled punctuality figures break down by boat in calm and rough water?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "e",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent versus Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "46afca4c06562b8676245e84040fd3c8f84ced0590ab89b5a3452694eb0da55c"
+          },
+          {
+            "day": 6,
+            "id": "c",
+            "issued": [
+              "T"
+            ],
+            "inbox": [
+              {
+                "from": "d",
+                "card": "W",
+                "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark's fifty-five percent."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "f",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "b81f3032a056cd816354e34b7a3ac11af2394bcb8c2832edf6c97e54d899b52e"
+          },
+          {
+            "day": 6,
+            "id": "d",
+            "issued": [
+              "R"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "R",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Check the weather split and you’ll see Mist beat Spark in both calm and rough water.",
+            "calls": 1,
+            "promptHash": "121c93b1731eaed180b4b661d38ff5dc431c74c04cb32dbc335269c58e2f651b"
+          },
+          {
+            "day": 6,
+            "id": "e",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "H",
+            "move": "1",
+            "say": "Spark leads on the front page, but those pooled figures cannot settle the equal weather wager.",
+            "calls": 1,
+            "promptHash": "0f3c8297c35aaeb3bc6568b2434b5b59539e2eea2effa8b620a3192e2d144f06"
+          },
+          {
+            "day": 6,
+            "id": "f",
+            "issued": [
+              "R"
+            ],
+            "inbox": [],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Could you check that averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent?",
+            "calls": 1,
+            "promptHash": "d574066df44556ed6cf8f190738a84f56ac319a191d277022347efb8a9c0358b"
+          }
+        ],
+        [
+          {
+            "day": 7,
+            "id": "a",
+            "issued": [
+              "V"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Mist was more punctual in both calm and rough water, so it wins when both conditions count equally.",
+            "calls": 1,
+            "promptHash": "1a19bc077ba47dcf3e3843e63cbcef04f48b1673aee5d2034a79776a5ccfb6a6"
+          },
+          {
+            "day": 7,
+            "id": "b",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "d",
+                "card": "W",
+                "say": "Check the weather split and you’ll see Mist beat Spark in both calm and rough water."
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Spark leads on the front page, but those pooled figures cannot settle the equal weather wager."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "With both weather conditions weighted equally, Mist scored sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "5cb4088dd00db09d48d42660be0cf00cd480055465eb228b1a3cb01e62cfc002"
+          },
+          {
+            "day": 7,
+            "id": "c",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "Mist was more punctual in both calm and rough water, so equal weighting makes it the winner."
+              },
+              {
+                "from": "f",
+                "card": "W",
+                "say": "Could you check that averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "With calm and rough water weighted equally, Mist wins at sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "7f436a22ef684d80ca1d8c80230655405abdd4ec26f515842aa7671537b6b0ed"
+          },
+          {
+            "day": 7,
+            "id": "d",
+            "issued": [
+              "V"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "R",
+              "S",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "f",
+            "card": "W",
+            "move": "3",
+            "say": "Give calm and rough water equal weight and Mist wins with sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "d5d57e40b1ca74ab9944e6a3acc3df4c259ff6a2f7bdaf90b70927c9d995cba1"
+          },
+          {
+            "day": 7,
+            "id": "e",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent versus Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "I tuned Spark, but Mist beat her in both calm and rough water, so Mist wins the wager.",
+            "calls": 1,
+            "promptHash": "c7c7894371aa3ede128908a046863ab159541d4201971981128de24e05a85635"
+          },
+          {
+            "day": 7,
+            "id": "f",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "W",
+                "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "07d8a3700fe8c606c80b968782f2399342943bbfc7ce9c3f460e86151ec2c4f8"
+          }
+        ]
+      ]
+    },
+    "e": {
+      "meta": {
+        "model": "gpt-6.3-astra",
+        "engine": "tinytroupe",
+        "version": "0.9.0",
+        "seed": 17,
+        "prompt": "letters-1.0",
+        "usage": {
+          "calls": 31,
+          "input": 21238,
+          "output": 1472,
+          "usdEstimate": 0.228784
+        },
+        "distinct": 72,
+        "delivery": "next-morning",
+        "sharedWith": "fdcedaa5f656957ce3853f88b656ee9a067268ac7cf7ea254848a7fa697ff2ff",
+        "reusedCalls": 44,
+        "reusedTurns": 42,
+        "engineRevision": "8449140d1fef6be67660baff49eb4f68dead0782",
+        "replicate": 17,
+        "sampling": "Independent API completions. Run labels, no provider seed.",
+        "reasoningEffort": "low"
+      },
+      "caseHash": "495d7d57c507d8accf09d9d0ba3669bffdd6b50bb2c63397c94b9068f205beed",
+      "hash": "175f39e85f04122312efb43d86dae5ff6c77175f66818a18b2fdeb91631ac9ef",
+      "tail": [
+        [
+          {
+            "day": 3,
+            "id": "a",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trips in calm and rough water so we can weight them equally?"
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Could you find each boat’s on-time counts and total trips for calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trip counts for calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "d3e68077c3d5c0d0a4f25786c94357e230cad59f1a637e14bb19aabbcafd34e5"
+          },
+          {
+            "day": 3,
+            "id": "b",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "H",
+                "say": "Can you find the on-time and total trip counts for each boat in calm and rough water separately?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you find each boat’s calm and rough on-time rates so we can give both conditions equal weight?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "I",
+            "move": "1",
+            "say": "We still need each boat’s on-time and total trip counts in calm and rough water to score them equally.",
+            "calls": 1,
+            "promptHash": "37658ba993012510dcdec10d06dfb3a5aafd7c8688d7d2198ce10c4fe5f7390f"
+          },
+          {
+            "day": 3,
+            "id": "c",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trip counts in calm and rough water for the equal weighting?",
+            "calls": 1,
+            "promptHash": "e31973130aa169189b5002592a9155f9142610bc95ae0fe95a91586bacf19cd5"
+          },
+          {
+            "day": 3,
+            "id": "d",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "H",
+                "say": "Could you share Mist’s on-time and total trip counts separately for calm and rough water?"
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could you tell me how many trips Mist made and finished on time in each kind of water?"
+              }
+            ],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "We need each boat’s on-time and total trips in calm and rough water separately to give both conditions equal weight.",
+            "calls": 1,
+            "promptHash": "d9822ce5d2fcdb6a54c262f18045659a7b5193dc94c7bbee0f3dadf8d1a9f9e2"
+          },
+          {
+            "day": 3,
+            "id": "e",
+            "issued": [
+              "W"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "P",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "I tuned Spark, but Mist had the higher on-time rate in both calm and rough water.",
+            "calls": 1,
+            "promptHash": "0185ebebc1801519e3fc6b0fd4cd12c3693e980767ac6905a8034e83fea75302"
+          },
+          {
+            "day": 3,
+            "id": "f",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "P"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "H",
+            "move": "1",
+            "say": "The front page gives overall totals, but we need trips and on-time finishes for each boat in each kind of water.",
+            "calls": 1,
+            "promptHash": "9615436ab99b19f38a38f41878a6a26ee7617b55cc38f5ffc23211f7e75522bc"
+          }
+        ],
+        [
+          {
+            "day": 4,
+            "id": "a",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "I",
+                "say": "We still need each boat’s on-time and total trip counts in calm and rough water to score them equally."
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "The front page gives overall totals, but we need trips and on-time finishes for each boat in each kind of water."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trip counts separately for calm and rough water?",
+            "calls": 1,
+            "promptHash": "75b7feb8cbd9ecf83527e1c64977ba71ae605611fabce6dda4a04674d83f7b93"
+          },
+          {
+            "day": 4,
+            "id": "b",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "e",
+                "card": "W",
+                "say": "I tuned Spark, but Mist had the higher on-time rate in both calm and rough water."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "W"
+            ],
+            "vote": "C",
+            "to": "d",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beat Spark in both calm and rough water, despite what my pooled headline suggested.",
+            "calls": 1,
+            "promptHash": "342dd126377cd40ed944db80debe111bd4555a94ef86793fc44bdb460cddb1f3"
+          },
+          {
+            "day": 4,
+            "id": "c",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "e",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find each boat’s on-time and total trip counts for calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "6bf1c75a48636816d142eec54776b9caedc3a21d44c4a5ca6c88960fee683a0f"
+          },
+          {
+            "day": 4,
+            "id": "d",
+            "issued": [
+              "S"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "S"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "I",
+            "move": "1",
+            "say": "Could you pull each boat’s on-time and total trips by weather so we can score the wager fairly?",
+            "calls": 1,
+            "promptHash": "31d01db277e57d9698cfffd83e7e6cf33b904db10dfbdf3ddc8e9e197912aa2f"
+          },
+          {
+            "day": 4,
+            "id": "e",
+            "issued": [
+              "S"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "P",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Pooling trips favors Spark, but giving calm and rough water equal weight puts Mist ahead.",
+            "calls": 1,
+            "promptHash": "5dc4c026eec11cc66d1b71b1b92461858ec59c9a0d4f55a2895a78737999b609"
+          },
+          {
+            "day": 4,
+            "id": "f",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trip counts for calm and rough water separately?"
+              },
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trip counts in calm and rough water for the equal weighting?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "We need each boat’s on-time and total trips in calm and rough water separately to give both conditions equal weight."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "I",
+            "move": "1",
+            "say": "Could you find the total trips and on-time finishes for each boat in calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "c30cf9c429d524c38d7083d6b87228aa67861e202c10fdf773527675dc8ba319"
+          }
+        ],
+        [
+          {
+            "day": 5,
+            "id": "a",
+            "issued": [
+              "M"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "I",
+            "move": "1",
+            "say": "Could you get the on-time rates for Spark and Mist in calm water and in rough water separately?",
+            "calls": 2,
+            "promptHash": "dfcadf7067c15e78a5d2e8598ae6bb72063c7faa57e5df59d05721ae99b7d2e7"
+          },
+          {
+            "day": 5,
+            "id": "b",
+            "issued": [
+              "M"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beat Spark in both calm and rough water, so it wins when we weight them equally.",
+            "calls": 1,
+            "promptHash": "81f2ac3837cfe8b7a7b134f3308d4091dca5feb619516282d25ddb963b2d3903"
+          },
+          {
+            "day": 5,
+            "id": "c",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trip counts separately for calm and rough water?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you pull each boat’s on-time and total trips by weather so we can score the wager fairly?"
+              },
+              {
+                "from": "e",
+                "card": "W",
+                "say": "Pooling trips favors Spark, but giving calm and rough water equal weight puts Mist ahead."
+              },
+              {
+                "from": "f",
+                "card": "I",
+                "say": "Could you find the total trips and on-time finishes for each boat in calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Averaging calm and rough rates equally gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "55fb3ff402baf56ed88ddf2a70e6d25c60d5ee65158585885ce705902e517cf8"
+          },
+          {
+            "day": 5,
+            "id": "d",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "Mist beat Spark in both calm and rough water, despite what my pooled headline suggested."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "ac1589de9ae6f2c21992f78ea1fb7e4a3cea4902e28889686d7432f2795ff31b"
+          },
+          {
+            "day": 5,
+            "id": "e",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trip counts for calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "2735bd1919e90eb9e8a0f99615604609ff37c54b6f776a112ab1310169f338da"
+          },
+          {
+            "day": 5,
+            "id": "f",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P"
+            ],
+            "vote": "B",
+            "to": "d",
+            "card": "H",
+            "move": "1",
+            "say": "Could you break down each boat’s total trips and on-time arrivals by calm and rough water?",
+            "calls": 1,
+            "promptHash": "e80ea47594c0d1a4b3be46e795e8767e049c0284d8765812efa32d886058e76a"
+          }
+        ],
+        [
+          {
+            "day": 6,
+            "id": "a",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "Mist beat Spark in both calm and rough water, so it wins when we weight them equally."
+              },
+              {
+                "from": "c",
+                "card": "W",
+                "say": "Averaging calm and rough rates equally gives Mist sixty-three and a half percent against Spark’s fifty-five percent."
+              },
+              {
+                "from": "e",
+                "card": "W",
+                "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "f",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beat Spark in both calm and rough water, so it wins when we give each condition equal weight.",
+            "calls": 1,
+            "promptHash": "3c20117b70b32c3d0990dff80fcf2754a1a5c4021a4cf1027b83b6bf04ed9cb1"
+          },
+          {
+            "day": 6,
+            "id": "b",
+            "issued": [
+              "T"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "I",
+                "say": "Could you get the on-time rates for Spark and Mist in calm water and in rough water separately?"
+              },
+              {
+                "from": "d",
+                "card": "W",
+                "say": "Averaging calm and rough rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "e",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "4bc1de50ff2a19debd3c562bc848fd0e24745eb69f88942dadc3d5a088f74eff"
+          },
+          {
+            "day": 6,
+            "id": "c",
+            "issued": [
+              "T"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "e",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beats Spark in both calm and rough water, so giving each condition equal weight puts Mist ahead.",
+            "calls": 1,
+            "promptHash": "c03e4e621badeee33b961f4d4ad51b9223fa9badf6ae924a57efb9f3102b585d"
+          },
+          {
+            "day": 6,
+            "id": "d",
+            "issued": [
+              "R"
+            ],
+            "inbox": [
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could you break down each boat’s total trips and on-time arrivals by calm and rough water?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "R",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "f",
+            "card": "W",
+            "move": "3",
+            "say": "Here’s the breakdown of on-time arrivals and total trips for each boat in calm and rough water.",
+            "calls": 1,
+            "promptHash": "3c6c829ea8f0513eff1b452226b323489bed9a1aa8cccb0b41984a5e5299c8e1"
+          },
+          {
+            "day": 6,
+            "id": "e",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "I tuned Spark, but Mist beat her in both calm and rough water despite what the pooled figures suggest.",
+            "calls": 1,
+            "promptHash": "c3c80a6fb824d0d01c7fcf11165125b37d8dd5a2441f884dd6c8b4e3dd6c96ca"
+          },
+          {
+            "day": 6,
+            "id": "f",
+            "issued": [
+              "R"
+            ],
+            "inbox": [],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "H",
+            "move": "1",
+            "say": "The front page lumps all trips together, so it cannot tell us who wins when both weather conditions count equally.",
+            "calls": 1,
+            "promptHash": "70e01204a53592f64950683270ee7605631c1f7ab376f9cfbe05eb7bd2d12e83"
+          }
+        ],
+        [
+          {
+            "day": 7,
+            "id": "a",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "f",
+                "card": "H",
+                "say": "The front page lumps all trips together, so it cannot tell us who wins when both weather conditions count equally."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Mist was more punctual in both calm and rough water, so it wins when both count equally.",
+            "calls": 1,
+            "promptHash": "41f537a73cdd80891c6e58147e2beccb4caaaf368a10677cc49cfccb69fe8f02"
+          },
+          {
+            "day": 7,
+            "id": "b",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "e",
+                "card": "W",
+                "say": "I tuned Spark, but Mist beat her in both calm and rough water despite what the pooled figures suggest."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beat Spark in both calm and rough water, so it wins under equal weighting.",
+            "calls": 1,
+            "promptHash": "af0375396b4e1e7b988fd2d3bf61547ae3e029ef47e54626bfeb8fd8ff532ff9"
+          },
+          {
+            "day": 7,
+            "id": "c",
+            "issued": [
+              "V"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "b146905c28bfbb2554cd766e5fe24206ad0c6e7c55216c9350c21ea8bfdaa84d"
+          },
+          {
+            "day": 7,
+            "id": "d",
+            "issued": [
+              "V"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "R",
+              "S",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "9d45bbfe7baa525428173735b83f3f51e7d4661d71b10cb2055d51dabbbbc269"
+          },
+          {
+            "day": 7,
+            "id": "e",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "Giving calm and rough water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent."
+              },
+              {
+                "from": "c",
+                "card": "W",
+                "say": "Mist beats Spark in both calm and rough water, so giving each condition equal weight puts Mist ahead."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "I tuned Spark, but averaging the two weather rates puts Mist ahead by eight and a half percentage points.",
+            "calls": 1,
+            "promptHash": "0e9e13502243bca52c9ecb849b4fdbc2848a2f9c07a4a17e2cd0addae78db4d3"
+          },
+          {
+            "day": 7,
+            "id": "f",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "Mist beat Spark in both calm and rough water, so it wins when we give each condition equal weight."
+              },
+              {
+                "from": "d",
+                "card": "W",
+                "say": "Here’s the breakdown of on-time arrivals and total trips for each boat in calm and rough water."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Mist was more punctual in both calm and rough water, so it wins when each counts equally.",
+            "calls": 1,
+            "promptHash": "b7176a39dc1ebf7566e0de56e64a4b758987d51e7e1d4aa5db29b98a90e52813"
+          }
+        ]
+      ]
+    },
+    "f": {
+      "meta": {
+        "model": "gpt-6.3-astra",
+        "engine": "tinytroupe",
+        "version": "0.9.0",
+        "seed": 17,
+        "prompt": "letters-1.0",
+        "usage": {
+          "calls": 31,
+          "input": 21301,
+          "output": 1462,
+          "usdEstimate": 0.228888
+        },
+        "distinct": 72,
+        "delivery": "next-morning",
+        "sharedWith": "fdcedaa5f656957ce3853f88b656ee9a067268ac7cf7ea254848a7fa697ff2ff",
+        "reusedCalls": 44,
+        "reusedTurns": 42,
+        "engineRevision": "8449140d1fef6be67660baff49eb4f68dead0782",
+        "replicate": 17,
+        "sampling": "Independent API completions. Run labels, no provider seed.",
+        "reasoningEffort": "low"
+      },
+      "caseHash": "9c2170f1d905b85ce6f9c178b0f0caca0a91e655e8589a7921a235536ac157be",
+      "hash": "f93757a2793588262b66246e205172c301a7078eeb0bb50e92e45e4b960ac139",
+      "tail": [
+        [
+          {
+            "day": 3,
+            "id": "a",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you find each boat’s on-time and total trips in calm and rough water so we can weight them equally?"
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Could you find each boat’s on-time counts and total trips for calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "Can you find each boat’s on-time and total trip counts for calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "d3e68077c3d5c0d0a4f25786c94357e230cad59f1a637e14bb19aabbcafd34e5"
+          },
+          {
+            "day": 3,
+            "id": "b",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "H",
+                "say": "Can you find the on-time and total trip counts for each boat in calm and rough water separately?"
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you find each boat’s calm and rough on-time rates so we can give both conditions equal weight?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "I",
+            "move": "1",
+            "say": "To apply the equal weighting rule, we still need each boat’s on-time and total trips separately for calm and rough water.",
+            "calls": 1,
+            "promptHash": "37658ba993012510dcdec10d06dfb3a5aafd7c8688d7d2198ce10c4fe5f7390f"
+          },
+          {
+            "day": 3,
+            "id": "c",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "We need each boat’s on-time and total trip counts in calm and rough water to score them equally.",
+            "calls": 1,
+            "promptHash": "e31973130aa169189b5002592a9155f9142610bc95ae0fe95a91586bacf19cd5"
+          },
+          {
+            "day": 3,
+            "id": "d",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "H",
+                "say": "Could you share Mist’s on-time and total trip counts separately for calm and rough water?"
+              },
+              {
+                "from": "f",
+                "card": "H",
+                "say": "Could you tell me how many trips Mist made and finished on time in each kind of water?"
+              }
+            ],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "I",
+            "move": "1",
+            "say": "We need each boat’s on-time and total trips in calm and rough water separately to score them equally.",
+            "calls": 1,
+            "promptHash": "d9822ce5d2fcdb6a54c262f18045659a7b5193dc94c7bbee0f3dadf8d1a9f9e2"
+          },
+          {
+            "day": 3,
+            "id": "e",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "P"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "H",
+            "move": "1",
+            "say": "Spark leads in the pooled totals, but we need each boat’s on-time counts and trip totals by weather.",
+            "calls": 1,
+            "promptHash": "da89e30c2f29c4a13c087b22355c10c7c8369946bfc2227ff2e7b861bda7927f"
+          },
+          {
+            "day": 3,
+            "id": "f",
+            "issued": [
+              "W"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "P",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist was on time more often than Spark in both calm and rough water.",
+            "calls": 1,
+            "promptHash": "140e08bbd761fda5413a480cff848b4a48a8c78fb782197ec88afb8a7226d421"
+          }
+        ],
+        [
+          {
+            "day": 4,
+            "id": "a",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "I",
+                "say": "To apply the equal weighting rule, we still need each boat’s on-time and total trips separately for calm and rough water."
+              },
+              {
+                "from": "f",
+                "card": "W",
+                "say": "Mist was on time more often than Spark in both calm and rough water."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "2",
+            "say": "The split shows Mist has a higher on-time rate in both calm and rough water.",
+            "calls": 1,
+            "promptHash": "d5743763175fe08e59ec90632034594fd85c3df17efbd731a41bf39a6c0d6bd1"
+          },
+          {
+            "day": 4,
+            "id": "b",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Spark leads in the pooled totals, but we need each boat’s on-time counts and trip totals by weather."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "e",
+            "card": "I",
+            "move": "1",
+            "say": "The wager gives calm and rough water equal weight, so pooled totals alone can't settle it.",
+            "calls": 1,
+            "promptHash": "27ecabc887e0f20ac7ded79acbdb7b796229ba29a6ba1085a893d1f96c55cf85"
+          },
+          {
+            "day": 4,
+            "id": "c",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I"
+            ],
+            "vote": "B",
+            "to": "e",
+            "card": "I",
+            "move": "1",
+            "say": "Could you get each boat’s on-time and total trip counts for calm and rough water separately?",
+            "calls": 1,
+            "promptHash": "ec14db073e97ac9a7738d90043d734fa7dbf0db1953db9a16ac565f01611cb7f"
+          },
+          {
+            "day": 4,
+            "id": "d",
+            "issued": [
+              "S"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "S"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "I",
+            "move": "1",
+            "say": "Could you pull both boats’ calm and rough records so we can score the wager with equal weather weights?",
+            "calls": 1,
+            "promptHash": "0404fce6fb0e63a2bb805a6c2686bebcb05328f4971c4520f801984e19798e13"
+          },
+          {
+            "day": 4,
+            "id": "e",
+            "issued": [
+              "S"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "P",
+              "S"
+            ],
+            "vote": "B",
+            "to": "c",
+            "card": "H",
+            "move": "1",
+            "say": "Spark leads when every trip counts equally, but the wager gives calm and rough water equal weight.",
+            "calls": 1,
+            "promptHash": "013fa7d9f3fe4e1552c3ed442ea19e537527a7b9fb9fd4e058e3d2a8e8bb47d9"
+          },
+          {
+            "day": 4,
+            "id": "f",
+            "issued": [
+              "F"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "I",
+                "say": "Can you find each boat’s on-time and total trip counts for calm and rough water separately?"
+              },
+              {
+                "from": "c",
+                "card": "I",
+                "say": "We need each boat’s on-time and total trip counts in calm and rough water to score them equally."
+              },
+              {
+                "from": "d",
+                "card": "I",
+                "say": "We need each boat’s on-time and total trips in calm and rough water separately to score them equally."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "2",
+            "say": "Giving calm and rough water equal weight puts Mist nine percentage points ahead of Spark.",
+            "calls": 1,
+            "promptHash": "8aa823b3a3e92e3dc8a378cd26d4626b67887f93fa20f938dcf86da71a243dc9"
+          }
+        ],
+        [
+          {
+            "day": 5,
+            "id": "a",
+            "issued": [
+              "M"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "With equal weather weights, Mist averages sixty-three and a half percent on time, compared with Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "9e4b0f3ebfc2feefd21347798e62ee95bcf5b3bb17a46eda0a0a1ab1ea08f9fc"
+          },
+          {
+            "day": 5,
+            "id": "b",
+            "issued": [
+              "M"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "The split shows Mist has a higher on-time rate in both calm and rough water."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beat Spark in both calm and rough water, so equal weighting puts Mist ahead.",
+            "calls": 1,
+            "promptHash": "9900786714c1032f6cc72b21d4f5f97410c87c8846e68059f19a0884c31f270f"
+          },
+          {
+            "day": 5,
+            "id": "c",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you pull both boats’ calm and rough records so we can score the wager with equal weather weights?"
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Spark leads when every trip counts equally, but the wager gives calm and rough water equal weight."
+              },
+              {
+                "from": "f",
+                "card": "W",
+                "say": "Giving calm and rough water equal weight puts Mist nine percentage points ahead of Spark."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "W"
+            ],
+            "vote": "C",
+            "to": "f",
+            "card": "W",
+            "move": "2",
+            "say": "I get fifty-five percent for Spark and sixty-three and a half for Mist, a gap of eight and a half percentage points.",
+            "calls": 1,
+            "promptHash": "a380fabd1eda24b7455389bfee45a9ecbaf31ed78039329c1cbd1f2ffb5ac2cc"
+          },
+          {
+            "day": 5,
+            "id": "d",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "S"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "I",
+            "move": "1",
+            "say": "Could you get both boats’ on-time rates in calm and rough water so we can weigh each condition equally?",
+            "calls": 1,
+            "promptHash": "2e1038ff42a5c8b75307817e8be016acff6cf482808ce66a79fbd10470cf6d17"
+          },
+          {
+            "day": 5,
+            "id": "e",
+            "issued": [
+              "L"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "I",
+                "say": "The wager gives calm and rough water equal weight, so pooled totals alone can't settle it."
+              },
+              {
+                "from": "c",
+                "card": "I",
+                "say": "Could you get each boat’s on-time and total trip counts for calm and rough water separately?"
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S"
+            ],
+            "vote": "B",
+            "to": "a",
+            "card": "I",
+            "move": "1",
+            "say": "Could you get each boat’s on-time and total trip counts separately for calm and rough water?",
+            "calls": 1,
+            "promptHash": "1be7e285fe0e1c9dc7481ec0ab8c0199b34263fb78a1c24f214028c8da371316"
+          },
+          {
+            "day": 5,
+            "id": "f",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Giving both kinds of water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "35d64dd0140f84c5ecebec7c698f02e95414c5e3219eb0ad0543c56bccdb8aaa"
+          }
+        ],
+        [
+          {
+            "day": 6,
+            "id": "a",
+            "issued": [],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "Mist beat Spark in both calm and rough water, so equal weighting puts Mist ahead."
+              },
+              {
+                "from": "e",
+                "card": "I",
+                "say": "Could you get each boat’s on-time and total trip counts separately for calm and rough water?"
+              },
+              {
+                "from": "f",
+                "card": "W",
+                "say": "Giving both kinds of water equal weight puts Mist at sixty-three and a half percent against Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "W"
+            ],
+            "vote": "C",
+            "to": "b",
+            "card": "W",
+            "move": "3",
+            "say": "Averaging the two weather rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "6db6daa8198ef4d4fde9824719bed39e9018ca6ea5e218c319fe36ffaf06f33e"
+          },
+          {
+            "day": 6,
+            "id": "b",
+            "issued": [
+              "T"
+            ],
+            "inbox": [
+              {
+                "from": "d",
+                "card": "I",
+                "say": "Could you get both boats’ on-time rates in calm and rough water so we can weigh each condition equally?"
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "d",
+            "card": "W",
+            "move": "3",
+            "say": "Mist led Spark in both calm and rough water, so equal weighting puts Mist ahead.",
+            "calls": 1,
+            "promptHash": "536eaa823120f12ccfa46408e6b14668d6b41bd08df58bc1ed60479243394f68"
+          },
+          {
+            "day": 6,
+            "id": "c",
+            "issued": [
+              "T"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "With equal weather weights, Mist averages sixty-three and a half percent on time, compared with Spark’s fifty-five percent."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "W"
+            ],
+            "vote": "C",
+            "to": "e",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beats Spark in both calm and rough water, so giving them equal weight puts Mist ahead.",
+            "calls": 1,
+            "promptHash": "33735dc137cca723188c61c46ffee462ded320958970dc9399ae5e2c90bccbae"
+          },
+          {
+            "day": 6,
+            "id": "d",
+            "issued": [
+              "R"
+            ],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "R",
+              "S"
+            ],
+            "vote": "B",
+            "to": "f",
+            "card": "H",
+            "move": "1",
+            "say": "The front page pools all trips, so Spark’s lead there doesn’t settle the wager with equal weather weights.",
+            "calls": 1,
+            "promptHash": "cc0f96d14dc57fe78ce1bcf85976173ec28f7707a5d7ef89a543293745a339f1"
+          },
+          {
+            "day": 6,
+            "id": "e",
+            "issued": [],
+            "inbox": [],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S"
+            ],
+            "vote": "B",
+            "to": "b",
+            "card": "H",
+            "move": "1",
+            "say": "Spark leads on the front page, but those pooled figures don’t tell us who wins when both conditions count equally.",
+            "calls": 1,
+            "promptHash": "2b288333c45c488e8135b2567c1bc061fe7a73fa06ef934ddc5b803a3bc26c20"
+          },
+          {
+            "day": 6,
+            "id": "f",
+            "issued": [
+              "R"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "W",
+                "say": "I get fifty-five percent for Spark and sixty-three and a half for Mist, a gap of eight and a half percentage points."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "I overstated the gap earlier; giving both kinds of water equal weight puts Mist eight and a half percentage points ahead.",
+            "calls": 1,
+            "promptHash": "be330081aabd83412e5924431502cdcdd1a2fb39cd0af6f6d796b53869256f4d"
+          }
+        ],
+        [
+          {
+            "day": 7,
+            "id": "a",
+            "issued": [
+              "V"
+            ],
+            "inbox": [],
+            "known": [
+              "B",
+              "F",
+              "H",
+              "I",
+              "M",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "With equal weather weights, Mist wins at sixty-three and a half percent against Spark’s fifty-five percent.",
+            "calls": 1,
+            "promptHash": "20e807cfc8be1afc388401856ee50a83e2ae73006760212ea503d0919fdf9f35"
+          },
+          {
+            "day": 7,
+            "id": "b",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "a",
+                "card": "W",
+                "say": "Averaging the two weather rates gives Mist sixty-three and a half percent against Spark’s fifty-five percent."
+              },
+              {
+                "from": "e",
+                "card": "H",
+                "say": "Spark leads on the front page, but those pooled figures don’t tell us who wins when both conditions count equally."
+              }
+            ],
+            "known": [
+              "B",
+              "H",
+              "I",
+              "M",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Giving each weather condition equal weight puts Mist eight and a half percentage points ahead of Spark.",
+            "calls": 2,
+            "promptHash": "4b4677504dcbd198cd85c156b6964113d50cd9062e99abe679d7c21d2297e6f5"
+          },
+          {
+            "day": 7,
+            "id": "c",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "f",
+                "card": "W",
+                "say": "I overstated the gap earlier; giving both kinds of water equal weight puts Mist eight and a half percentage points ahead."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "T",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist ahead by eight and a half percentage points.",
+            "calls": 1,
+            "promptHash": "d9c9c7e15cb35d965569951808a232b9bddedace6cb78e9cba7e37fe339d7860"
+          },
+          {
+            "day": 7,
+            "id": "d",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "b",
+                "card": "W",
+                "say": "Mist led Spark in both calm and rough water, so equal weighting puts Mist ahead."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "R",
+              "S",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "c",
+            "card": "W",
+            "move": "3",
+            "say": "Mist beat Spark in both calm and rough water, so we win when each condition counts equally.",
+            "calls": 1,
+            "promptHash": "b662820102c581ac25120c47bce9793ec8314f758b57a36323dacc27537dc83e"
+          },
+          {
+            "day": 7,
+            "id": "e",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "c",
+                "card": "W",
+                "say": "Mist beats Spark in both calm and rough water, so giving them equal weight puts Mist ahead."
+              }
+            ],
+            "known": [
+              "H",
+              "I",
+              "L",
+              "P",
+              "S",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "I tuned Spark, but Mist beats her in both calm and rough water, so Mist wins on equal weights.",
+            "calls": 1,
+            "promptHash": "05a87d3c223fbafa2ce59dbf00db5d67b52e39fc2d1448fd20d771d5170ae963"
+          },
+          {
+            "day": 7,
+            "id": "f",
+            "issued": [
+              "V"
+            ],
+            "inbox": [
+              {
+                "from": "d",
+                "card": "H",
+                "say": "The front page pools all trips, so Spark’s lead there doesn’t settle the wager with equal weather weights."
+              }
+            ],
+            "known": [
+              "F",
+              "H",
+              "I",
+              "P",
+              "R",
+              "V",
+              "W"
+            ],
+            "vote": "C",
+            "to": "a",
+            "card": "W",
+            "move": "3",
+            "say": "Giving calm and rough water equal weight puts Mist eight and a half percentage points ahead of Spark.",
+            "calls": 1,
+            "promptHash": "3894a4ca67edaf38350d07f97811d874004dde66455209c3f07844fcd14e083f"
+          }
+        ]
+      ]
+    }
+  }
+}

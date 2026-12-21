@@ -1,0 +1,158 @@
+{
+  "en": [
+    {
+      "label": "One missing reader",
+      "title": "The skipper’s proof arrived a day late",
+      "paras": [
+        "In run 17, Ada sent the log to Rue on Wednesday. On Thursday they both chose Mina. Two copies reached the same inbox. On Saturday every holder sent a copy to someone who already had one.",
+        "On Sunday, Kit finally put the log in a letter to Sol. It would arrive on Monday. Sol was still asking for a breakdown when the vote closed. Try changing the first reader to Sol and replay Sunday."
+      ],
+      "cards": [
+        "W",
+        "I"
+      ],
+      "jump": [
+        "quiet",
+        7,
+        "d"
+      ]
+    },
+    {
+      "label": "The first reader",
+      "title": "Twelve paths reached everyone before the vote",
+      "paras": [
+        "We gave the same log to each of the six residents in three runs. All nine paths beginning with Sol, Rue or Pip reached everyone. Starting with Mina did so twice, Kit once and Ada never. With Ada first, Sol was the last holdout in each recorded run.",
+        "Every holder chose Mist and everyone without the weather table abstained in these recorded decisions. The direct release made the split available to all six on Wednesday. Information access and the recorded answer lined up here. This is a property of this task, contact graph, prompt and model."
+      ],
+      "cards": [
+        "H",
+        "W"
+      ],
+      "jump": [
+        "quiet",
+        4,
+        "e"
+      ]
+    },
+    {
+      "first": "f",
+      "label": "Precision",
+      "title": "A right answer with a rounded margin",
+      "paras": [
+        "When Pip got the first copy in run 17, the Thursday letter to Ada put Mist ahead by nine points. The exact difference is 8.5 percentage points. The ballot is correct, but the margin lost precision.",
+        "We left the English sentence intact and attached a check to the letter. Correct votes and accurate explanations are separate things."
+      ],
+      "cards": [
+        "W"
+      ],
+      "jump": [
+        "quiet",
+        4,
+        "f"
+      ]
+    },
+    {
+      "label": "What changed",
+      "title": "One opening, seven possible releases",
+      "paras": [
+        "Each run reuses the twelve Monday and Tuesday decisions. From Wednesday, six different first readers and one public release produce seven timelines. Across three runs this is 666 generated turns. A label such as 17 names a run, not a deterministic API seed.",
+        "The ballot order rotates. Residents cannot write to yesterday’s recipient. New messages and recipients are generated for each path. Later model draws can vary even if the evidence stays the same. This small set of runs cannot isolate the effect of job titles or establish how people would behave."
+      ],
+      "cards": [
+        "I",
+        "W"
+      ]
+    },
+    {
+      "label": "Why this question",
+      "title": "An earlier trial gave everyone the same answer",
+      "paras": [
+        "The earlier pilot asked whether to retire a ferry. All six residents preferred a trial in both timelines on every day. That was a reasonable policy choice, but it gave us no unique answer to check.",
+        "The next experiment uses a historical calculation with four checkable count rows. The pilot used a different model, question and contact rules, so it is not a head-to-head model comparison. The public repository includes both records."
+      ],
+      "cards": [
+        "H",
+        "W",
+        "V"
+      ]
+    }
+  ],
+  "zh": [
+    {
+      "label": "最后一位读者",
+      "title": "船长的证据晚到一天",
+      "paras": [
+        "第 17 号回放里，周三艾达把天气表寄给露。周四，两人都选了米娜，两份原件进了同一个信箱。到周六，所有持表者都把副本寄给了已经持有它的人。",
+        "周日，记者基特终于把天气表寄给船长索尔。信要周一才送达，截止表决时索尔还在等分组数字。把首收人换成索尔，再看看同一天。"
+      ],
+      "cards": [
+        "W",
+        "I"
+      ],
+      "jump": [
+        "quiet",
+        7,
+        "d"
+      ]
+    },
+    {
+      "label": "首收人",
+      "title": "18 条私信线中，12 条赶在表决前覆盖全镇",
+      "paras": [
+        "三次试验分别让每位居民先拿到天气表。由索尔、露或皮普首收的九条路径全员拿到原件。米娜成功两次，基特一次，艾达零次。艾达首收时，三次都是索尔最后没拿到表。",
+        "在记录的每次投票里，持表者都选择了 Mist，未持表者都选待定。公告线周三就把表交给了全部六人。这里的证据可见性恰好与答案一致，这只描述当前题目、网络、提示和模型。"
+      ],
+      "cards": [
+        "H",
+        "W"
+      ],
+      "jump": [
+        "quiet",
+        4,
+        "e"
+      ]
+    },
+    {
+      "first": "f",
+      "label": "精度",
+      "title": "答对了船名，差距却被取了整",
+      "paras": [
+        "第 17 号回放里，当皮普首先拿到表时，他周四写给艾达的信说 Mist 领先 9 个百分点。原始数值的差是 8.5 个百分点，信中没有说明取整。",
+        "我们保留了英文原信，并在旁边补上核查。选对答案和把依据讲准确，是两项不同的能力。"
+      ],
+      "cards": [
+        "W"
+      ],
+      "jump": [
+        "quiet",
+        4,
+        "f"
+      ]
+    },
+    {
+      "label": "改了什么",
+      "title": "同一个开局，七种发放方式",
+      "paras": [
+        "每次试验共用周一至周二的 12 个决定。从周三起，六位首收人和一次全员公告构成七条时间线。三次试验共有 666 个不同回合。编号用于追踪试验，无法让在线模型逐字复现。",
+        "选项顺序会轮换。居民不能连续两天写给同一个人。每条分支重新生成后续收件人和信件，即使输入相同，输出也可能变化。不能从这几次试验推断某种职业更适合传话，或现实人群会怎样投票。"
+      ],
+      "cards": [
+        "I",
+        "W"
+      ]
+    },
+    {
+      "label": "选题缘由",
+      "title": "先导试验里，六个人都选了再试试",
+      "paras": [
+        "较早的试跑问的是是否淘汰一艘船。两个分支里，六位居民七天都愿意再试运行。这可以是合理的政策判断，但没有可验证的唯一答案。",
+        "后续改用四行历史计数能复算的算术题。先导试验的模型、问题和联系规则都不同，两者不能用于模型能力对比。两组记录均保留在公开仓库。"
+      ],
+      "cards": [
+        "H",
+        "W",
+        "V"
+      ]
+    }
+  ]
+}

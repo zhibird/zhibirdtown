@@ -3,9 +3,13 @@
   "use strict";
   const $ = (k) => document.getElementById(k),
     D = JSON.parse($("data").textContent);
-  const { run: R, notes: N } = D,
-    { paths, meta } = R,
-    art = TownArt,
+  const N = D.notes,
+    archive = N.forks || null;
+  let R = D.run,
+    paths = R.paths,
+    meta = R.meta,
+    activeHash = D.hash;
+  const art = TownArt,
     ids = Object.keys(R.case.agents),
     sides = ["quiet", "open"];
   const esc = (s) =>
@@ -23,12 +27,38 @@
   const parameters = () => new URLSearchParams(location.hash.slice(1));
   let url = parameters(),
     zh = R.case.locale === "zh" || Boolean(N.zh && url.get("lang") === "zh");
+  let replicate = archive?.labels.includes(url.get("rep"))
+    ? url.get("rep")
+    : String(meta.seed);
+  let first =
+    archive && ids.includes(url.get("first"))
+      ? url.get("first")
+      : R.case.fork.first;
+  function switchArchive() {
+    if (!archive) return;
+    const base = archive.byRun[replicate],
+      branch = base.tails[first];
+    R = {
+      ...D.run,
+      case: { ...D.run.case, fork: { ...D.run.case.fork, first } },
+      caseHash: branch.caseHash,
+      paths: {
+        open: base.open,
+        quiet: [...base.open.slice(0, D.run.case.fork.day - 1), ...branch.tail],
+      },
+      meta: branch.meta,
+    };
+    paths = R.paths;
+    meta = R.meta;
+    activeHash = branch.hash;
+  }
+  switchArchive();
   let C, A, K, F, L, journal;
   const langs = () => {
     C = zh && N.zh ? N.zh.case : R.case;
     A = C.agents;
     K = C.cards;
-    F = C.fork;
+    F = { ...C.fork, first };
     L = zh && N.zh ? N.zh.letters || {} : {};
     journal = zh && N.zh ? N.zh.story : N.story;
     document.documentElement.lang = zh ? "zh-CN" : "en";
@@ -134,8 +164,24 @@
     );
   const caution = (s, d, i) => {
     const checks = zh && N.zh ? N.zh.checks : N.checks;
-    const text =
-      checks?.[s + ":" + d + ":" + i] || checks?.["both:" + d + ":" + i];
+    const event = at(s, d, i);
+    const text = [
+      event.repeatOf
+        ? t(
+            "这句与" + dayName(event.repeatOf) + "的原话相同。",
+            "Repeated verbatim from " + dayName(event.repeatOf) + ".",
+          )
+        : "",
+      N.wager && event.say.includes("nine percentage points")
+        ? t(
+            "按原始天气表，差距是 8.5 个百分点。这里把差距写成了 9，未说明取整。",
+            "The exact gap is 8.5 percentage points. The letter gives nine without mentioning rounding.",
+          )
+        : "",
+      checks?.[s + ":" + d + ":" + i] || checks?.["both:" + d + ":" + i],
+    ]
+      .filter(Boolean)
+      .join(" ");
     return text
       ? h("note", "<b>" + t("核查", "Check") + " · </b>" + esc(text))
       : "";
@@ -180,6 +226,8 @@
     })[page];
   function chrome() {
     const tabs = pages();
+    $("nav").setAttribute("aria-label", t("页面", "Pages"));
+    $("dismiss").setAttribute("aria-label", t("关闭", "Close"));
     $("nav").innerHTML = Object.entries(tabs)
       .map(([id, label]) =>
         btn("nav:" + id, label, "", 'aria-current="' + (page === id) + '"'),
@@ -187,7 +235,9 @@
       .join("");
     $("toptools").innerHTML =
       '<span class="status">' +
-      t("离线回放", "Offline replay") +
+      (N.pages
+        ? t("私有材料 · 仅本机", "Private · on device")
+        : t("离线回放", "Offline replay")) +
       "</span>" +
       (N.zh ? btn("lang", zh ? "EN" : "中文", "") : "") +
       btn("info", t("规则", "How it works"), "") +
@@ -216,14 +266,19 @@
       " · " +
       esc(meta.model) +
       " · " +
-      t("种子 ", "seed ") +
+      (meta.replicate ? t("运行编号 ", "run ") : t("种子 ", "seed ")) +
       esc(meta.seed) +
       "</span><span>" +
       t(
         "虚构角色 · 本地回放不会发起 API 请求",
         "Fictional residents · No API calls during playback",
       ) +
-      "</span>";
+      "</span>" +
+      (archive
+        ? '<a class="source-link" href="https://github.com/zhibird/ClaimTown" target="_blank" rel="noopener noreferrer">' +
+          t("在 GitHub 查看源码与数据 ↗", "Code & data on GitHub ↗") +
+          "</a>"
+        : "");
     $("town").hidden = page !== "town";
     $("below").hidden = page !== "town";
     $("alt").hidden = page === "town";
@@ -243,7 +298,9 @@
           auto ? "Ⅱ" : "▶",
           "play",
           'aria-label="' +
-            (auto ? t("暂停", "Pause") : t("播放", "Play")) +
+            (auto
+              ? t("暂停回放", "Pause replay")
+              : t("播放这一周", "Play week")) +
             '"',
         ) +
           h(
@@ -402,10 +459,144 @@
       ) +
       "</details>";
   }
+  function choicesBar() {
+    if (!archive) return "";
+    return h(
+      "compact forks",
+      "<label>" +
+        t("首收", "First") +
+        ' <select id="first-recipient">' +
+        ids
+          .map(
+            (i) =>
+              '<option value="' +
+              i +
+              '" ' +
+              (first === i ? "selected" : "") +
+              ">" +
+              title(i) +
+              "</option>",
+          )
+          .join("") +
+        "</select></label><label>" +
+        t("运行", "Run") +
+        ' <select id="replicate">' +
+        archive.labels
+          .map(
+            (i) =>
+              '<option value="' +
+              i +
+              '" ' +
+              (i === replicate ? "selected" : "") +
+              ">" +
+              esc(i) +
+              "</option>",
+          )
+          .join("") +
+        "</select></label>",
+    );
+  }
+  function changeTimeline(rep, id) {
+    if (!archive || !archive.labels.includes(rep) || !ids.includes(id)) return;
+    first = id;
+    replicate = rep;
+    switchArchive();
+    langs();
+    problemStart = first;
+    restartRoute();
+  }
+  function branchBoard() {
+    const rows = ids
+      .map(
+        (a) =>
+          "<tr><th>" +
+          title(a) +
+          " <small>" +
+          esc(A[a].role) +
+          "</small></th>" +
+          archive.labels
+            .map((rep) => {
+              const end = archive.byRun[rep].tails[a].tail.at(-1);
+              const n = end.filter((x) => x.known.includes(F.card)).length,
+                votes = end.filter((x) => x.vote === "C").length;
+              return (
+                "<td>" +
+                btn(
+                  "chooseFork:" + rep + ":" + a,
+                  n + " · " + votes,
+                  "mini " +
+                    (n < ids.length ? "missed " : "") +
+                    (a === first && rep === replicate ? "active" : ""),
+                  'title="' +
+                    title(a) +
+                    " · " +
+                    esc(rep) +
+                    '" aria-label="' +
+                    title(a) +
+                    " · " +
+                    esc(rep) +
+                    " · " +
+                    n +
+                    t(" 人收到，", " informed, ") +
+                    votes +
+                    t(" 人答对", " correct") +
+                    '"',
+                ) +
+                "</td>"
+              );
+            })
+            .join("") +
+          "</tr>",
+      )
+      .join("");
+    return h(
+      "box margbtm",
+      spread(
+        "<h2>" +
+          t("周三，先把原件交给谁？", "Who should get the first copy?") +
+          "</h2>",
+        h("tag posB", "18 " + t("条私信线", "single-inbox paths")),
+      ) +
+        h(
+          "sub",
+          t(
+            "每格显示周日「拿到天气表的人数 · 选对船的人数」，每次共 6 人。点任意格看回放。18 条私信线中，12 条及时传遍全镇，其余 6 条都漏了一人。",
+            "Sunday results out of six, shown as holders · correct votes. Select a cell to replay it. Twelve paths reached everyone. Six missed one person.",
+          ),
+        ) +
+        h(
+          "tablewrap",
+          '<table class="proof branchgrid"><thead><tr><th>' +
+            t("首收人", "First reader") +
+            "</th>" +
+            archive.labels
+              .map(
+                (k) => "<th>" + t("第 " + k + " 号", "Run " + esc(k)) + "</th>",
+              )
+              .join("") +
+            "</tr></thead><tbody>" +
+            rows +
+            "</tbody></table>",
+        ) +
+        h(
+          "spread",
+          h(
+            "sub",
+            t("当前对照 · ", "Comparing · ") +
+              title(first) +
+              " · " +
+              esc(replicate),
+          ),
+          choicesBar(),
+        ),
+    );
+  }
+
   function town() {
     const seen = holders(side, day);
     $("bar").innerHTML =
       switcher() +
+      choicesBar() +
       h(
         "stamp",
         badge +
@@ -831,14 +1022,30 @@
                     ),
                   )
                   .join("") +
-                  (s.jump
-                    ? anchorTo(
-                        s.jump[0],
-                        s.jump[1],
-                        s.jump[2],
-                        t("定位发言 ↗", "Go to letter ↗"),
+                  (s.jump && archive && s.jump[0] === "quiet"
+                    ? btn(
+                        "original:" +
+                          s.jump[2] +
+                          ":" +
+                          s.jump[1] +
+                          ":" +
+                          (s.first || "c"),
+                        t(
+                          "查看 17 号回放 · " +
+                            title(s.first || "c") +
+                            "首收 ↗",
+                          "See run 17, " + title(s.first || "c") + " first ↗",
+                        ),
+                        "jump",
                       )
-                    : ""),
+                    : s.jump
+                      ? anchorTo(
+                          s.jump[0],
+                          s.jump[1],
+                          s.jump[2],
+                          t("定位发言 ↗", "Go to letter ↗"),
+                        )
+                      : ""),
               ),
           ),
         )
@@ -861,12 +1068,19 @@
                 meta.distinct +
                 " 个不同回合。包含格式重试在内共 " +
                 meta.usage.calls +
-                " 次模型请求。各角色共用一个模型，独立保存信箱。",
+                (meta.reusedTurns
+                  ? " 次新请求，复用 " + meta.reusedTurns + " 个原始回合。"
+                  : " 次模型请求。") +
+                "各角色共用一个模型，独立保存信箱。",
               "42 letters per path. " +
                 meta.distinct +
                 " unique turns after sharing the prefix, " +
                 meta.usage.calls +
-                " requests including validation retries. One model plays six separate inboxes.",
+                (meta.reusedTurns
+                  ? " new requests, reusing " +
+                    meta.reusedTurns +
+                    " turns from the same run. Six separate inboxes share one model."
+                  : " requests including retries. Six separate inboxes share one model."),
             ),
           ) +
           h(
@@ -877,7 +1091,7 @@
             ),
           ) +
           '<p class="muted" style="overflow-wrap:anywhere">SHA-256 · ' +
-          esc(D.hash) +
+          esc(activeHash) +
           "</p>" +
           h(
             "badges marg",
@@ -1049,7 +1263,7 @@
           "note",
           t("你选了 ", "Your pick · ") +
             esc(C.choices[guess].label) +
-            ". " +
+            t("。", ". ") +
             (guess === ranked[0].code
               ? t("猜中了。", "That matches the ledger.")
               : guess === "B"
@@ -1151,7 +1365,7 @@
           "tablewrap",
           '<table class="proof"><thead><tr>' +
             [
-              t("种子", "Seed"),
+              t("编号", "Run"),
               t("分支", "Release"),
               t("持有", "Holders"),
               "Mist",
@@ -1183,8 +1397,8 @@
         h(
           "sub",
           t(
-            "地图使用种子 17。三次模拟共用同一模型，不能视为独立人类样本。",
-            "The map replays seed 17. These runs share a model and do not constitute independent human observations.",
+            "表中固定由艾达首收。三轮实验使用同一模型，编号仅用来区分重复运行，不能视为独立人类样本。",
+            "This table holds Ada as first recipient. Run labels identify separate model calls, not reproducible provider seeds or independent human samples.",
           ),
         ),
     );
@@ -1365,6 +1579,21 @@
     const fastest = solve([problemStart]),
       hint = solve(kn),
       limit = fastest ? F.day + fastest.length : null;
+    const reached = paths.quiet.findIndex((es) =>
+      es.every((e) => e.known.includes(F.card)),
+    );
+    const recorded =
+      reached < 0
+        ? t(
+            "周日只有 " + holders("quiet", 7).length + " 人收到。",
+            "only " +
+              holders("quiet", 7).length +
+              " received a copy by Sunday.",
+          )
+        : t(
+            dayName(reached + 1) + "到齐。",
+            "all six by " + dayName(reached + 1) + ".",
+          );
     let a = h(
       "box",
       spread(
@@ -1471,19 +1700,20 @@
         ) +
         h(
           "note",
-          t(
-            "按全网穷举，这个起点最快可在",
-            "With this network the earliest complete delivery is ",
-          ) +
-            (limit && limit <= 7
-              ? dayName(limit)
-              : t("周日之后", "after Sunday")) +
+          (limit
+            ? t(
+                "从这里出发，最快可以全员收到的时间是",
+                "Earliest possible delivery to all six · ",
+              ) + (limit <= 7 ? dayName(limit) : t("周日之后", "after Sunday"))
+            : t(
+                "从这里出发无法覆盖所有人",
+                "This network cannot reach everyone from here",
+              )) +
             t(
-              "覆盖所有人。原始私信分支到周日有 ",
-              ". The original single-inbox run reached ",
+              "。原始回放由 " + title(first) + " 首收，",
+              ". In the recorded run with " + title(first) + " first, ",
             ) +
-            holders("quiet", 7).length +
-            t(" 人读过。", " residents by Sunday."),
+            recorded,
         ),
     );
     let b = h(
@@ -1653,14 +1883,20 @@
   }
   function render() {
     chrome();
-    if (page === "town") town();
-    else
+    if (page === "town") {
+      $("alt").replaceChildren();
+      town();
+    } else {
+      $("bar").replaceChildren();
       $("alt").innerHTML = {
         cards: allCards,
         compare,
         route: challenge,
         notes: story,
       }[page]();
+    }
+    if (page === "compare" && archive)
+      $("alt").insertAdjacentHTML("afterbegin", branchBoard());
     if (page === "route") routeMap();
     facePaint();
     dynamic();
@@ -1671,6 +1907,10 @@
       who,
       lang: zh ? "zh" : "en",
     });
+    if (archive) {
+      params.set("rep", replicate);
+      params.set("first", first);
+    }
     try {
       history.replaceState(null, "", "#" + params.toString());
     } catch {}
@@ -1726,6 +1966,7 @@
     a.download =
       "claimtown-" +
       R.case.id.replace(/[^\w-]/g, "") +
+      (archive ? "-" + replicate + "-" + first : "") +
       (csv ? "-votes.csv" : ".json");
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
@@ -1762,6 +2003,22 @@
     if (op === "lang") {
       zh = !zh;
       langs();
+    }
+    if (op === "chooseFork") {
+      changeTimeline(a, b);
+      day = 7;
+      side = "quiet";
+      who = ids.find((i) => !holders(side, day).includes(i)) || first;
+      page = "town";
+      top = true;
+    }
+    if (op === "original") {
+      changeTimeline("17", c || "c");
+      day = +b;
+      side = "quiet";
+      who = a;
+      page = "town";
+      top = true;
     }
     if (op === "nav") {
       page = a;
@@ -1838,9 +2095,27 @@
     }
   });
   document.addEventListener("change", (e) => {
+    if (e.target.id === "replicate" || e.target.id === "first-recipient") {
+      stop();
+      changeTimeline(
+        e.target.id === "replicate" ? e.target.value : replicate,
+        e.target.id === "first-recipient" ? e.target.value : first,
+      );
+      side = "quiet";
+      day = Math.max(day, F.day);
+      who = first;
+      render();
+      return;
+    }
     if (e.target.id === "origin") {
-      problemStart = e.target.value;
-      restartRoute();
+      if (archive) {
+        changeTimeline(replicate, e.target.value);
+        who = first;
+        side = "quiet";
+      } else {
+        problemStart = e.target.value;
+        restartRoute();
+      }
       render();
     }
     if (e.target.dataset.order) {
