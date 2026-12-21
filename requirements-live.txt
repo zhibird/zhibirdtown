@@ -1,0 +1,24 @@
+# Replay, verification and HTML builds do not need these packages.
+# Lean runtime used with the pinned TinyTroupe checkout. See docs/RUN.md.
+chevron==0.14.0
+httpx==0.29.0
+ipython==9.19.1
+llama-index-core==0.14.26
+llama-index-embeddings-openai==0.8.0
+llama-index-readers-web==0.8.0
+markdown==3.11.4
+matplotlib==3.11.2
+msal==1.40.0
+numpy==2.5.5
+openai==3.74.1
+openpyxl==3.1.5
+pandas==3.1.2
+pydantic==2.14.4
+pypandoc==1.17
+python-docx==1.2.0
+requests>=2.32,<3
+rich==15.0.0
+scipy==1.18.1
+seaborn==0.13.2
+textdistance==4.6.3
+tiktoken==0.14.0
