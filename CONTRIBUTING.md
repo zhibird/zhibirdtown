@@ -11,8 +11,19 @@ Make the headline tempting, the evidence small, and the ground truth inspectable
 ```sh
 python -m unittest discover -s tests
 python -m claimtown.gallery --check
+python -m zhibirdtown.build --check
+node tests/game.cjs
+node scripts/measure.cjs --check
 ```
 
 Open an issue with the proposed decision, the evidence and one way the simulation might mislead a reader. Please do not include credentials, API request headers, private conversations, personal records, or confidential data in issues, screenshots or pull requests.
 
-Changes to the web viewer belong in `web/`. Rebuild `index.html` with `python -m claimtown.gallery`. Keep the replay usable from a local file, without analytics, CDNs or a live server. Contributions are under the repository's MIT license.
+Changes to the day and night games belong in `game/`. Rebuild with `python -m zhibirdtown.build`. The seven-day lab lives in `web/`. Rebuild `lab.html` with `python -m claimtown.gallery`. Keep the replay usable from a local file, without analytics, CDNs or a live server. Contributions are under the repository's MIT license.
+
+## Report a route
+
+A useful report includes the three-letter route with its capitalization, the challenge level, the chosen headline, and the name of the resident or letter you inspected. For a night-shift discrepancy, include the setup and the turn. Copy a public game link or attach only the exported fictional run.
+
+## Change a rule
+
+State which residents can observe the change. Add a test for a resident who should notice it and a test for a resident who should remain unaffected. Keep the source case and existing edition intact when sharing an exploratory fork. A pull request can use the scripted actor in the tests. Paid inference is never a condition for contributing.

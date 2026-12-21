@@ -1,59 +1,65 @@
-# ClaimTown
+# zhibirdtown
 
-**Six AI neighbors. One weather log. Who needs to see it first?**
+**A little town of six AI neighbors. Change one visit and see whose mind you change.**
 
-[**Play in your browser**](https://zhibird.github.io/ClaimTown/)　·　[中文试玩](https://zhibird.github.io/ClaimTown/#lang=zh)　·　[中文介绍](README.zh-CN.md)　·　[Build a new week](docs/RUN.md)
+[**Play The Lantern Post**](https://zhibird.github.io/zhibirdtown/)　·　[Watch the night shift](https://zhibird.github.io/zhibirdtown/night.html)　·　[Open the TinyTroupe lab](https://zhibird.github.io/zhibirdtown/lab.html)　·　[中文介绍](README.zh-CN.md)　·　[中文试玩](https://zhibird.github.io/zhibirdtown/#lang=zh)
 
-[![Animated replay of the harbor clerk handing off a weather log. Two copies converge on one inbox, the letters form a loop, and the last copy reaches the skipper too late.](docs/letters.gif)](https://zhibird.github.io/ClaimTown/)
+[![An animated comparison of two routes through an original pixel-art harbor. On Friday, helping a different resident changes which letters get delivered before press time.](docs/town.gif)](https://zhibird.github.io/zhibirdtown/)
 
-On Wednesday, Ada gets a sealed log. On Thursday, two people forward it to the same inbox. By Saturday five people are sending it to one another, while the skipper still hasn't seen it. **Change the first reader and replay the week.**
+A newspaper says Spark is the more punctual ferry. The skipper says the other boat gets all the rough crossings. You're the blue mailbird. You have three days to get the weather log into the right hands, help light the quay and pick the Saturday headline.
 
-The town is a small experiment in how information travels through a network of language-model agents. You can inspect every message, read its source, and take over the mail route. All 21 recorded timelines, the map and the puzzle run offline. No account, server, API key or install required to play.
+**No account, key, server or installation.** All three modes play in English and Simplified Chinese. [Download the source ZIP](https://github.com/zhibird/zhibirdtown/archive/refs/heads/main.zip), unpack it and double-click the HTML files to play offline.
 
-## Try these three scenes
+## Try a thirty-second experiment
 
-1. [Read the letter that arrived too late.](https://zhibird.github.io/ClaimTown/#page=town&day=7&who=b&first=c&rep=17&side=quiet) Click the attached log, then follow the handoffs.
-2. [Change who receives the first copy.](https://zhibird.github.io/ClaimTown/#page=compare&day=7&first=c&rep=17) Six possible first readers, three recorded runs. Each cell opens a real branch.
-3. [Beat the post office.](https://zhibird.github.io/ClaimTown/#page=route&first=c&rep=17) Route one letter per informed resident per day. A local breadth-first search can give you the next move.
+1. [Open the eight-light ending.](https://zhibird.github.io/zhibirdtown/#lang=en&r=bdE&paper=C&level=2) The town has enough lanterns, but the tea shop is missing a copy.
+2. Choose **Change one visit**. Keep Wednesday and Thursday fixed. On Friday, help **Sol** with the lights instead of **Rue**.
+3. [See what moved.](https://zhibird.github.io/zhibirdtown/#lang=en&r=bdD&paper=C&level=2) Sol now sends the log to Pip while Rue takes care of Ada. The town loses one lantern and gains the last informed vote.
 
-## What happened?
+Open a memory and follow the envelope. Across 2,592 paired changes, replacing one delivery of the log with a light actually reached **more** readers in [nine cases](docs/FINDINGS.md). The data and a short script are included. In this edition, holders always chose the correct ferry and other residents abstained. The interesting variation is in who gets a copy.
 
-The headline says Spark was on time **83.6%** of the time and Mist just **33.6%**. When calm and rough water get equal weight, the historical ranking reverses. You can [check the four count rows](scenarios/manifest.csv) yourself.
+| Mode | Your role | What happens |
+| --- | --- | --- |
+| [The Lantern Post](https://zhibird.github.io/zhibirdtown/) | A courier with three visits | Interview residents, share the log or hang a light, choose the headline and rewind one decision. **1,728 routes.** |
+| [Night shift](https://zhibird.github.io/zhibirdtown/night.html) | A visitor to a working harbor | Six NPCs move, rest, build, ask and forward mail. Spend up to three interventions, or just watch. Replay the same night with every attachment removed. |
+| [Seven-day lab](https://zhibird.github.io/zhibirdtown/lab.html#page=compare&lang=en) | An observer | Compare a private release against a public one across **21 TinyTroupe timelines**. Inspect the source of any claim or solve the mail-routing puzzle. |
 
-On Sunday, how many of the six residents held a copy of the weather log? In this particular exercise, those counts also match the number who chose the correct ferry.
+Click a resident or use **WASD / arrows** to fly and **E** to talk. A conversation is free. A visit advances the day. At night, **Space** plays or pauses, **← / →** step, and **1–6** inspect residents. Sound effects in the day game are off by default.
 
-| Wednesday release | Run 17 | Run 31 | Run 89 |
-| --- | ---: | ---: | ---: |
-| Mina · mayor | 5 | 6 | 6 |
-| Kit · reporter | 5 | 5 | 6 |
-| Ada · harbor clerk | 5 | 5 | 5 |
-| Sol · skipper | 6 | 6 | 6 |
-| Rue · engineer | 6 | 6 | 6 |
-| Pip · tea shop owner | 6 | 6 | 6 |
-| Everyone | 6 | 6 | 6 |
+## How six actors fit into a static site
 
-**12 of 18** single-inbox paths reached everyone. The other six left one person out. All three public releases reached everyone on Wednesday by design. These are observations from a small, scripted setting and one model. Shared prefixes limit what these runs can tell us about real people. A job title does not cause a particular outcome.
+For the day game we enumerated what each resident could see before acting. If two worlds looked identical to that resident, we reused their decision. That turns 41,472 actor positions across all routes into **3,233 distinct local decisions**, plus 266 three-question interviews. A neighbor cannot react to a distant choice until it reaches their local view.
 
-[Day-by-day CSV](replays/outcomes.csv) · [Scoring plan and amendments](scenarios/plan.md) · [Method and limitations](docs/METHOD.md)
+For the night game we recorded a smaller vocabulary of **1,440 situations**. Each tick the browser selects the appropriate policy, chooses concrete contacts, moves residents, accounts for energy and resolves deliveries. The player can stop time, change an order and branch from an earlier state. A resident's words alone cannot create an item.
 
-## Check it locally
+The main story and night policies use recorded GPT-6.3 Astra outputs. Opening lines, artwork, rules and outcomes are part of the game. Questions use a finite menu. The browser never calls a model. The paired seven-day lab has its own engine built with [Microsoft TinyTroupe](https://github.com/microsoft/TinyTroupe). The results describe this particular fictional world and its shared model decisions. They cannot establish how real people behave.
 
-Download [index.html](https://github.com/zhibird/ClaimTown/raw/refs/heads/main/index.html), then double-click it. For the checks below, use a checkout with Python 3.11+ and no extra packages.
+[Design and limitations](stories/DESIGN.md) · [How it works](docs/GAME.md) · [Lab findings](docs/LAB.md) · [Projects we learned from](docs/INFLUENCES.md)
 
-```sh
-git clone https://github.com/zhibird/ClaimTown.git
-cd ClaimTown
-python scenarios/check_ferry.py
+## Check the records
+
+From a checkout, use Python 3.11+ and optionally Node 18+. No third-party packages are needed for the browser builds or record checks. The two live TinyTroupe integration tests skip if the engine is absent.
+
+~~~sh
+python -m zhibirdtown show bdD
+python -m zhibirdtown.build --check
 python -m claimtown.gallery --check
 python -m unittest discover -s tests
-```
+node tests/game.cjs
+node scripts/measure.cjs --check
+~~~
 
-The optional live engine uses [Microsoft TinyTroupe](https://github.com/microsoft/TinyTroupe) with custom letter actions, agent-specific episodic memory and a post office. The main gallery contains **666 unique turns** generated by GPT-6.3 Astra. The three run numbers are labels, not provider seeds. Each run reuses its 12 pre-fork turns, then generates 30 turns for each of seven release policies. Inspect a specific pair with the export button. The original English letters stay available when reading Chinese.
+| Data | What to inspect |
+| --- | --- |
+| [Four original count rows](scenarios/manifest.csv) | Recompute the ferry result by hand. |
+| [All day routes](stories/routes.csv) | One row per three-visit history, final ballots and light goals. |
+| [Night controls](stories/controls.csv) | Paired runs with and without mailed copies, no player intervention. |
+| [Lab outcomes](replays/outcomes.csv) | All 147 day records, counting each shared public branch once. |
 
-To generate new timelines with a local model or an explicitly enabled paid API, see [the runner guide](docs/RUN.md). The earlier open-ended [policy pilot](scenarios/pilot.json) runs on a different question and model. It is preserved for comparison, not as a model benchmark.
+For a fresh model run, see [the explicit opt-in runner](docs/GAME.md#play-a-newly-generated-route). For a new TinyTroupe week, see [the lab guide](docs/RUN.md). Hosted generation may cost money. The public demos work entirely from local records.
 
-## Bring a case
+## Bring a checkable mystery
 
-The most useful contribution is a **small, checkable mystery**. Give it a tempting headline, one document that changes the question, six distinct motives, and a tiny file that lets a reader check the answer. A good case can fit on one page.
+Can you design a tiny puzzle where the obvious answer changes once one more page arrives? Propose a fictional case, a few numbers someone can verify, and a reason two neighbors might disagree. New art, accessibility improvements and reproducible failures are welcome too.
 
-[Contribution guide](CONTRIBUTING.md) · [Design lineage and acknowledgments](docs/INFLUENCES.md) · [MIT](LICENSE)
+[Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
