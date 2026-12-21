@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142d38">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Watch six neighbors act on private information in a pixel-art harbor. Pause time, deliver evidence or tea and compare the same night without attachments.">
+<meta property="og:title" content="zhibirdtown · Night shift">
+<meta property="og:description" content="Ten half-hours until the last ferry. Will a correction outrun the rumor?">
+<meta property="og:image" content="https://zhibird.github.io/zhibirdtown/docs/lantern.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zhibird.github.io/zhibirdtown/night.html">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" id="icon" href="data:,">
+<title>zhibirdtown · Night shift</title>
+<style>@@STYLE@@</style>
+</head>
+<body class="night dock">
+<div class="sky" aria-hidden="true"></div>
+<header class="shell">
+  <div class="brand"><canvas id="logo" width="34" height="33" aria-hidden="true"></canvas><span>zhibirdtown</span></div>
+  <nav id="tools" aria-label="Game controls"></nav>
+</header>
+<main class="shell" id="app">
+  <div id="hud"></div>
+  <div id="desk">
+    <div class="district">
+      <div class="frame">
+        <div id="map">
+          <canvas width="496" height="302" id="art" tabindex="0" role="img" aria-label="Port Rowan"></canvas>
+          <div id="pins"></div>
+          <div id="skyhint" role="status"></div>
+        </div>
+      </div>
+      <div id="clockbar"></div>
+      <div id="crew"></div>
+    </div>
+    <aside id="paper" aria-live="polite" aria-atomic="true"></aside>
+  </div>
+  <section id="rail"></section>
+  <div id="foot"></div>
+  <footer id="colophon"></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogtitle">
+  <div class="modal-head"><h2 id="dialogtitle"></h2><button id="close" aria-label="Close">×</button></div>
+  <div id="body"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>zhibirdtown needs JavaScript to run locally. No server is needed.</noscript>
+<script id="records" type="application/json">@@DATA@@</script>
+<script>@@ART@@</script>
+<script>@@WORLD@@</script>
+<script>@@SCENE@@</script>
+<script>@@PLAY@@</script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+/* Night shift. Blue ink keeps the stage legible under colored lighting. */
+.dock {
+  --sky: #a3e0ef;
+  --paper: #fff9e9;
+  --faint: #abcecb;
+}
+.dock .sky {
+  background:
+    radial-gradient(ellipse at 8% 5%, #394672, transparent 65%),
+    radial-gradient(ellipse at 90% 5%, #3e354b, transparent 70%);
+}
+.dock .brand {
+  color: #ffe4a6;
+}
+.dock #hud {
+  padding-block: 12px 15px;
+}
+.dock .metric {
+  cursor: default;
+}
+.clocktime {
+  color: #ffe39c;
+  font: bold 20px/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+}
+.dock #clockbar {
+  border: 1px solid #415266;
+  padding: 9px 12px 12px;
+  border-radius: 12px;
+  background: #1e3248;
+  margin-top: 12px;
+}
+.nightbuttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.nightbuttons .btn {
+  min-height: 34px;
+  border-radius: 8px;
+  line-height: 1.1;
+  background: #334860;
+  color: #d4e9ec;
+  border: 1px solid #496178;
+  padding: 8px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.nightbuttons .start {
+  background: #ffdd83;
+  border-color: #dbac40;
+  color: #44321c;
+  min-width: 112px;
+}
+.nightbuttons .btn:hover {
+  border-color: #f4bd65;
+  color: white;
+  background: #345268;
+}
+.nightbuttons .ticks {
+  margin-left: auto;
+  color: #c1d0dd;
+  font: 700 14px var(--mono);
+  white-space: nowrap;
+}
+.dock .bar {
+  margin-top: 10px;
+  height: 5px;
+  background: #0e2034;
+  border-radius: 5px;
+  display: flex;
+  overflow: hidden;
+}
+.dock .bar i {
+  display: block;
+  background: #f9c968;
+  height: 5px;
+}
+.dock #crew {
+  margin-top: 11px;
+}
+.dock #crew .resident {
+  padding: 7px 5px;
+  position: relative;
+  line-height: 1.25;
+}
+.dock #crew .resident .activity {
+  display: block;
+  text-align: left;
+  min-width: 0;
+}
+.power {
+  display: grid;
+  grid-template-columns: repeat(4, 7px);
+  gap: 3px;
+  margin-top: 6px;
+}
+.power i {
+  height: 4px;
+  border-radius: 1px;
+  background: #0b202c;
+}
+.power i.filled {
+  background: #91d8a1;
+}
+.power i.low {
+  background: #ffbf60;
+}
+.dock .pin {
+  height: 53px;
+  min-width: 46px;
+  transform: translate(-50%, calc(-100% - 36px));
+  pointer-events: auto;
+}
+.dock .pin:not(:disabled):active {
+  transform: translate(-50%, calc(-100% - 35px));
+}
+.dock .pin span {
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 12px;
+  line-height: 1.1;
+  background: #19263ddf;
+  color: #ffe9ba;
+  border: 1px solid #ffeabc90;
+}
+.dock .pin[data-active="true"] span {
+  color: #283642;
+  background: #ffedba;
+}
+.dock .pin em {
+  color: #abdef8;
+}
+.dock .pin[data-active="true"] em {
+  color: #165572;
+}
+.dock .pin i {
+  height: 6px;
+  width: 6px;
+}
+.dock #desk {
+  align-items: start;
+}
+.dock #paper {
+  min-height: 0;
+  padding: 19px 21px;
+}
+.dock .carddata {
+  background: #f3ecd4;
+  color: #465551;
+  border: 1px solid #e6dcc1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.dock .carddata p {
+  font-size: 14px !important;
+}
+.dock .eyebrow {
+  margin-bottom: 5px;
+}
+.dock .voteStatus {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+.dock .replayline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px 0;
+  color: #5e675f;
+}
+.dock .replayline b {
+  color: #1d423c;
+}
+.dock .power.alt {
+  margin: 0;
+  gap: 4px;
+  grid-template-columns: repeat(4, 11px);
+}
+.power.alt i {
+  height: 8px;
+  background: #d8dace;
+}
+.power.alt i.filled {
+  background: #2d896b;
+}
+.power.alt i.low {
+  background: #d39322;
+}
+.dock .tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 9px;
+}
+.dock .tools button {
+  padding: 10px 4px;
+  border-color: #d7c9a7;
+  font-size: 14px;
+  border-radius: 10px;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.dock .tools button small {
+  display: block;
+  font-weight: 500;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.dock .tools button.active {
+  background: #247066;
+  color: #fffad6;
+  border-color: #124139;
+}
+.dock .tools button.active small {
+  color: #eaf1d8;
+}
+.dock aside .inrow {
+  padding: 7px 0;
+}
+.dock .inrow .aside {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #516661;
+}
+.dock #paper .speaking {
+  padding: 11px 14px;
+}
+.dock #paper .speaking blockquote {
+  margin: 4px 0;
+  line-height: 1.5;
+  font-size: 16px;
+  min-height: 3em;
+}
+.dock #paper .nameband .face canvas {
+  height: 50px;
+}
+.dock #paper .carousel {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin: 12px 0;
+}
+.dock .mood {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #2c6856;
+}
+#rail {
+  margin-top: 17px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid #43536b;
+  background: #192c43;
+  color: #e5eee8;
+}
+#rail h3 {
+  font-size: 18px;
+}
+#rail .spaced {
+  flex-wrap: wrap;
+}
+#rail .sub {
+  color: #afc5cd;
+}
+#rail .hours {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 6px;
+  margin: 12px auto 0;
+}
+#rail .hours button {
+  padding: 9px 2px;
+  border-radius: 7px;
+  color: #bed4d8;
+  background: #2a4058;
+  min-width: 0;
+  font-size: 12px;
+}
+#rail .hours button strong {
+  font: 600 14px var(--mono);
+}
+#rail .hours button small {
+  display: block;
+  color: inherit;
+  font-size: 12px;
+  margin-top: 4px;
+}
+#rail .hours button[aria-pressed="true"] {
+  background: #ffe7a6;
+  color: #37444b;
+}
+#rail .hours button:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px #ffda72;
+}
+#rail .hours button:disabled {
+  opacity: 0.5;
+}
+.dock .tour {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 12px 0;
+}
+.tour h3 {
+  font-size: 19px;
+}
+.dock .nightnote {
+  display: block;
+  padding: 1px 0 1px 13px;
+  border-left: 3px solid #dbb45e;
+  margin-top: 14px;
+}
+.dock .nightnote p {
+  margin-top: 4px;
+}
+.numline {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 3px;
+  margin-top: 9px;
+}
+.numline span {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  height: 69px;
+  background: #e5e6da;
+  border-radius: 4px;
+}
+.numline i {
+  display: flex;
+  align-items: end;
+  min-height: 18px;
+  width: 100%;
+  background: #2e7462;
+  color: white;
+  font: bold 12px/18px var(--mono);
+  border-radius: 4px;
+  text-align: center;
+  justify-content: center;
+}
+.numline.nocopy i {
+  background: #a35138;
+}
+.dock .setup {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 1fr;
+}
+.dock .setup label {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 650;
+  font-size: 14px;
+}
+.dock select {
+  width: 100%;
+  min-width: 0;
+}
+.dock .callinfo {
+  font-size: 13px;
+  color: #725120;
+  background: #faedc3;
+  padding: 10px 13px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.dock .head h1 {
+  font-size: 30px;
+}
+#paper .more {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 13px;
+}
+.dock .nav-fill {
+  color: #ffe2a3;
+}
+@media (max-width: 1110px) {
+  .dock #paper {
+    padding: 16px;
+  }
+  .nightbuttons .start {
+    min-width: 88px;
+  }
+  .dock #crew .resident {
+    flex-direction: column;
+  }
+  .dock #crew .resident .activity {
+    text-align: center;
+  }
+  .dock .power {
+    justify-content: center;
+  }
+  #rail .hours button strong {
+    font-size: 12px;
+  }
+}
+@media (max-width: 930px) {
+  .dock .pin {
+    transform: translate(-50%, calc(-100% - 24px));
+    min-width: 36px;
+    height: 40px;
+  }
+  .dock .pin:not(:disabled):active {
+    transform: translate(-50%, calc(-100% - 23px));
+  }
+  .dock .brand {
+    font-size: 23px;
+  }
+  .dock .crew {
+    gap: 5px;
+  }
+  .dock .nightbuttons .btn {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .dock #rail .hours {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .dock #paper .carddata {
+    margin: 10px 0;
+  }
+}
+@media (max-width: 620px) {
+  .dock .pin {
+    transform: translate(-50%, calc(-100% - 19px));
+    min-width: 27px;
+    height: 32px;
+  }
+  .dock .pin span {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+  .dock .pin:not(:disabled):active {
+    transform: translate(-50%, calc(-100% - 18px));
+  }
+  .dock .clocktime {
+    font-size: 16px;
+  }
+  .dock #hud {
+    padding: 11px 0;
+  }
+  .dock #clockbar {
+    padding: 7px 8px 9px;
+    margin-top: 9px;
+  }
+  .nightbuttons {
+    gap: 5px;
+  }
+  .dock .nightbuttons .btn {
+    min-width: auto;
+    padding: 7px;
+    font-size: 12px;
+    min-height: 32px;
+  }
+  .nightbuttons .ticks {
+    font-size: 12px;
+  }
+  .dock .brand {
+    font-size: 21px;
+  }
+  .dock #tools .btn {
+    font-size: 11px;
+  }
+  .dock #crew .resident {
+    padding: 5px 2px;
+  }
+  .dock .power {
+    grid-template-columns: repeat(4, 6px);
+    gap: 2px;
+    margin-top: 3px;
+  }
+  .dock #rail {
+    padding: 13px;
+    margin-top: 12px;
+  }
+  .dock #rail .hours {
+    gap: 4px;
+  }
+  .dock #rail .hours button {
+    padding: 6px 3px;
+  }
+  #rail .hours button small {
+    font-size: 11px;
+  }
+  .dock .tour,
+  .dock .setup {
+    grid-template-columns: 1fr;
+  }
+  .dock .tally {
+    font: 650 13px var(--mono);
+  }
+  .dock .stats {
+    gap: 10px;
+  }
+  .dock .stats .metric {
+    gap: 4px;
+  }
+  .dock #paper .head h1 {
+    font-size: 25px;
+  }
+  .dock .hidephone {
+    display: none;
+  }
+  .dock #crew {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 370px) {
+  .dock .brand {
+    font-size: 18px;
+  }
+  .dock .nightbuttons .btn {
+    padding: 6px;
+  }
+  .nightbuttons .ticks {
+    display: none;
+  }
+  .dock .nightbuttons {
+    justify-content: space-between;
+  }
+  .dock .stats {
+    gap: 6px;
+  }
+  .dock .pin span {
+    font-size: 9px;
+  }
+}
+
+.dock #paper .base.awaken {
+  margin-top: 5px;
+}
+.dock #paper .base.awaken + .sides {
+  margin-top: 14px;
+}
+.dock #paper .base .block {
+  padding-block: 11px;
+}
+.dock .pin[data-active="true"] {
+  z-index: 11 !important;
+}
+.dock .pin:hover span,
+.dock .pin:focus-visible span {
+  background: #ffdc8a;
+  color: #122d37;
+  border-color: #293858;
+}
+.dock #paper .helper {
+  margin: 6px 0;
+}
+.dock #paper .sub {
+  line-height: 1.5;
+}
+.dock #paper .sides .btn,
+.dock .nightbuttons .btn {
+  font-weight: 680;
+}
+.dock #paper .inrow {
+  min-height: 48px;
+}
+.dock #paper .flex b {
+  white-space: nowrap;
+}
+.dock #paper .inrow .aside {
+  text-align: right;
+}
+.dock #rail .hours button:focus-visible {
+  outline-offset: 0;
+}
+@media (min-width: 931px) {
+  .dock #paper {
+    align-self: start;
+  }
+  .dock #paper .nameband {
+    margin-bottom: 7px;
+  }
+  .dock #paper .byline {
+    padding-bottom: 10px;
+    margin-bottom: 13px;
+  }
+  .dock #paper .carddata {
+    margin: 12px 0;
+  }
+  .dock #paper > h1 {
+    font-size: clamp(28px, 2.45vw, 37px);
+  }
+  .dock #paper > h1:lang(zh-CN) {
+    font-size: 27px;
+  }
+  .dock #paper .inrow {
+    padding: 5px 0;
+  }
+}
+@media (max-width: 405px) {
+  .dock #tools button {
+    padding: 4px;
+  }
+  .dock .brand {
+    gap: 1px;
+  }
+  .dock #tools .nav-fill {
+    padding: 5px;
+  }
+  .dock .stats .metric {
+    font-size: 12px;
+  }
+}
