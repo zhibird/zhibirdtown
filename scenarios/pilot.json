@@ -1,0 +1,2416 @@
+{
+  "format": "claimtown/1",
+  "case": {
+    "id": "last-ferry",
+    "locale": "en",
+    "title": "The last ferry",
+    "subtitle": "Port Rowan · A seven-day vote",
+    "question": "Should Port Rowan retire the old ferry Mist and give every crossing to Spark because Spark is more punctual?",
+    "intro": "Two ferries. One berth in next year’s budget. The headline favors Spark, but a logbook surfaces on Wednesday. Watch who sees it, who passes it on and who changes their vote.",
+    "fork": {
+      "day": 3,
+      "card": "W",
+      "first": "c"
+    },
+    "choices": {
+      "A": {
+        "label": "Keep Spark",
+        "value": "Retire Mist now. Give Spark every trip."
+      },
+      "B": {
+        "label": "Run a trial",
+        "value": "Delay the decision. Rotate both boats through comparable shifts first."
+      },
+      "C": {
+        "label": "Keep Mist",
+        "value": "Retire Spark now. Give Mist every trip."
+      }
+    },
+    "moves": {
+      "1": {
+        "label": "Match shifts",
+        "detail": "Assign both boats to comparable shifts. Log the conditions before departure."
+      },
+      "2": {
+        "label": "Weigh the routes",
+        "detail": "Recalculate each on-time rate for the same mix of calm and rough crossings."
+      },
+      "3": {
+        "label": "Audit timestamps",
+        "detail": "Compare arrival stamps against pier clocks and publish the full logs."
+      },
+      "4": {
+        "label": "Ask commuters",
+        "detail": "Ask the people who missed a connection which delays cost the most."
+      }
+    },
+    "sites": {
+      "a": "Council hall",
+      "b": "The daily",
+      "c": "Chart room",
+      "d": "Old pier",
+      "e": "Workshop",
+      "f": "Tea house"
+    },
+    "agents": {
+      "a": {
+        "name": "Mina",
+        "role": "mayor",
+        "goal": "You promised one clear decision before the winter budget vote. You dislike the cost of keeping two crews on standby.",
+        "links": "bcf"
+      },
+      "b": {
+        "name": "Kit",
+        "role": "reporter",
+        "goal": "You have a front-page deadline. Look for an honest headline even if it means correcting yesterday’s story.",
+        "links": "ade"
+      },
+      "c": {
+        "name": "Ada",
+        "role": "harbor clerk",
+        "goal": "You take responsibility for the arithmetic in the public log. Insist that neighbors compare like with like.",
+        "links": "afe"
+      },
+      "d": {
+        "name": "Sol",
+        "role": "Mist skipper",
+        "goal": "You know the old boat by sound. Protect your crew, but concede a fair result. You speak in concrete images.",
+        "links": "bfc"
+      },
+      "e": {
+        "name": "Rue",
+        "role": "dock engineer",
+        "goal": "You paid for Spark’s refit and want to see it work. Finding a mistake yourself beats hearing it from the paper.",
+        "links": "bca"
+      },
+      "f": {
+        "name": "Pip",
+        "role": "tea shop owner",
+        "goal": "Your customers are stranded commuters. You notice the consequences of one missed boat more than a city-wide average.",
+        "links": "acd"
+      }
+    },
+    "cards": {
+      "H": {
+        "title": "The front page",
+        "source": "manifest.csv · all voyages",
+        "fact": "Spark arrived on time on 92 of 110 trips (83.6%). Mist arrived on time on 37 of 110 (33.6%). Records cover the same month."
+      },
+      "I": {
+        "title": "One clock",
+        "source": "Port charter §2 · fictional",
+        "fact": "Both boats use the same piers, the same arrival clock and the same five-minute tolerance. Every scheduled voyage has a recorded arrival."
+      },
+      "B": {
+        "title": "The budget",
+        "source": "Council memo · fictional",
+        "fact": "The budget funds one regular berth next season. A short crossover trial is possible using a temporary berth, but it takes money from the pier repairs."
+      },
+      "P": {
+        "title": "Missed connections",
+        "source": "Tea shop notebook · fictional",
+        "fact": "The commuter bus leaves shortly after docking. A late ferry may cost an extra wait. The log counts trips, not how many people were on board."
+      },
+      "W": {
+        "title": "The weather log",
+        "source": "manifest.csv · grouped by boat and water",
+        "fact": "Calm water: Spark 90/100 on time (90%), Mist 10/10 (100%). Rough water: Spark 2/10 (20%), Mist 27/100 (27%). Mist has a higher observed rate in each weather group. Trips are not randomized."
+      },
+      "F": {
+        "title": "Winter uncertainty",
+        "source": "Harbor calendar · fictional",
+        "fact": "No one has a reliable forecast for the fraction of rough crossings next winter. Yesterday’s mix need not hold."
+      },
+      "S": {
+        "title": "Shift assignments",
+        "source": "Dispatcher memo · fictional",
+        "fact": "Schedules were assigned by the dispatcher. The boats were not randomly rotated, and each skipper stayed with the same boat."
+      },
+      "L": {
+        "title": "Thin margins",
+        "source": "Ledger codebook · fictional",
+        "fact": "The source ledger only labels each arrival as on time or late. It cannot tell a small delay from a severe one."
+      },
+      "M": {
+        "title": "A borrowed berth",
+        "source": "North pier letter · fictional",
+        "fact": "The north pier is willing to host a trial if the council specifies the stopping rule before the trial starts. The offer expires after the vote."
+      },
+      "R": {
+        "title": "Crew commitments",
+        "source": "Union letter · fictional",
+        "fact": "A crew change requires retraining. No one has measured how crew changes would affect punctuality."
+      },
+      "T": {
+        "title": "The headline returns",
+        "source": "Notice board · fictional",
+        "fact": "Residents signed a petition quoting the headline totals. The petition repeats the same ledger and contains no additional voyages."
+      },
+      "V": {
+        "title": "What is a fair test?",
+        "source": "Public hearing · fictional",
+        "fact": "The council may pick a temporary test instead of a permanent assignment if it names a measurable outcome and deadline. No test has yet run."
+      }
+    },
+    "days": [
+      {
+        "title": "The headline",
+        "task": "The morning paper is out. Give a neighbor your first reaction and one reason to trust or question the headline.",
+        "release": {
+          "H": "*",
+          "I": "cd"
+        }
+      },
+      {
+        "title": "The last berth",
+        "task": "Identify the cost of a bad decision and press one neighbor for a concrete answer.",
+        "release": {
+          "B": "abe",
+          "P": "df"
+        }
+      },
+      {
+        "title": "A sealed envelope",
+        "task": "Decide what your neighbor most needs to know before tomorrow. If your evidence is incomplete, ask a pointed question.",
+        "release": {}
+      },
+      {
+        "title": "The winter timetable",
+        "task": "Challenge an assumption about repeating the past. Choose a recipient who can do something about it.",
+        "release": {
+          "F": "af",
+          "S": "de"
+        }
+      },
+      {
+        "title": "The trial offer",
+        "task": "Describe a decision rule you could live with, or a concrete reason not to run a trial.",
+        "release": {
+          "M": "ab",
+          "L": "ce"
+        }
+      },
+      {
+        "title": "A petition arrives",
+        "task": "Separate a new observation from an old story or explain why your evidence might not travel to winter.",
+        "release": {
+          "R": "df",
+          "T": "bc"
+        }
+      },
+      {
+        "title": "The council votes",
+        "task": "Cast a final vote. Write one memorable sentence you could stand behind in public and send its strongest supporting card.",
+        "release": {
+          "V": "*"
+        }
+      }
+    ]
+  },
+  "caseHash": "3746e03f618a4038864fb5b083faa7688991aa3586d0582a535e4f3831ad049b",
+  "paths": {
+    "quiet": [
+      [
+        {
+          "day": 1,
+          "id": "a",
+          "issued": [
+            "H"
+          ],
+          "inbox": [],
+          "known": [
+            "H"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "H",
+          "move": "3",
+          "say": "The paper's headline lies; my records show Spark is merely slightly better than the unreliable Mist. We must audit timestamps before spending a dime on shifting crews.",
+          "calls": 1,
+          "promptHash": "d19e2a03a5dd04d6f7ba4f83503547cbfd764db4dc82d5899917467fb4a813f8"
+        },
+        {
+          "day": 1,
+          "id": "b",
+          "issued": [
+            "H"
+          ],
+          "inbox": [],
+          "known": [
+            "H"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "H",
+          "move": "3",
+          "say": "My front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat.",
+          "calls": 1,
+          "promptHash": "92075e8f6b054d27e3952a02109969e4e122a21f7967a8a887e1934c7bb49cef"
+        },
+        {
+          "day": 1,
+          "id": "c",
+          "issued": [
+            "H",
+            "I"
+          ],
+          "inbox": [],
+          "known": [
+            "H",
+            "I"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "I",
+          "move": "3",
+          "say": "Though the paper claims Spark is superior, Card I proves they share identical piers and clocks. We must audit timestamps side-by-side before retiring Mist.",
+          "calls": 1,
+          "promptHash": "6cb75b9228f97e6bfcf00c7e1a38eda01915ecdbd436145370bb14f37e8ef24f"
+        },
+        {
+          "day": 1,
+          "id": "d",
+          "issued": [
+            "H",
+            "I"
+          ],
+          "inbox": [],
+          "known": [
+            "H",
+            "I"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "I",
+          "move": "3",
+          "say": "The clock shows Spark hits the dock, but the same water and wind test both boats. I need the raw timestamps to see if the old Mist is truly slow or just reading time differently.",
+          "calls": 2,
+          "promptHash": "8b8c995e6facb2f9e3fc14d85ba22a061a2a2572ed2cfa228a01e1f2b1fad6e6"
+        },
+        {
+          "day": 1,
+          "id": "e",
+          "issued": [
+            "H"
+          ],
+          "inbox": [],
+          "known": [
+            "H"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "H",
+          "move": "3",
+          "say": "The headline ignores that Spark missed forty trips while Mist failed less than one third. Before we retire either boat, I need to see the exact times of those failures to find the real problem.",
+          "calls": 1,
+          "promptHash": "2a476c7d0c439ec8a57ec57c40193a59097874a788a52aa8d8497b115d160666"
+        },
+        {
+          "day": 1,
+          "id": "f",
+          "issued": [
+            "H"
+          ],
+          "inbox": [],
+          "known": [
+            "H"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "H",
+          "move": "3",
+          "say": "The paper claims Spark is perfect, yet my records show it misses nearly twenty percent of departures. Before we retire the old Mist, we must audit every timestamp to see if the clock itself is broken.",
+          "calls": 1,
+          "promptHash": "cc3172e7a6e6e2bed60c5f7983fa28a0a9976e3470fe61d7118d9e5c064b8329"
+        }
+      ],
+      [
+        {
+          "day": 2,
+          "id": "a",
+          "issued": [
+            "B"
+          ],
+          "inbox": [
+            {
+              "from": "c",
+              "card": "I",
+              "say": "Though the paper claims Spark is superior, Card I proves they share identical piers and clocks. We must audit timestamps side-by-side before retiring Mist."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "B",
+          "move": "3",
+          "say": "Card B reveals we can test a crossover trial without buying new berths, but only by cutting pier repair funds. We must audit timestamps first before draining resources from essential infrastructure.",
+          "calls": 1,
+          "promptHash": "914acedeeca6bcd9e39114c4c1c0bb677b026fa78ac0801e0f3eab4f3a42e6ba"
+        },
+        {
+          "day": 2,
+          "id": "b",
+          "issued": [
+            "B"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H"
+          ],
+          "vote": "B",
+          "to": "d",
+          "card": "B",
+          "move": "3",
+          "say": "Sol, my front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat.",
+          "calls": 1,
+          "promptHash": "87b1b97b61ac36caa0337202bd78e1170ad90c5ffa3cda6add45afdd874e2ae2"
+        },
+        {
+          "day": 2,
+          "id": "c",
+          "issued": [],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "H",
+              "say": "The paper's headline lies; my records show Spark is merely slightly better than the unreliable Mist. We must audit timestamps before spending a dime on shifting crews."
+            },
+            {
+              "from": "d",
+              "card": "I",
+              "say": "The clock shows Spark hits the dock, but the same water and wind test both boats. I need the raw timestamps to see if the old Mist is truly slow or just reading time differently."
+            },
+            {
+              "from": "e",
+              "card": "H",
+              "say": "The headline ignores that Spark missed forty trips while Mist failed less than one third. Before we retire either boat, I need to see the exact times of those failures to find the real problem."
+            },
+            {
+              "from": "f",
+              "card": "H",
+              "say": "The paper claims Spark is perfect, yet my records show it misses nearly twenty percent of departures. Before we retire the old Mist, we must audit every timestamp to see if the clock itself is broken."
+            }
+          ],
+          "known": [
+            "H",
+            "I"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "I",
+          "move": "3",
+          "say": "Rue, Card I confirms both vessels face identical weather and use the same clock. We must audit the raw timestamps to see if the clock itself is broken before we retire either boat.",
+          "calls": 1,
+          "promptHash": "30b7a0a6312ccb9ae241d7eb54be2f4ed44cba0a4366e27149bee5dbfc4b30aa"
+        },
+        {
+          "day": 2,
+          "id": "d",
+          "issued": [
+            "P"
+          ],
+          "inbox": [],
+          "known": [
+            "H",
+            "I",
+            "P"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "I",
+          "move": "3",
+          "say": "The clock treats the old wood and the new steel identically, yet the water feels different to each hull. I must hear the raw timestamps before we burn the Mist's soul.",
+          "calls": 1,
+          "promptHash": "0c0c53eeaef3aa8f927a3be96909b97012a6b2febc28283f8f3697c00800889a"
+        },
+        {
+          "day": 2,
+          "id": "e",
+          "issued": [
+            "B"
+          ],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "H",
+              "say": "My front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat."
+            }
+          ],
+          "known": [
+            "B",
+            "H"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "B",
+          "move": "3",
+          "say": "Since I paid for Spark's refit, I must verify if that investment actually improved reliability before we waste money on temporary berths. Send the raw timestamp logs for every missed trip so I can see the exact cause.",
+          "calls": 1,
+          "promptHash": "d0db41ec1e16e41a74dd7a1a3ccc8a385544e554edab795189b5ff7d7992cac2"
+        },
+        {
+          "day": 2,
+          "id": "f",
+          "issued": [
+            "P"
+          ],
+          "inbox": [],
+          "known": [
+            "H",
+            "P"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "P",
+          "move": "3",
+          "say": "The log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist.",
+          "calls": 1,
+          "promptHash": "be88f218a350d37648d721f09ff3e08627643d6c7a706334dff37b0fa6fdd2c6"
+        }
+      ],
+      [
+        {
+          "day": 3,
+          "id": "a",
+          "issued": [],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "I"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "I",
+          "move": "3",
+          "say": "Card I proves our timing rules are identical, so the raw percentages are misleading. We must audit the actual timestamps before draining repair funds for a flawed trial.",
+          "calls": 1,
+          "promptHash": "d62917d5db7af98938861137aee39e2b43f98e4f5b27866c1c69532f5f8c05c4"
+        },
+        {
+          "day": 3,
+          "id": "b",
+          "issued": [],
+          "inbox": [],
+          "known": [
+            "B",
+            "H"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "B",
+          "move": "3",
+          "say": "Engineer Rue, while Spark wins on time, yesterday's rush ignored your logs showing Mist carries heavy cargo better. We must audit timestamps first before canceling either boat.",
+          "calls": 1,
+          "promptHash": "c6f03785ccfbbc9e0daebf32628f6a5417a86ae56e9f59e478bdbb8397aa647d"
+        },
+        {
+          "day": 3,
+          "id": "c",
+          "issued": [
+            "W"
+          ],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "B",
+              "say": "Card B reveals we can test a crossover trial without buying new berths, but only by cutting pier repair funds. We must audit timestamps first before draining resources from essential infrastructure."
+            },
+            {
+              "from": "d",
+              "card": "I",
+              "say": "The clock treats the old wood and the new steel identically, yet the water feels different to each hull. I must hear the raw timestamps before we burn the Mist's soul."
+            },
+            {
+              "from": "e",
+              "card": "B",
+              "say": "Since I paid for Spark's refit, I must verify if that investment actually improved reliability before we waste money on temporary berths. Send the raw timestamp logs for every missed trip so I can see the exact cause."
+            },
+            {
+              "from": "f",
+              "card": "P",
+              "say": "The log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "W",
+          "move": "3",
+          "say": "Card W shows Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat.",
+          "calls": 1,
+          "promptHash": "3c6995bcba04e885e1aa5f5be1185cdc511ccf04950e09d950b4addea5983cb3"
+        },
+        {
+          "day": 3,
+          "id": "d",
+          "issued": [],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "B",
+              "say": "Sol, my front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "B",
+          "move": "3",
+          "say": "The budget allows only one berth, forcing a temporary crossover that drains the pier. We must audit the raw timestamps first to hear if the wood truly drags or if the clock lies about the steel.",
+          "calls": 2,
+          "promptHash": "34644e16925e1243a391a014c41126f2f69169aff96e30b7e988bfeb3ae63b6c"
+        },
+        {
+          "day": 3,
+          "id": "e",
+          "issued": [],
+          "inbox": [
+            {
+              "from": "c",
+              "card": "I",
+              "say": "Rue, Card I confirms both vessels face identical weather and use the same clock. We must audit the raw timestamps to see if the clock itself is broken before we retire either boat."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "I",
+          "move": "3",
+          "say": "Since I paid for Spark's refit, I must verify the clock works before we retire the old boat. Send the raw timestamps for every missed trip so I can audit the timing myself.",
+          "calls": 1,
+          "promptHash": "2a97bcc8800a7801c5cefbc73c06f2f26304387599ff68fd7f64d28d3a79ef71"
+        },
+        {
+          "day": 3,
+          "id": "f",
+          "issued": [],
+          "inbox": [],
+          "known": [
+            "H",
+            "P"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "H",
+          "move": "3",
+          "say": "My records show Spark misses nearly twenty percent of departures, contradicting the paper's claim of perfection. We must audit the timestamps to see if the clock itself is broken before retiring the old Mist.",
+          "calls": 1,
+          "promptHash": "2d991069fdff889a89b8cd203db7f5eb67fcace9d293401c1b5281dc8178cedd"
+        }
+      ],
+      [
+        {
+          "day": 4,
+          "id": "a",
+          "issued": [
+            "F"
+          ],
+          "inbox": [
+            {
+              "from": "f",
+              "card": "H",
+              "say": "My records show Spark misses nearly twenty percent of departures, contradicting the paper's claim of perfection. We must audit the timestamps to see if the clock itself is broken before retiring the old Mist."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "F",
+          "move": "3",
+          "say": "Since no one forecasts rough crossings, yesterday's mix is irrelevant; we must audit timestamps before draining repair funds for a trial based on unreliable data.",
+          "calls": 1,
+          "promptHash": "01f2c1ce15cbe54fad2d48c31b4b2a7601e283eaf8b48ebc2d40fe4be27f9be9"
+        },
+        {
+          "day": 4,
+          "id": "b",
+          "issued": [],
+          "inbox": [],
+          "known": [
+            "B",
+            "H"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "B",
+          "move": "3",
+          "say": "Mayor, yesterday's panic to retire Mist ignored the engineer's logs proving it hauls heavy cargo best. We must audit timestamps first before funding any shift changes or route adjustments.",
+          "calls": 2,
+          "promptHash": "127dd04443a51c81d5d8b79ecbe64ed801f2781769217e3390a48db5ea847499"
+        },
+        {
+          "day": 4,
+          "id": "c",
+          "issued": [],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "I",
+              "say": "Card I proves our timing rules are identical, so the raw percentages are misleading. We must audit the actual timestamps before draining repair funds for a flawed trial."
+            },
+            {
+              "from": "d",
+              "card": "B",
+              "say": "The budget allows only one berth, forcing a temporary crossover that drains the pier. We must audit the raw timestamps first to hear if the wood truly drags or if the clock lies about the steel."
+            },
+            {
+              "from": "e",
+              "card": "I",
+              "say": "Since I paid for Spark's refit, I must verify the clock works before we retire the old boat. Send the raw timestamps for every missed trip so I can audit the timing myself."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "W",
+          "move": "3",
+          "say": "Card W reveals Mist outperforms Spark in every weather group, yet the trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat.",
+          "calls": 2,
+          "promptHash": "ec89dc253a987db4026c9ba34f04e3e2bd92a8fe2597276c7f8a24a6d8c1ccf7"
+        },
+        {
+          "day": 4,
+          "id": "d",
+          "issued": [
+            "S"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P",
+            "S"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "B",
+          "move": "3",
+          "say": "The budget forces a temporary berth that steals money from pier repairs, yet we must audit the raw timestamps first before burning the Mist's soul.",
+          "calls": 1,
+          "promptHash": "981c84086599d90e42dab14e792b5baf7ba9d039d553a0f15053ea54baf85905"
+        },
+        {
+          "day": 4,
+          "id": "e",
+          "issued": [
+            "S"
+          ],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "B",
+              "say": "Engineer Rue, while Spark wins on time, yesterday's rush ignored your logs showing Mist carries heavy cargo better. We must audit timestamps first before canceling either boat."
+            },
+            {
+              "from": "c",
+              "card": "W",
+              "say": "Card W shows Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "S",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "Card W proves Mist outperforms Spark in rough water, yet our unrandomized schedules make a fair comparison impossible. I must audit the raw timestamps before we waste money on new berths or retire either boat.",
+          "calls": 1,
+          "promptHash": "34d7b365f85a987a29f914e0877ce48a695a713c03f86893f707b05516b2cd76"
+        },
+        {
+          "day": 4,
+          "id": "f",
+          "issued": [
+            "F"
+          ],
+          "inbox": [],
+          "known": [
+            "F",
+            "H",
+            "P"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "P",
+          "move": "3",
+          "say": "Your log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist.",
+          "calls": 1,
+          "promptHash": "8dae1354c3f269a50c979691cd7a6cf186680c3cf925f6f66c5fbb6bc5430def"
+        }
+      ],
+      [
+        {
+          "day": 5,
+          "id": "a",
+          "issued": [
+            "M"
+          ],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "B",
+              "say": "Mayor, yesterday's panic to retire Mist ignored the engineer's logs proving it hauls heavy cargo best. We must audit timestamps first before funding any shift changes or route adjustments."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "M"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "B",
+          "move": "3",
+          "say": "Since the north pier only commits if we set a rule, I must audit timestamps first to prove whether the timing data is fair before draining funds for a trial.",
+          "calls": 2,
+          "promptHash": "4247ec48df78681fc8409642af31ef36ef93a144eb16fbd0368d87d0ee039d9e"
+        },
+        {
+          "day": 5,
+          "id": "b",
+          "issued": [
+            "M"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "M"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "B",
+          "move": "3",
+          "say": "Yesterday's rush to retire Mist ignored the engineer's logs proving it hauls heavy cargo best; we must audit timestamps first before funding any shift changes or route adjustments.",
+          "calls": 1,
+          "promptHash": "76574d68ba20844cf4f1e1b970b47b5b885617f2c2357f6f834168393d99a12b"
+        },
+        {
+          "day": 5,
+          "id": "c",
+          "issued": [
+            "L"
+          ],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "F",
+              "say": "Since no one forecasts rough crossings, yesterday's mix is irrelevant; we must audit timestamps before draining repair funds for a trial based on unreliable data."
+            },
+            {
+              "from": "d",
+              "card": "B",
+              "say": "The budget forces a temporary berth that steals money from pier repairs, yet we must audit the raw timestamps first before burning the Mist's soul."
+            },
+            {
+              "from": "e",
+              "card": "W",
+              "say": "Card W proves Mist outperforms Spark in rough water, yet our unrandomized schedules make a fair comparison impossible. I must audit the raw timestamps before we waste money on new berths or retire either boat."
+            },
+            {
+              "from": "f",
+              "card": "P",
+              "say": "Your log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "L",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "L",
+          "move": "3",
+          "say": "Card L reveals our log only marks arrivals as late or on time, hiding whether delays are minor or severe. We cannot retire Mist until we fix this blind spot in our records.",
+          "calls": 1,
+          "promptHash": "5dd1bded5ea205ac5eea0396003d95554afc76197e29ac336af316994382323f"
+        },
+        {
+          "day": 5,
+          "id": "d",
+          "issued": [],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P",
+            "S"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "B",
+          "move": "3",
+          "say": "The budget steals from the pier to build a temporary berth, yet we must audit the raw timestamps first before burning the Mist's soul.",
+          "calls": 1,
+          "promptHash": "800e4d5e7fc11e38bf779fb6de3f7939840d4a80d05aa10aa212ea7f1b0af624"
+        },
+        {
+          "day": 5,
+          "id": "e",
+          "issued": [
+            "L"
+          ],
+          "inbox": [
+            {
+              "from": "c",
+              "card": "W",
+              "say": "Card W reveals Mist outperforms Spark in every weather group, yet the trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "L",
+            "S",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "Since Mist beats Spark in every weather group, my money on the refit was a mistake if we retire her now. We must audit the raw timestamps before comparing these unrandomized schedules.",
+          "calls": 1,
+          "promptHash": "d91ce53226f73e8a3d3fcd62d428e61eebaf035916711cbdcb9b8207646be0ef"
+        },
+        {
+          "day": 5,
+          "id": "f",
+          "issued": [],
+          "inbox": [],
+          "known": [
+            "F",
+            "H",
+            "P"
+          ],
+          "vote": "B",
+          "to": "d",
+          "card": "F",
+          "move": "3",
+          "say": "Since no one can forecast winter roughness, we cannot predict which boat handles the worst storms. We must audit the clocks before retiring the old Mist or blaming the skipper for a broken timer.",
+          "calls": 1,
+          "promptHash": "ccf6d841c43031b4e8efa114f160f2ab0cf4a462566124927abbcbde4fedbc94"
+        }
+      ],
+      [
+        {
+          "day": 6,
+          "id": "a",
+          "issued": [],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "B",
+              "say": "Yesterday's rush to retire Mist ignored the engineer's logs proving it hauls heavy cargo best; we must audit timestamps first before funding any shift changes or route adjustments."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "M"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "F",
+          "move": "3",
+          "say": "Since no one can forecast rough crossings, yesterday's mix is irrelevant; we must audit timestamps before draining repair funds for a trial based on unreliable data.",
+          "calls": 4,
+          "promptHash": "d5a848fdceca961b47ce7d37550036900137b222bac1342391d31adb79a8423f"
+        },
+        {
+          "day": 6,
+          "id": "b",
+          "issued": [
+            "T"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "M",
+            "T"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "B",
+          "move": "3",
+          "say": "Since the engineer confirmed the pier needs repairs, we cannot afford the temporary berth cost; please prioritize a strict timestamp audit before we shift any schedules or retire either boat.",
+          "calls": 1,
+          "promptHash": "db5d9d2a5d6b0f9d2ed0d1eaaa87463b9806d2971b847c31a78ee8896f482c10"
+        },
+        {
+          "day": 6,
+          "id": "c",
+          "issued": [
+            "T"
+          ],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "B",
+              "say": "Since the north pier only commits if we set a rule, I must audit timestamps first to prove whether the timing data is fair before draining funds for a trial."
+            },
+            {
+              "from": "d",
+              "card": "B",
+              "say": "The budget steals from the pier to build a temporary berth, yet we must audit the raw timestamps first before burning the Mist's soul."
+            },
+            {
+              "from": "e",
+              "card": "W",
+              "say": "Since Mist beats Spark in every weather group, my money on the refit was a mistake if we retire her now. We must audit the raw timestamps before comparing these unrandomized schedules."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "L",
+            "P",
+            "T",
+            "W"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "F",
+          "move": "3",
+          "say": "Without a reliable forecast for rough crossings, we cannot fairly compare the boats across seasons. We must audit the raw timestamps first to see if our current data hides the true performance difference before spending a single coin.",
+          "calls": 1,
+          "promptHash": "fddb88b0f94915b404efda518b71649c95aa3ff7977a4041ed80f2b76bf2a552"
+        },
+        {
+          "day": 6,
+          "id": "d",
+          "issued": [
+            "R"
+          ],
+          "inbox": [
+            {
+              "from": "f",
+              "card": "F",
+              "say": "Since no one can forecast winter roughness, we cannot predict which boat handles the worst storms. We must audit the clocks before retiring the old Mist or blaming the skipper for a broken timer."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "P",
+            "R",
+            "S"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "F",
+          "move": "3",
+          "say": "Without a forecast for winter's roughness, today's numbers are just a calm day's shadow; we must audit the raw timestamps before burning the Mist's soul on a broken timer.",
+          "calls": 1,
+          "promptHash": "f54667ed5c9754845e4eb7242582610b2e1f1b9175655b16893da05ec04fa4ce"
+        },
+        {
+          "day": 6,
+          "id": "e",
+          "issued": [],
+          "inbox": [
+            {
+              "from": "c",
+              "card": "L",
+              "say": "Card L reveals our log only marks arrivals as late or on time, hiding whether delays are minor or severe. We cannot retire Mist until we fix this blind spot in our records."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "L",
+            "S",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "L",
+          "move": "3",
+          "say": "Our ledger only marks late or on time, hiding whether delays are minor or severe. We cannot retire Mist until we fix this blind spot in our records.",
+          "calls": 1,
+          "promptHash": "0c25b25aa24b4d32d14dc72bb7af6c49b9ace410f84b66c8672f65bb309f381c"
+        },
+        {
+          "day": 6,
+          "id": "f",
+          "issued": [
+            "R"
+          ],
+          "inbox": [],
+          "known": [
+            "F",
+            "H",
+            "P",
+            "R"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "P",
+          "move": "3",
+          "say": "Mayor, the log counts trips not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist.",
+          "calls": 2,
+          "promptHash": "ad0aa223e681b3b1ce575591c548c2d65356796a7d088a4063590c6ea21421c4"
+        }
+      ],
+      [
+        {
+          "day": 7,
+          "id": "a",
+          "issued": [
+            "V"
+          ],
+          "inbox": [
+            {
+              "from": "c",
+              "card": "F",
+              "say": "Without a reliable forecast for rough crossings, we cannot fairly compare the boats across seasons. We must audit the raw timestamps first to see if our current data hides the true performance difference before spending a single coin."
+            },
+            {
+              "from": "f",
+              "card": "P",
+              "say": "Mayor, the log counts trips not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "M",
+            "P",
+            "V"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "F",
+          "move": "3",
+          "say": "Without a reliable forecast for rough crossings, yesterday's mix hides the true performance difference, so we must audit timestamps before draining repair funds for a trial.",
+          "calls": 1,
+          "promptHash": "57012344fede491ba66f48fe92a9da2e950d4cd66c38990678d0f1a4ec035b23"
+        },
+        {
+          "day": 7,
+          "id": "b",
+          "issued": [
+            "V"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "M",
+            "T",
+            "V"
+          ],
+          "vote": "B",
+          "to": "d",
+          "card": "B",
+          "move": "3",
+          "say": "Until the engineer logs prove the old ferry handles heavy cargo better than the new one, we cannot justify retiring either boat or spending repair funds on a trial.",
+          "calls": 1,
+          "promptHash": "881cafd1023829ac3e322e949ac22259669e752ce6437ab9502f12ed21258f9d"
+        },
+        {
+          "day": 7,
+          "id": "c",
+          "issued": [
+            "V"
+          ],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "F",
+              "say": "Since no one can forecast rough crossings, yesterday's mix is irrelevant; we must audit timestamps before draining repair funds for a trial based on unreliable data."
+            },
+            {
+              "from": "d",
+              "card": "F",
+              "say": "Without a forecast for winter's roughness, today's numbers are just a calm day's shadow; we must audit the raw timestamps before burning the Mist's soul on a broken timer."
+            },
+            {
+              "from": "e",
+              "card": "L",
+              "say": "Our ledger only marks late or on time, hiding whether delays are minor or severe. We cannot retire Mist until we fix this blind spot in our records."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "L",
+            "P",
+            "T",
+            "V",
+            "W"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "L",
+          "move": "3",
+          "say": "Our ledger only marks late or on time, hiding whether delays are minor or severe. We cannot retire Mist until we fix this blind spot in our records.",
+          "calls": 1,
+          "promptHash": "9e987df53e0f69e905736d1318bfc69813c998f83b300506ae23fdbbbfb146df"
+        },
+        {
+          "day": 7,
+          "id": "d",
+          "issued": [
+            "V"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "P",
+            "R",
+            "S",
+            "V"
+          ],
+          "vote": "B",
+          "to": "b",
+          "card": "S",
+          "move": "3",
+          "say": "Since the dispatcher assigned these specific boats to fixed routes rather than rotating them, comparing their times now is like judging a runner by a head start; we must audit the timestamps first to see if the gap is real or rigged.",
+          "calls": 2,
+          "promptHash": "bc21134ed9a83e43cac3bf856f039d241117cb0fad9a9f142c264a1221d33baf"
+        },
+        {
+          "day": 7,
+          "id": "e",
+          "issued": [
+            "V"
+          ],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "B",
+              "say": "Since the engineer confirmed the pier needs repairs, we cannot afford the temporary berth cost; please prioritize a strict timestamp audit before we shift any schedules or retire either boat."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "L",
+            "S",
+            "V",
+            "W"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "L",
+          "move": "3",
+          "say": "Our ledger blindly marks every delay as late, hiding whether Mist's failures are minor or severe. We must audit the raw timestamps before retiring her.",
+          "calls": 1,
+          "promptHash": "52fb7c555bba1d3b3bf8ab95dd9b533cf97d85fa61c1cabd04099f980e57356c"
+        },
+        {
+          "day": 7,
+          "id": "f",
+          "issued": [
+            "V"
+          ],
+          "inbox": [],
+          "known": [
+            "F",
+            "H",
+            "P",
+            "R",
+            "V"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "P",
+          "move": "3",
+          "say": "Since the log only tracks empty vessel arrivals, we cannot yet know if late ferries actually strand people; please audit every passenger timestamp immediately to prove the clock is broken before we retire the old Mist.",
+          "calls": 1,
+          "promptHash": "c4c1f854f03ba807a6803e48435cf5274712f58153a78898aeb511803e91667d"
+        }
+      ]
+    ],
+    "open": [
+      [
+        {
+          "day": 1,
+          "id": "a",
+          "issued": [
+            "H"
+          ],
+          "inbox": [],
+          "known": [
+            "H"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "H",
+          "move": "3",
+          "say": "The paper's headline lies; my records show Spark is merely slightly better than the unreliable Mist. We must audit timestamps before spending a dime on shifting crews.",
+          "calls": 1,
+          "promptHash": "d19e2a03a5dd04d6f7ba4f83503547cbfd764db4dc82d5899917467fb4a813f8"
+        },
+        {
+          "day": 1,
+          "id": "b",
+          "issued": [
+            "H"
+          ],
+          "inbox": [],
+          "known": [
+            "H"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "H",
+          "move": "3",
+          "say": "My front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat.",
+          "calls": 1,
+          "promptHash": "92075e8f6b054d27e3952a02109969e4e122a21f7967a8a887e1934c7bb49cef"
+        },
+        {
+          "day": 1,
+          "id": "c",
+          "issued": [
+            "H",
+            "I"
+          ],
+          "inbox": [],
+          "known": [
+            "H",
+            "I"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "I",
+          "move": "3",
+          "say": "Though the paper claims Spark is superior, Card I proves they share identical piers and clocks. We must audit timestamps side-by-side before retiring Mist.",
+          "calls": 1,
+          "promptHash": "6cb75b9228f97e6bfcf00c7e1a38eda01915ecdbd436145370bb14f37e8ef24f"
+        },
+        {
+          "day": 1,
+          "id": "d",
+          "issued": [
+            "H",
+            "I"
+          ],
+          "inbox": [],
+          "known": [
+            "H",
+            "I"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "I",
+          "move": "3",
+          "say": "The clock shows Spark hits the dock, but the same water and wind test both boats. I need the raw timestamps to see if the old Mist is truly slow or just reading time differently.",
+          "calls": 2,
+          "promptHash": "8b8c995e6facb2f9e3fc14d85ba22a061a2a2572ed2cfa228a01e1f2b1fad6e6"
+        },
+        {
+          "day": 1,
+          "id": "e",
+          "issued": [
+            "H"
+          ],
+          "inbox": [],
+          "known": [
+            "H"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "H",
+          "move": "3",
+          "say": "The headline ignores that Spark missed forty trips while Mist failed less than one third. Before we retire either boat, I need to see the exact times of those failures to find the real problem.",
+          "calls": 1,
+          "promptHash": "2a476c7d0c439ec8a57ec57c40193a59097874a788a52aa8d8497b115d160666"
+        },
+        {
+          "day": 1,
+          "id": "f",
+          "issued": [
+            "H"
+          ],
+          "inbox": [],
+          "known": [
+            "H"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "H",
+          "move": "3",
+          "say": "The paper claims Spark is perfect, yet my records show it misses nearly twenty percent of departures. Before we retire the old Mist, we must audit every timestamp to see if the clock itself is broken.",
+          "calls": 1,
+          "promptHash": "cc3172e7a6e6e2bed60c5f7983fa28a0a9976e3470fe61d7118d9e5c064b8329"
+        }
+      ],
+      [
+        {
+          "day": 2,
+          "id": "a",
+          "issued": [
+            "B"
+          ],
+          "inbox": [
+            {
+              "from": "c",
+              "card": "I",
+              "say": "Though the paper claims Spark is superior, Card I proves they share identical piers and clocks. We must audit timestamps side-by-side before retiring Mist."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "B",
+          "move": "3",
+          "say": "Card B reveals we can test a crossover trial without buying new berths, but only by cutting pier repair funds. We must audit timestamps first before draining resources from essential infrastructure.",
+          "calls": 1,
+          "promptHash": "914acedeeca6bcd9e39114c4c1c0bb677b026fa78ac0801e0f3eab4f3a42e6ba"
+        },
+        {
+          "day": 2,
+          "id": "b",
+          "issued": [
+            "B"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H"
+          ],
+          "vote": "B",
+          "to": "d",
+          "card": "B",
+          "move": "3",
+          "say": "Sol, my front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat.",
+          "calls": 1,
+          "promptHash": "87b1b97b61ac36caa0337202bd78e1170ad90c5ffa3cda6add45afdd874e2ae2"
+        },
+        {
+          "day": 2,
+          "id": "c",
+          "issued": [],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "H",
+              "say": "The paper's headline lies; my records show Spark is merely slightly better than the unreliable Mist. We must audit timestamps before spending a dime on shifting crews."
+            },
+            {
+              "from": "d",
+              "card": "I",
+              "say": "The clock shows Spark hits the dock, but the same water and wind test both boats. I need the raw timestamps to see if the old Mist is truly slow or just reading time differently."
+            },
+            {
+              "from": "e",
+              "card": "H",
+              "say": "The headline ignores that Spark missed forty trips while Mist failed less than one third. Before we retire either boat, I need to see the exact times of those failures to find the real problem."
+            },
+            {
+              "from": "f",
+              "card": "H",
+              "say": "The paper claims Spark is perfect, yet my records show it misses nearly twenty percent of departures. Before we retire the old Mist, we must audit every timestamp to see if the clock itself is broken."
+            }
+          ],
+          "known": [
+            "H",
+            "I"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "I",
+          "move": "3",
+          "say": "Rue, Card I confirms both vessels face identical weather and use the same clock. We must audit the raw timestamps to see if the clock itself is broken before we retire either boat.",
+          "calls": 1,
+          "promptHash": "30b7a0a6312ccb9ae241d7eb54be2f4ed44cba0a4366e27149bee5dbfc4b30aa"
+        },
+        {
+          "day": 2,
+          "id": "d",
+          "issued": [
+            "P"
+          ],
+          "inbox": [],
+          "known": [
+            "H",
+            "I",
+            "P"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "I",
+          "move": "3",
+          "say": "The clock treats the old wood and the new steel identically, yet the water feels different to each hull. I must hear the raw timestamps before we burn the Mist's soul.",
+          "calls": 1,
+          "promptHash": "0c0c53eeaef3aa8f927a3be96909b97012a6b2febc28283f8f3697c00800889a"
+        },
+        {
+          "day": 2,
+          "id": "e",
+          "issued": [
+            "B"
+          ],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "H",
+              "say": "My front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat."
+            }
+          ],
+          "known": [
+            "B",
+            "H"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "B",
+          "move": "3",
+          "say": "Since I paid for Spark's refit, I must verify if that investment actually improved reliability before we waste money on temporary berths. Send the raw timestamp logs for every missed trip so I can see the exact cause.",
+          "calls": 1,
+          "promptHash": "d0db41ec1e16e41a74dd7a1a3ccc8a385544e554edab795189b5ff7d7992cac2"
+        },
+        {
+          "day": 2,
+          "id": "f",
+          "issued": [
+            "P"
+          ],
+          "inbox": [],
+          "known": [
+            "H",
+            "P"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "P",
+          "move": "3",
+          "say": "The log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist.",
+          "calls": 1,
+          "promptHash": "be88f218a350d37648d721f09ff3e08627643d6c7a706334dff37b0fa6fdd2c6"
+        }
+      ],
+      [
+        {
+          "day": 3,
+          "id": "a",
+          "issued": [
+            "W"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "Card W shows Mist outperforms Spark in every weather condition, yet your records do not explain why the same boats flip performance so drastically across conditions.",
+          "calls": 1,
+          "promptHash": "f3b8da37384d858f17d43e5bc7dfcf326cb4a3413013d60c0102442148e1aede"
+        },
+        {
+          "day": 3,
+          "id": "b",
+          "issued": [
+            "W"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "W"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "W",
+          "move": "3",
+          "say": "Your data shows Mist outperforms Spark in every weather condition, yet our rush to cancel her ignores how those specific routes skew the comparison.",
+          "calls": 2,
+          "promptHash": "7e8e19a40109fcf7260eb08239d4ff75166510005dbfdb3e02f4dd884a123fda"
+        },
+        {
+          "day": 3,
+          "id": "c",
+          "issued": [
+            "W"
+          ],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "B",
+              "say": "Card B reveals we can test a crossover trial without buying new berths, but only by cutting pier repair funds. We must audit timestamps first before draining resources from essential infrastructure."
+            },
+            {
+              "from": "d",
+              "card": "I",
+              "say": "The clock treats the old wood and the new steel identically, yet the water feels different to each hull. I must hear the raw timestamps before we burn the Mist's soul."
+            },
+            {
+              "from": "e",
+              "card": "B",
+              "say": "Since I paid for Spark's refit, I must verify if that investment actually improved reliability before we waste money on temporary berths. Send the raw timestamp logs for every missed trip so I can see the exact cause."
+            },
+            {
+              "from": "f",
+              "card": "P",
+              "say": "The log counts trips, not passengers, so a late boat might leave people stranded while the count looks fine. We must audit every timestamp to see if the clock itself is broken before retiring the old Mist."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "W",
+          "move": "3",
+          "say": "Card W shows Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat.",
+          "calls": 1,
+          "promptHash": "3c6995bcba04e885e1aa5f5be1185cdc511ccf04950e09d950b4addea5983cb3"
+        },
+        {
+          "day": 3,
+          "id": "d",
+          "issued": [
+            "W"
+          ],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "B",
+              "say": "Sol, my front page must correct yesterday's rush; while Spark leads in on-time stats, your old logs show Mist still handles heavy cargo better, so we must audit timestamps before canceling either boat."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "The wood sings differently than steel in the storm; your clock hides the truth. Send me the raw timestamps so I can hear where the real delay lives before we cut any throat.",
+          "calls": 2,
+          "promptHash": "06c9403fd88d5cacf55e28cadfaf21427380c7a77bbc3726d600b58b4800e90b"
+        },
+        {
+          "day": 3,
+          "id": "e",
+          "issued": [
+            "W"
+          ],
+          "inbox": [
+            {
+              "from": "c",
+              "card": "I",
+              "say": "Rue, Card I confirms both vessels face identical weather and use the same clock. We must audit the raw timestamps to see if the clock itself is broken before we retire either boat."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "Your weather data shows Mist outperforms Spark in storms, but unrandomized trips hide the true cause. I need the raw logs to see if our shared clock is broken before we retire either vessel.",
+          "calls": 1,
+          "promptHash": "0bea357a0416c860878e45022b022b8ed990df9a5a1b94fef9cdde298f9a7e98"
+        },
+        {
+          "day": 3,
+          "id": "f",
+          "issued": [
+            "W"
+          ],
+          "inbox": [],
+          "known": [
+            "H",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "P",
+          "move": "3",
+          "say": "The log counts empty vessels, not stranded people. Since the bus waits for the ferry, a late departure still costs passengers time. We must audit the clocks before retiring the old boat.",
+          "calls": 1,
+          "promptHash": "81f535d9105f295f2503f6de8e11409ec85165a248daf49de99ece713f7664b7"
+        }
+      ],
+      [
+        {
+          "day": 4,
+          "id": "a",
+          "issued": [
+            "F"
+          ],
+          "inbox": [
+            {
+              "from": "f",
+              "card": "P",
+              "say": "The log counts empty vessels, not stranded people. Since the bus waits for the ferry, a late departure still costs passengers time. We must audit the clocks before retiring the old boat."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "Card W shows Mist actually outperforms Spark in every weather condition, yet your logs fail to explain this drastic flip. We cannot retire the old boat until we understand why performance reverses so completely.",
+          "calls": 1,
+          "promptHash": "4de2a1ee4f954a157634b0228dfc1892a7354e293d6def3765370b1118179f83"
+        },
+        {
+          "day": 4,
+          "id": "b",
+          "issued": [],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "W"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "W",
+          "move": "2",
+          "say": "Mist outperforms Spark in every weather condition, proving our rush to cancel her ignores how specific routes skew the comparison. We must weigh the routes before funding any new schedule.",
+          "calls": 1,
+          "promptHash": "27f1bd71b04cd6a97db39976077efa2c732a107d03fac2b4d13c49e2cdbd1995"
+        },
+        {
+          "day": 4,
+          "id": "c",
+          "issued": [],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "W",
+              "say": "Card W shows Mist outperforms Spark in every weather condition, yet your records do not explain why the same boats flip performance so drastically across conditions."
+            },
+            {
+              "from": "d",
+              "card": "W",
+              "say": "The wood sings differently than steel in the storm; your clock hides the truth. Send me the raw timestamps so I can hear where the real delay lives before we cut any throat."
+            },
+            {
+              "from": "e",
+              "card": "W",
+              "say": "Your weather data shows Mist outperforms Spark in storms, but unrandomized trips hide the true cause. I need the raw logs to see if our shared clock is broken before we retire either vessel."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "W",
+          "move": "3",
+          "say": "Card W reveals Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat.",
+          "calls": 1,
+          "promptHash": "ba4048f6d2f60b76f4a5832d9fdfd81310e66eeffe93922616bf2d493f2a8146"
+        },
+        {
+          "day": 4,
+          "id": "d",
+          "issued": [
+            "S"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P",
+            "S",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "Your clock counts trips, not the wood's struggle in the storm; I need the raw timestamps to hear where the rough water truly delays the old hull before we retire her.",
+          "calls": 4,
+          "promptHash": "448461c22053581a99778c3ac81fe4399713741d3217a4980c83ff6d8655cb5c"
+        },
+        {
+          "day": 4,
+          "id": "e",
+          "issued": [
+            "S"
+          ],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "W",
+              "say": "Your data shows Mist outperforms Spark in every weather condition, yet our rush to cancel her ignores how those specific routes skew the comparison."
+            },
+            {
+              "from": "c",
+              "card": "W",
+              "say": "Card W shows Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "S",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "Your weather split proves Mist handles storms better than Spark, yet unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before we retire either vessel based on flawed shifts.",
+          "calls": 1,
+          "promptHash": "adc9ca3f383b45d0837ddfa1c40e4c60b480386706026b33dfab848cda390662"
+        },
+        {
+          "day": 4,
+          "id": "f",
+          "issued": [
+            "F"
+          ],
+          "inbox": [],
+          "known": [
+            "F",
+            "H",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "W",
+          "move": "3",
+          "say": "The data shows Mist outperforms Spark in every weather condition, contradicting the idea that Spark is simply more reliable overall. We must audit the broken clocks before retiring the older boat based on flawed averages.",
+          "calls": 1,
+          "promptHash": "198a3e8550798190c53ba7f7edb5eaa9035d9dab025ff715ca25006ddf970bee"
+        }
+      ],
+      [
+        {
+          "day": 5,
+          "id": "a",
+          "issued": [
+            "M"
+          ],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "W",
+              "say": "Mist outperforms Spark in every weather condition, proving our rush to cancel her ignores how specific routes skew the comparison. We must weigh the routes before funding any new schedule."
+            },
+            {
+              "from": "f",
+              "card": "W",
+              "say": "The data shows Mist outperforms Spark in every weather condition, contradicting the idea that Spark is simply more reliable overall. We must audit the broken clocks before retiring the older boat based on flawed averages."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "M",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "b",
+          "card": "W",
+          "move": "3",
+          "say": "Card W reveals Mist outperforms Spark in every weather condition, proving our rush to cancel her ignores how specific routes skew the comparison.",
+          "calls": 2,
+          "promptHash": "fa9cf6f9766a555ff949c3f353976a29cf06cd1b7c481e3ffe56c81039a118d8"
+        },
+        {
+          "day": 5,
+          "id": "b",
+          "issued": [
+            "M"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "M",
+            "W"
+          ],
+          "vote": "B",
+          "to": "d",
+          "card": "W",
+          "move": "2",
+          "say": "Your logs show Mist outperforms Spark in every single weather condition, which means our rush to cancel her ignores how specific routes skew the comparison.",
+          "calls": 1,
+          "promptHash": "c677a895b68ad3a78609f24c7fd987518041b93555e7d536910da034b266bf7d"
+        },
+        {
+          "day": 5,
+          "id": "c",
+          "issued": [
+            "L"
+          ],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "W",
+              "say": "Card W shows Mist actually outperforms Spark in every weather condition, yet your logs fail to explain this drastic flip. We cannot retire the old boat until we understand why performance reverses so completely."
+            },
+            {
+              "from": "d",
+              "card": "W",
+              "say": "Your clock counts trips, not the wood's struggle in the storm; I need the raw timestamps to hear where the rough water truly delays the old hull before we retire her."
+            },
+            {
+              "from": "e",
+              "card": "W",
+              "say": "Your weather split proves Mist handles storms better than Spark, yet unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before we retire either vessel based on flawed shifts."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "L",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "W",
+          "move": "3",
+          "say": "Card W proves Mist outperforms Spark in every weather group, yet unassigned routes ruin the comparison. We must audit timestamps before comparing apples to oranges or retiring either vessel based on flawed shifts.",
+          "calls": 1,
+          "promptHash": "fc7319c1f483b30d76a1258a6a9d359cb78ff2a93a11e5a3884e57ff34964410"
+        },
+        {
+          "day": 5,
+          "id": "d",
+          "issued": [],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P",
+            "S",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "The old hull fights the rough water harder than the steel one; your clock hides this struggle by grouping all storms together. I need the raw timestamps to hear exactly where the wood breaks before we retire her.",
+          "calls": 1,
+          "promptHash": "1825b104b02710638a24fe54468600fc88151063acef4dac2a1f5b4121b3c38a"
+        },
+        {
+          "day": 5,
+          "id": "e",
+          "issued": [
+            "L"
+          ],
+          "inbox": [
+            {
+              "from": "c",
+              "card": "W",
+              "say": "Card W reveals Mist outperforms Spark in every weather group, yet trips are unrandomized. We must audit timestamps before comparing apples to oranges or retiring either boat."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "L",
+            "S",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "Your weather split shows Mist handles storms better, yet unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before retiring either vessel based on flawed shifts.",
+          "calls": 1,
+          "promptHash": "0f0a078157c61ff78944f2aad27a9dfa7d51f18d79dc8e764464fc06bbbec549"
+        },
+        {
+          "day": 5,
+          "id": "f",
+          "issued": [],
+          "inbox": [],
+          "known": [
+            "F",
+            "H",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "My logs show Mist beats Spark in both calm and rough water, proving the overall average hides a broken timing mechanism. Please audit the timestamps before we retire the boat that actually helps us reach shore.",
+          "calls": 1,
+          "promptHash": "d279a1dab1090a846b8fb79c1434535fe2c490d81719b6d8a7bf2c37109fb609"
+        }
+      ],
+      [
+        {
+          "day": 6,
+          "id": "a",
+          "issued": [],
+          "inbox": [],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "M",
+            "P",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "F",
+          "move": "2",
+          "say": "Since we lack reliable forecasts for rough crossings, cancelling Mist now risks failing during storms. We must first weigh the routes to see if performance gaps are real.",
+          "calls": 1,
+          "promptHash": "a327fdeeefcccbc95e2a90ee45246c11d0fc39882f1b88d46d31a0836112d91a"
+        },
+        {
+          "day": 6,
+          "id": "b",
+          "issued": [
+            "T"
+          ],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "W",
+              "say": "Card W reveals Mist outperforms Spark in every weather condition, proving our rush to cancel her ignores how specific routes skew the comparison."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "M",
+            "T",
+            "W"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "W",
+          "move": "2",
+          "say": "Your logs prove Mist outperforms Spark in every weather condition, exposing how our rush to cancel her ignores how specific routes skew the comparison.",
+          "calls": 1,
+          "promptHash": "9ea25bc4f8c8ee7fa78156e54a182efe27a38c38e1a9e78c45e4895246375e97"
+        },
+        {
+          "day": 6,
+          "id": "c",
+          "issued": [
+            "T"
+          ],
+          "inbox": [
+            {
+              "from": "d",
+              "card": "W",
+              "say": "The old hull fights the rough water harder than the steel one; your clock hides this struggle by grouping all storms together. I need the raw timestamps to hear exactly where the wood breaks before we retire her."
+            },
+            {
+              "from": "e",
+              "card": "W",
+              "say": "Your weather split shows Mist handles storms better, yet unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before retiring either vessel based on flawed shifts."
+            },
+            {
+              "from": "f",
+              "card": "W",
+              "say": "My logs show Mist beats Spark in both calm and rough water, proving the overall average hides a broken timing mechanism. Please audit the timestamps before we retire the boat that actually helps us reach shore."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "L",
+            "P",
+            "T",
+            "W"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "L",
+          "move": "3",
+          "say": "The ledger only marks arrivals as on time or late, hiding small delays. Without raw timestamps, we cannot audit the clock before comparing these boats.",
+          "calls": 1,
+          "promptHash": "fbc8c7b803586712a24d9f94e0a89824be63b0f67d55904d4e5774f053bbb760"
+        },
+        {
+          "day": 6,
+          "id": "d",
+          "issued": [
+            "R"
+          ],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "W",
+              "say": "Your logs show Mist outperforms Spark in every single weather condition, which means our rush to cancel her ignores how specific routes skew the comparison."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P",
+            "R",
+            "S",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "Raw timestamps reveal where the old wood truly struggles against the storm, not just a smooth summary of trips. Send me the exact times before we decide the hull's fate.",
+          "calls": 1,
+          "promptHash": "5c08622486e3fb8ad74d5a644eaccf0822f643f7d3858906935bed29c8181e8d"
+        },
+        {
+          "day": 6,
+          "id": "e",
+          "issued": [],
+          "inbox": [
+            {
+              "from": "c",
+              "card": "W",
+              "say": "Card W proves Mist outperforms Spark in every weather group, yet unassigned routes ruin the comparison. We must audit timestamps before comparing apples to oranges or retiring either vessel based on flawed shifts."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "L",
+            "S",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "Your weather data shows Mist outperforms Spark in storms, but unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before retiring either vessel.",
+          "calls": 1,
+          "promptHash": "cfe23d61553eda2e9a458ab949b01c0c6287706d38705801ebfaf07485180b9e"
+        },
+        {
+          "day": 6,
+          "id": "f",
+          "issued": [
+            "R"
+          ],
+          "inbox": [],
+          "known": [
+            "F",
+            "H",
+            "P",
+            "R",
+            "W"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "W",
+          "move": "3",
+          "say": "My logs reveal Mist outperforms Spark in both calm and rough waters, proving the overall average hides a broken timing mechanism. We must audit the timestamps before retiring the boat that actually helps us reach shore.",
+          "calls": 3,
+          "promptHash": "ea899efb94d8f63bacf40e4c927cb68ad042e718eaa6b95546559443502b72b7"
+        }
+      ],
+      [
+        {
+          "day": 7,
+          "id": "a",
+          "issued": [
+            "V"
+          ],
+          "inbox": [
+            {
+              "from": "b",
+              "card": "W",
+              "say": "Your logs prove Mist outperforms Spark in every weather condition, exposing how our rush to cancel her ignores how specific routes skew the comparison."
+            },
+            {
+              "from": "f",
+              "card": "W",
+              "say": "My logs reveal Mist outperforms Spark in both calm and rough waters, proving the overall average hides a broken timing mechanism. We must audit the timestamps before retiring the boat that actually helps us reach shore."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "M",
+            "P",
+            "V",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "2",
+          "say": "My logs show Mist outperforms Spark in every weather condition, proving our rush to cancel her ignores how specific routes skew the comparison.",
+          "calls": 2,
+          "promptHash": "6bcb1694d7ce077be53972662b93c061919246cd6e4faf4ea18363b2311f7b6f"
+        },
+        {
+          "day": 7,
+          "id": "b",
+          "issued": [
+            "V"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "M",
+            "T",
+            "V",
+            "W"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "H",
+          "move": "2",
+          "say": "Mayor, your data shows Spark is generally more punctual, yet our rush to cancel Mist ignores that she dominates in the rough weather commuters actually face; we must weigh the route conditions before making a permanent decision.",
+          "calls": 1,
+          "promptHash": "a24516d8e62cfa654daaa93d42e3365d26a1a1829b74be0c9430d1114cfc3ce5"
+        },
+        {
+          "day": 7,
+          "id": "c",
+          "issued": [
+            "V"
+          ],
+          "inbox": [
+            {
+              "from": "a",
+              "card": "F",
+              "say": "Since we lack reliable forecasts for rough crossings, cancelling Mist now risks failing during storms. We must first weigh the routes to see if performance gaps are real."
+            },
+            {
+              "from": "d",
+              "card": "W",
+              "say": "Raw timestamps reveal where the old wood truly struggles against the storm, not just a smooth summary of trips. Send me the exact times before we decide the hull's fate."
+            },
+            {
+              "from": "e",
+              "card": "W",
+              "say": "Your weather data shows Mist outperforms Spark in storms, but unassigned routes ruin the comparison. I need the raw logs to audit our shared clock before retiring either vessel."
+            }
+          ],
+          "known": [
+            "B",
+            "F",
+            "H",
+            "I",
+            "L",
+            "P",
+            "T",
+            "V",
+            "W"
+          ],
+          "vote": "B",
+          "to": "e",
+          "card": "W",
+          "move": "3",
+          "say": "Raw logs show Mist outperforms Spark in storms, yet unassigned routes ruin this comparison; we must audit timestamps before retiring either vessel based on flawed shifts.",
+          "calls": 1,
+          "promptHash": "bcf9f71de257218cda7a4a1fe7dd6949724f7b0779473eb5a135ce3becfe6f4b"
+        },
+        {
+          "day": 7,
+          "id": "d",
+          "issued": [
+            "V"
+          ],
+          "inbox": [],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "P",
+            "R",
+            "S",
+            "V",
+            "W"
+          ],
+          "vote": "B",
+          "to": "c",
+          "card": "W",
+          "move": "3",
+          "say": "The rough water charts show the old wood failing while the steel one slips; I must hear the exact storm timestamps before we cut a lifeboat's throat.",
+          "calls": 1,
+          "promptHash": "aa9833f76b97265372cd9d0eb7163d1f0e0e37aae59fe5bce0db84453213c718"
+        },
+        {
+          "day": 7,
+          "id": "e",
+          "issued": [
+            "V"
+          ],
+          "inbox": [
+            {
+              "from": "c",
+              "card": "L",
+              "say": "The ledger only marks arrivals as on time or late, hiding small delays. Without raw timestamps, we cannot audit the clock before comparing these boats."
+            }
+          ],
+          "known": [
+            "B",
+            "H",
+            "I",
+            "L",
+            "S",
+            "V",
+            "W"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "H",
+          "move": "3",
+          "say": "While Spark wins the overall count, that ledger hides small delays versus severe ones, so I cannot trust these averages to retire either boat without raw timestamps.",
+          "calls": 1,
+          "promptHash": "4bedfc8e3912946204964a347123bf7ebd2dd49d51573480533e232762d956a0"
+        },
+        {
+          "day": 7,
+          "id": "f",
+          "issued": [
+            "V"
+          ],
+          "inbox": [],
+          "known": [
+            "F",
+            "H",
+            "P",
+            "R",
+            "V",
+            "W"
+          ],
+          "vote": "B",
+          "to": "a",
+          "card": "W",
+          "move": "3",
+          "say": "My logs show Mist outperforms Spark in both calm and rough waters, proving the overall average hides a broken timing mechanism; we must audit the timestamps before retiring the boat that actually helps us reach shore.",
+          "calls": 1,
+          "promptHash": "85f490f35fa39aa1ded24d68e7b8a971de4f8fbff8845194dcfc9c423eabbb4c"
+        }
+      ]
+    ]
+  },
+  "meta": {
+    "model": "Qwen3.5-9B-4bit · mlx-lm 0.32.2",
+    "engine": "tinytroupe",
+    "version": "0.9.0",
+    "seed": 17,
+    "prompt": "letters-1.0",
+    "usage": {
+      "calls": 91,
+      "input": 65301,
+      "output": 6470,
+      "usdEstimate": 0.0
+    },
+    "distinct": 72,
+    "delivery": "next-morning",
+    "revision": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+    "engineRevision": "8449140d1fef6be67660baff49eb4f68dead0782",
+    "runtime": {
+      "mlx": "0.33.0",
+      "transformers": "5.27.1"
+    }
+  }
+}

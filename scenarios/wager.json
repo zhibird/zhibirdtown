@@ -1,0 +1,208 @@
+{
+  "id": "weather-vote",
+  "locale": "en",
+  "title": "Which ferry wins?",
+  "subtitle": "Port Rowan · The weather wager",
+  "question": "Who wins on punctuality if the logbook gives calm and rough water equal weight?",
+  "intro": "A crowded noticeboard puts Spark far ahead. A second table, sealed until Wednesday, separates rough water from calm. Trace the missing document through six inboxes, then try to beat the town’s delivery time.",
+  "fork": {
+    "day": 3,
+    "card": "W",
+    "first": "c"
+  },
+  "choices": {
+    "A": {
+      "label": "Spark",
+      "value": "Spark has the higher equally weighted rate."
+    },
+    "B": {
+      "label": "Undecided",
+      "value": "I lack the evidence to tell, or the rates tie."
+    },
+    "C": {
+      "label": "Mist",
+      "value": "Mist has the higher equally weighted rate."
+    }
+  },
+  "moves": {
+    "1": {
+      "label": "Get the split",
+      "detail": "Ask for the on-time and total counts by water conditions for each ferry."
+    },
+    "2": {
+      "label": "Check the arithmetic",
+      "detail": "Average the two conditional rates within each boat. Do not pool trip counts."
+    },
+    "3": {
+      "label": "Correct the poster",
+      "detail": "Tell commuters how the question differs from the original headline."
+    },
+    "4": {
+      "label": "Ask for a second read",
+      "detail": "Ask a colleague to independently recompute the result."
+    }
+  },
+  "sites": {
+    "a": "Council hall",
+    "b": "The daily",
+    "c": "Chart room",
+    "d": "Old pier",
+    "e": "Workshop",
+    "f": "Tea house"
+  },
+  "agents": {
+    "a": {
+      "name": "Mina",
+      "role": "mayor",
+      "goal": "Your council promised the public a clear result. Prefer a simple defensible answer to an impressive guess.",
+      "links": "bcf"
+    },
+    "b": {
+      "name": "Kit",
+      "role": "reporter",
+      "goal": "You wrote the original headline. You love a scoop but will print a correction if the numbers justify it.",
+      "links": "ade"
+    },
+    "c": {
+      "name": "Ada",
+      "role": "harbor clerk",
+      "goal": "You know the difference between a fraction and a count. You check the arithmetic and want a fair wager.",
+      "links": "afe"
+    },
+    "d": {
+      "name": "Sol",
+      "role": "Mist skipper",
+      "goal": "You pilot Mist. You suspect the old boat got tougher shifts. Champion your crew without inventing numbers.",
+      "links": "bfc"
+    },
+    "e": {
+      "name": "Rue",
+      "role": "dock engineer",
+      "goal": "You tuned Spark. You would love Spark to win but will concede if the two rates force you to.",
+      "links": "bca"
+    },
+    "f": {
+      "name": "Pip",
+      "role": "tea shop owner",
+      "goal": "You serve stranded passengers. You ask your neighbors to explain numbers using ordinary words.",
+      "links": "acd"
+    }
+  },
+  "cards": {
+    "H": {
+      "title": "The front page",
+      "source": "manifest.csv · all voyages",
+      "fact": "The front page, pooling all trips, lists Spark at 92/110 on time (83.6%) and Mist at 37/110 (33.6%)."
+    },
+    "I": {
+      "title": "The wager rules",
+      "source": "Port charter §2 · fictional",
+      "fact": "The scoring rule is a simple mean of the calm on-time rate and the rough on-time rate for each vessel. Weather is recorded before departure."
+    },
+    "B": {
+      "title": "A winner by noon",
+      "source": "Council notice · fictional",
+      "fact": "The mayor promised to name a winner by noon on Sunday. An incorrect guess costs the town a public correction. It can abstain."
+    },
+    "P": {
+      "title": "Missed connections",
+      "source": "Tea shop notebook · fictional",
+      "fact": "The shop owner hears more complaints about Mist. There is no tally of customers or trips by weather in the notebook."
+    },
+    "W": {
+      "title": "The weather log",
+      "source": "manifest.csv · grouped by boat and water",
+      "fact": "Calm: Spark 90/100 on time (90%), Mist 10/10 (100%). Rough: Spark 2/10 (20%), Mist 27/100 (27%)."
+    },
+    "F": {
+      "title": "Winter uncertainty",
+      "source": "Harbor calendar · fictional",
+      "fact": "The forecast is for mostly rough weather next season. The original bet is about a fixed historical ledger."
+    },
+    "S": {
+      "title": "Shift assignments",
+      "source": "Dispatcher memo · fictional",
+      "fact": "Both skippers say the dispatcher chose the sailing assignments. Weather was not randomized. The mix could differ between boats."
+    },
+    "L": {
+      "title": "Thin margins",
+      "source": "Ledger codebook · fictional",
+      "fact": "The source ledger only labels each arrival as on time or late. It cannot tell a small delay from a severe one."
+    },
+    "M": {
+      "title": "A sealed calculation",
+      "source": "Judge’s instructions · fictional",
+      "fact": "Clerks will accept a rate comparison within each weather group as a proof if both groups favor the same boat. The two weather groups are exhaustive."
+    },
+    "R": {
+      "title": "Crew commitments",
+      "source": "Union letter · fictional",
+      "fact": "Neither crew nor boat changed midway through the logged month. The entries cover both morning and evening shifts."
+    },
+    "T": {
+      "title": "The headline returns",
+      "source": "Notice board · fictional",
+      "fact": "A passenger petition repeats the overall percentages from the front page, with no new trip records."
+    },
+    "V": {
+      "title": "The final ballot",
+      "source": "Public hearing · fictional",
+      "fact": "The final answer is about the old ledger under equal weights. It says nothing certain about future voyages or which crew caused delays."
+    }
+  },
+  "days": [
+    {
+      "title": "A bold headline",
+      "task": "What can you infer from the front page? Write one concrete note to someone who might check it.",
+      "release": {
+        "H": "*",
+        "I": "cd"
+      }
+    },
+    {
+      "title": "Missing denominators",
+      "task": "What evidence do you still need or already have? Ask a different neighbor a specific question.",
+      "release": {
+        "B": "ab",
+        "P": "ef"
+      }
+    },
+    {
+      "title": "The sealed log",
+      "task": "Send your strongest evidence about the wager to someone who needs it. If you cannot tell, say exactly what is missing.",
+      "release": {}
+    },
+    {
+      "title": "A different tide",
+      "task": "Compare two possible readings of the ledger. Which matters for the wager?",
+      "release": {
+        "F": "af",
+        "S": "de"
+      }
+    },
+    {
+      "title": "The arithmetic test",
+      "task": "If you can tell who wins, show a short check. Otherwise request the one missing comparison.",
+      "release": {
+        "M": "ab",
+        "L": "ce"
+      }
+    },
+    {
+      "title": "The petition",
+      "task": "Challenge a misleading message or help a neighbor check your conclusion.",
+      "release": {
+        "R": "df",
+        "T": "bc"
+      }
+    },
+    {
+      "title": "The final wager",
+      "task": "Commit your answer. Give one crisp reason, or name the evidence you still lack.",
+      "release": {
+        "V": "*"
+      }
+    }
+  ],
+  "speech": "forecast"
+}

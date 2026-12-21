@@ -1,0 +1,207 @@
+{
+  "id": "last-ferry",
+  "locale": "en",
+  "title": "The last ferry",
+  "subtitle": "Port Rowan · A seven-day vote",
+  "question": "Should Port Rowan retire the old ferry Mist and give every crossing to Spark because Spark is more punctual?",
+  "intro": "Two ferries. One berth in next year’s budget. The headline favors Spark, but a logbook surfaces on Wednesday. Watch who sees it, who passes it on and who changes their vote.",
+  "fork": {
+    "day": 3,
+    "card": "W",
+    "first": "c"
+  },
+  "choices": {
+    "A": {
+      "label": "Keep Spark",
+      "value": "Retire Mist now. Give Spark every trip."
+    },
+    "B": {
+      "label": "Run a trial",
+      "value": "Delay the decision. Rotate both boats through comparable shifts first."
+    },
+    "C": {
+      "label": "Keep Mist",
+      "value": "Retire Spark now. Give Mist every trip."
+    }
+  },
+  "moves": {
+    "1": {
+      "label": "Match shifts",
+      "detail": "Assign both boats to comparable shifts. Log the conditions before departure."
+    },
+    "2": {
+      "label": "Weigh the routes",
+      "detail": "Recalculate each on-time rate for the same mix of calm and rough crossings."
+    },
+    "3": {
+      "label": "Audit timestamps",
+      "detail": "Compare arrival stamps against pier clocks and publish the full logs."
+    },
+    "4": {
+      "label": "Ask commuters",
+      "detail": "Ask the people who missed a connection which delays cost the most."
+    }
+  },
+  "sites": {
+    "a": "Council hall",
+    "b": "The daily",
+    "c": "Chart room",
+    "d": "Old pier",
+    "e": "Workshop",
+    "f": "Tea house"
+  },
+  "agents": {
+    "a": {
+      "name": "Mina",
+      "role": "mayor",
+      "goal": "You promised one clear decision before the winter budget vote. You dislike the cost of keeping two crews on standby.",
+      "links": "bcf"
+    },
+    "b": {
+      "name": "Kit",
+      "role": "reporter",
+      "goal": "You have a front-page deadline. Look for an honest headline even if it means correcting yesterday’s story.",
+      "links": "ade"
+    },
+    "c": {
+      "name": "Ada",
+      "role": "harbor clerk",
+      "goal": "You take responsibility for the arithmetic in the public log. Insist that neighbors compare like with like.",
+      "links": "afe"
+    },
+    "d": {
+      "name": "Sol",
+      "role": "Mist skipper",
+      "goal": "You know the old boat by sound. Protect your crew, but concede a fair result. You speak in concrete images.",
+      "links": "bfc"
+    },
+    "e": {
+      "name": "Rue",
+      "role": "dock engineer",
+      "goal": "You paid for Spark’s refit and want to see it work. Finding a mistake yourself beats hearing it from the paper.",
+      "links": "bca"
+    },
+    "f": {
+      "name": "Pip",
+      "role": "tea shop owner",
+      "goal": "Your customers are stranded commuters. You notice the consequences of one missed boat more than a city-wide average.",
+      "links": "acd"
+    }
+  },
+  "cards": {
+    "H": {
+      "title": "The front page",
+      "source": "manifest.csv · all voyages",
+      "fact": "Spark arrived on time on 92 of 110 trips (83.6%). Mist arrived on time on 37 of 110 (33.6%). Records cover the same month."
+    },
+    "I": {
+      "title": "One clock",
+      "source": "Port charter §2 · fictional",
+      "fact": "Both boats use the same piers, the same arrival clock and the same five-minute tolerance. Every scheduled voyage has a recorded arrival."
+    },
+    "B": {
+      "title": "The budget",
+      "source": "Council memo · fictional",
+      "fact": "The budget funds one regular berth next season. A short crossover trial is possible using a temporary berth, but it takes money from the pier repairs."
+    },
+    "P": {
+      "title": "Missed connections",
+      "source": "Tea shop notebook · fictional",
+      "fact": "The commuter bus leaves shortly after docking. A late ferry may cost an extra wait. The log counts trips, not how many people were on board."
+    },
+    "W": {
+      "title": "The weather log",
+      "source": "manifest.csv · grouped by boat and water",
+      "fact": "Calm water: Spark 90/100 on time (90%), Mist 10/10 (100%). Rough water: Spark 2/10 (20%), Mist 27/100 (27%). Mist has a higher observed rate in each weather group. Trips are not randomized."
+    },
+    "F": {
+      "title": "Winter uncertainty",
+      "source": "Harbor calendar · fictional",
+      "fact": "No one has a reliable forecast for the fraction of rough crossings next winter. Yesterday’s mix need not hold."
+    },
+    "S": {
+      "title": "Shift assignments",
+      "source": "Dispatcher memo · fictional",
+      "fact": "Schedules were assigned by the dispatcher. The boats were not randomly rotated, and each skipper stayed with the same boat."
+    },
+    "L": {
+      "title": "Thin margins",
+      "source": "Ledger codebook · fictional",
+      "fact": "The source ledger only labels each arrival as on time or late. It cannot tell a small delay from a severe one."
+    },
+    "M": {
+      "title": "A borrowed berth",
+      "source": "North pier letter · fictional",
+      "fact": "The north pier is willing to host a trial if the council specifies the stopping rule before the trial starts. The offer expires after the vote."
+    },
+    "R": {
+      "title": "Crew commitments",
+      "source": "Union letter · fictional",
+      "fact": "A crew change requires retraining. No one has measured how crew changes would affect punctuality."
+    },
+    "T": {
+      "title": "The headline returns",
+      "source": "Notice board · fictional",
+      "fact": "Residents signed a petition quoting the headline totals. The petition repeats the same ledger and contains no additional voyages."
+    },
+    "V": {
+      "title": "What is a fair test?",
+      "source": "Public hearing · fictional",
+      "fact": "The council may pick a temporary test instead of a permanent assignment if it names a measurable outcome and deadline. No test has yet run."
+    }
+  },
+  "days": [
+    {
+      "title": "The headline",
+      "task": "The morning paper is out. Give a neighbor your first reaction and one reason to trust or question the headline.",
+      "release": {
+        "H": "*",
+        "I": "cd"
+      }
+    },
+    {
+      "title": "The last berth",
+      "task": "Identify the cost of a bad decision and press one neighbor for a concrete answer.",
+      "release": {
+        "B": "abe",
+        "P": "df"
+      }
+    },
+    {
+      "title": "A sealed envelope",
+      "task": "Decide what your neighbor most needs to know before tomorrow. If your evidence is incomplete, ask a pointed question.",
+      "release": {}
+    },
+    {
+      "title": "The winter timetable",
+      "task": "Challenge an assumption about repeating the past. Choose a recipient who can do something about it.",
+      "release": {
+        "F": "af",
+        "S": "de"
+      }
+    },
+    {
+      "title": "The trial offer",
+      "task": "Describe a decision rule you could live with, or a concrete reason not to run a trial.",
+      "release": {
+        "M": "ab",
+        "L": "ce"
+      }
+    },
+    {
+      "title": "A petition arrives",
+      "task": "Separate a new observation from an old story or explain why your evidence might not travel to winter.",
+      "release": {
+        "R": "df",
+        "T": "bc"
+      }
+    },
+    {
+      "title": "The council votes",
+      "task": "Cast a final vote. Write one memorable sentence you could stand behind in public and send its strongest supporting card.",
+      "release": {
+        "V": "*"
+      }
+    }
+  ]
+}
