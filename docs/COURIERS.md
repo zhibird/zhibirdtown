@@ -61,3 +61,21 @@ Even before you choose a strategy, some starts are more forgiving. Count the con
 | Winning continuations out of 144 | 14 | 44 | 108 | 43 | 43 | 48 |
 
 All six openers together give 300 wins among 864 equally weighted continuations. The model and rule players each face all six starts. They choose which later histories to visit. They do not sample uniformly. This is an open puzzle with repeated observations and a shared resident model. Scores do not measure general intelligence.
+
+## What the model couriers did
+
+The [protocol](../stories/COURIER-PLAN.md) was committed in [361d4de](https://github.com/zhibird/zhibirdtown/commit/361d4def7acf27690e0cba149f1cf800389c6d26) before requesting the player moves. The town was already fixed. All 144 player actions passed the parser on their first attempt. The [record](../stories/couriers.json) includes the observations, moves, short public dispatches and scores. The [runner](../zhibirdtown/couriers.py) reconstructs each observation before accepting a score.
+
+| Recorded player | Plays | Correct paper | Six holders and six correct votes | Four or more lights | Both goals and paper | Distinct routes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Counts | 24 | 24 | 19 | 9 | 8 | 13 |
+| Counts + holder names | 24 | 24 | 21 | 16 | 14 | 16 |
+
+Both players won in eight pairs. In ten, both missed. The names player alone won six. The counts player alone won none. The routes matched exactly five times. Both players spent nine visits hanging lights across their 24 games, but those visits didn't always get the same response.
+
+[Open the third pair that starts with Rue](https://zhibird.github.io/zhibirdtown/#lang=en&view=couriers&first=e&pair=3). Both players show Sol the log on Thursday. On Friday there are two lamps and five holders. Only one player sees that Pip is the missing reader.
+
+- [edB](https://zhibird.github.io/zhibirdtown/#lang=en&r=edB&paper=C&flip=2&to=F) hangs a light with Kit. Pip asks Sol a question. Ada sends Pip a copy, so all six vote correctly, but only three lamps are lit.
+- [edF](https://zhibird.github.io/zhibirdtown/#lang=en&r=edF&paper=C) hangs a light with Pip. Ada still sends the copy. Pip hangs one more light independently and the town clears the four-light goal.
+
+Replay with **python -m zhibirdtown.couriers**. This comparison is descriptive. Calls were separate samples from one model with repeated openings and shared resident decisions. There are few examples and successes depend strongly on the opener. A different world, goal, sampling run or player model could reverse the pattern.

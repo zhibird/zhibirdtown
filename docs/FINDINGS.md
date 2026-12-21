@@ -46,3 +46,22 @@ Working from [the route table](../stories/routes.csv), count the number of couri
 Try **python scripts/analyze.py** to reproduce the tables and print all nine exceptions. These are exact counts over reused decisions, not independent trials or estimates for human observers.
 
 The [seven-day lab](LAB.md) asks a different question. A resident who does well in one simulation need not do well in another. The duration, tasks, contact constraints, incoming messages and objectives all change.
+
+## What happens on a live night?
+
+The [night shift](https://zhibird.github.io/zhibirdtown/night.html#view=missions) runs ten rounds of simultaneous actions and delayed mail. One resident starts with the log. In one arm the post office delivers the enclosure. In its paired run it drops the enclosure and preserves a message cue. The players do nothing in either arm. The residents are free to react after that. The rows below cover the same six starting residents for each newspaper.
+
+| Headline | Full reach with copies | Full goal with copies | Correct votes with copies | Correct votes without copies |
+| --- | ---: | ---: | ---: | ---: |
+| Spark | 2/6 | 2/6 | 28/36 | 6/36 |
+| No verdict | 0/6 | 0/6 | 23/36 | 6/36 |
+| Mist | 6/6 | 3/6 | 29/36 | 6/36 |
+| All | 8/18 | 5/18 | 80/108 | 18/108 |
+
+Without attachments nobody else can obtain a verified copy by construction. What remained open was how many people would vote correctly on verbal claims, how quickly residents would forward, and what else they would do. There were 140 lanterns across the 18 games allowing enclosures and 139 across the other 18. Multiple copies to the same person are common. With delivery enabled there were 331 delivered enclosures and only 72 new readers in total.
+
+[Play the late night](https://zhibird.github.io/zhibirdtown/night.html#lang=en&mission=1&view=compare). With no intervention, Sol and Pip receive the log at 22:30. Both are out of energy in the last round, so they keep their earlier ballot and rest. Ada receives hers at 23:00 after voting has closed. All six finish with proof. Three are still undecided. Can you change that with one visit?
+
+See the [48 night histories](../stories/controls.csv), including six all-informed and six empty controls. The [minimum-intervention search](../scripts/rescue.cjs) tries increasing budgets, skips redundant gifts and stops at a feasible plan. Each light affects only the shared light count so the search needs a single representative lamp action. Run **node scripts/rescue.cjs --missions** for the answers.
+
+The [AI courier matches](COURIERS.md#what-the-model-couriers-did) put the same model in a different seat, playing against the daytime residents.

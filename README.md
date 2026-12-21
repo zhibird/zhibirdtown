@@ -26,6 +26,14 @@ Open a memory and follow the envelope. Across 2,592 paired changes, replacing on
 
 Click a resident or use **WASD / arrows** to fly and **E** to talk. A conversation is free. A visit advances the day. At night, **Space** plays or pauses, **← / →** step, and **1–6** inspect residents. Sound effects in the day game are off by default.
 
+## Can a ten-line courier beat the model?
+
+[Set four rules in your browser](https://zhibird.github.io/zhibirdtown/#lang=en&view=coach) or change [one Python function](examples/courier.py). Play 24 matched starts in a fraction of a second, open the letter that spoiled a run, and share a link to your strategy. Start with `python -m examples.courier`. [Rules and observations](docs/COURIERS.md) · [Watch the AI couriers](https://zhibird.github.io/zhibirdtown/#lang=en&view=couriers)
+
+When the AI player saw only the number of log holders it cleared **8/24** games. With their names it cleared **14/24**. Both players hung nine lamps. [In this pair](https://zhibird.github.io/zhibirdtown/#lang=en&view=couriers&first=e&pair=3), asking a tea shop owner to help got the last light up. Small samples, shared decisions and one fictional town limit what these scores mean.
+
+Prefer a moving target? [Four night missions](https://zhibird.github.io/zhibirdtown/night.html#lang=en&view=missions) need 0, 1, 2 and 3 interventions. One night, two residents get their evidence just before the final round and then have to rest. [Inspect the missed votes](docs/FINDINGS.md#what-happens-on-a-live-night).
+
 ## How six actors fit into a static site
 
 For the day game we enumerated what each resident could see before acting. If two worlds looked identical to that resident, we reused their decision. That turns 41,472 actor positions across all routes into **3,233 distinct local decisions**, plus 266 three-question interviews. A neighbor cannot react to a distant choice until it reaches their local view.
@@ -47,12 +55,15 @@ python -m claimtown.gallery --check
 python -m unittest discover -s tests
 node tests/game.cjs
 node scripts/measure.cjs --check
+node scripts/rescue.cjs --missions
+python -m zhibirdtown.couriers
 ~~~
 
 | Data | What to inspect |
 | --- | --- |
 | [Four original count rows](scenarios/manifest.csv) | Recompute the ferry result by hand. |
 | [All day routes](stories/routes.csv) | One row per three-visit history, final ballots and light goals. |
+| [48 AI courier games](stories/couriers.json) | Player observations, headlines, choices, short bilingual lines and outcomes. |
 | [Night controls](stories/controls.csv) | Paired runs with and without mailed copies, no player intervention. |
 | [Lab outcomes](replays/outcomes.csv) | All 147 day records, counting each shared public branch once. |
 

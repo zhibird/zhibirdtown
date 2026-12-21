@@ -26,6 +26,16 @@
 
 还有个反直觉的现象。固定另外两天和当天的收件人，只把送表改成挂灯。在 2,592 组对照里，有 [9 组反而让更多人读到了原表](docs/FINDINGS.md)。其中 8 组的收件人本来就有表。可以用 `python scripts/analyze.py` 列出每条路线。这一版的持表者都选对了，其他人都投了待定。值得比较的差异主要在于证据如何抵达。
 
+## 写一个自己的邮差
+
+在[训练场](https://zhibird.github.io/zhibirdtown/#lang=zh&view=coach)给邮差定四条规则，马上跑完 24 局。先把补灯门槛从 6 人降到 4 人，再把名单顺序反过来，看看漏掉了谁。点每一格能查那一局的原信，也能复制规则链接给朋友。
+
+会写 Python 的话，在仓库根目录运行 `python -m examples.courier`，改[示例里的一个函数](examples/courier.py)就能编写新策略。程序只用标准库，不需要模型密钥。[挑战规则](docs/COURIERS.md) · [模型邮差的逐局记录](https://zhibird.github.io/zhibirdtown/#lang=zh&view=couriers) · [只改一个动作的九个反例](https://zhibird.github.io/zhibirdtown/#lang=zh&view=findings)
+
+让模型自己当邮差，各玩 24 局。只知道持表人数时，通关 **8 局**。加上持表名单后，通关 **14 局**。两组都主动挂了 9 次灯。[点开工程师起手的第三局](https://zhibird.github.io/zhibirdtown/#lang=zh&view=couriers&first=e&pair=3)，周五帮记者挂灯和帮茶馆老板挂灯，结局差了最后一盏。这些数字来自同一个虚构小镇里的少量对局。
+
+也可以试试[四个夜市挑战](https://zhibird.github.io/zhibirdtown/night.html#lang=zh&view=missions)，最少分别需要干预 0、1、2、3 次。[最后半小时](https://zhibird.github.io/zhibirdtown/night.html#lang=zh&mission=1)里，索尔和皮普收到表后，精力耗尽被迫喝茶，艾达的信在最后一轮投票后才到。只出手一次能救回来吗？
+
 ## 哪部分由模型决定
 
 白天的角色根据各自持有的资料、经历和信箱，选择行动、对象、选票、情绪和台词。若两条路线中同一个人的可见信息完全相同，便复用同一次决定。1,728 条完整路线共有 41,472 个角色位置，最终需要生成 3,233 个不同视角的决定。另有 266 组门口访谈，每组提供三个双语问题。
