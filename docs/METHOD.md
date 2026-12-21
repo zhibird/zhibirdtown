@@ -21,7 +21,7 @@ The visual town illustrates this network. The six buildings are mailboxes. Paths
 
 The Python verifier starts with empty private inventories. It reconstructs every inbox, direct release and retained card. It rejects an unheld citation, an out-of-graph addressee, a malformed ballot, a changed pre-fork decision and a same-day relay. The case hash identifies the configuration. The run hash identifies a particular JSON document. Neither signature authenticates an author or proves that a model produced a given sentence.
 
-The generator checks JSON shape, repeated messages, available cards, permitted contacts and some numeral errors. Up to three repair calls are permitted after a bad response. A note may still invent a reason, reverse a comparison, or relay a rumor in words. Check the source card. The notes in the viewer are editorial annotations. The agent outputs remain untouched in the replay.
+The generator checks JSON shape, repeated messages, available cards, permitted contacts and some numeral errors. Up to three repair calls are permitted after a bad response. If the only valid note is a verbatim repeat, the system keeps the real note and flags the earlier day. Other structural failures stop the run. A note may still invent a reason, reverse a comparison, or relay a rumor in words. Check the source card. The notes in the viewer are editorial annotations. The agent outputs remain untouched in the replay.
 
 ## Descriptive measures
 
@@ -33,3 +33,12 @@ The generator checks JSON shape, repeated messages, available cards, permitted c
 ## Scope
 
 Six prompts running on one model are not independent human subjects. The examples describe software behavior at a small number of seeds. They should not be used to measure people, forecast a real election, or advise a consequential decision. New scenarios should use fictional people and data cleared for the intended provider. No location tracking, general shell tools, background jobs or telemetry are part of the viewer.
+
+
+## Public run receipt
+
+The four manifest rows are fictional. The interactive gallery uses GPT-6.3 Astra at low reasoning effort on the Responses API. It contains 666 distinct generated turns, requiring 689 responses including format repairs. The separate translation pass operates only on the completed English notes, never on the ballot or the agents' inputs. Output is displayed in English or Simplified Chinese. The saved JSON always contains the original English.
+
+The public gallery packs one shared branch and six five-day suffixes per replicate. The source blocks live in `replays/17.json`, `31.json` and `89.json`. Each extra suffix names its reference digest and records the number of reused turns. Its token and call counts cover only its own new requests. The hosted run used concurrent requests within a day. The post office commits in stable resident order, and no letter can enter another inbox until the next simulated day. The standard command-line provider runs serially.
+
+The original open-ended pilot is separate. It uses Qwen3.5-9B-4bit through MLX and asks whether to retire a boat. It has known examples of unsupported explanations. The pilot is preserved as an example of a policy question with no uniquely scorable answer. It is not included in the main gallery or the 666-turn total. See the [experiment plan](../scenarios/plan.md) for the change of backend and the exploratory extension.

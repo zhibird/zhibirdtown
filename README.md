@@ -1,35 +1,59 @@
 # ClaimTown
 
-**One piece of evidence. Two timelines. Six people with very different inboxes.**
+**Six AI neighbors. One weather log. Who needs to see it first?**
 
-![Six original pixel-art residents in Port Rowan, from the clock tower to the ferry dock](docs/harbor.png)
+[**Play in your browser**](https://zhibird.github.io/ClaimTown/)　·　[中文试玩](https://zhibird.github.io/ClaimTown/#lang=zh)　·　[中文介绍](README.zh-CN.md)　·　[Build a new week](docs/RUN.md)
 
-On Wednesday the harbor clerk gets a logbook. What changes if everyone gets the same copy at once? Inspect each letter, open the source it carries, and try to beat the agents at delivering it before Sunday's vote.
+[![Animated replay of the harbor clerk handing off a weather log. Two copies converge on one inbox, the letters form a loop, and the last copy reaches the skipper too late.](docs/letters.gif)](https://zhibird.github.io/ClaimTown/)
 
-[Download the standalone replay](https://github.com/zhibird/ClaimTown/raw/refs/heads/main/index.html) · [Read the method](docs/METHOD.md) · [Explore the design lineage](docs/INFLUENCES.md)
+On Wednesday, Ada gets a sealed log. On Thursday, two people forward it to the same inbox. By Saturday five people are sending it to one another, while the skipper still hasn't seen it. **Change the first reader and replay the week.**
 
-## Play locally
+The town is a small experiment in how information travels through a network of language-model agents. You can inspect every message, read its source, and take over the mail route. All 21 recorded timelines, the map and the puzzle run offline. No account, server, API key or install required to play.
 
-Download `index.html` and open it in a modern browser. The map, illustrations, mail, timeline and route puzzle work offline. No account, API key, server or build step is required.
+## Try these three scenes
 
-- **Town** opens the recorded vote. Pick a resident to inspect today's outgoing letter and morning deliveries.
-- **Compare** shows the same resident, on the same day, with the logbook released to one inbox or to all.
-- **Evidence** follows a card back to the source and through every handoff.
-- **Play** lets you re-route the mail on the same contact graph. A local solver checks the fastest possible delivery. The game never fabricates new votes.
+1. [Read the letter that arrived too late.](https://zhibird.github.io/ClaimTown/#page=town&day=7&who=b&first=c&rep=17&side=quiet) Click the attached log, then follow the handoffs.
+2. [Change who receives the first copy.](https://zhibird.github.io/ClaimTown/#page=compare&day=7&first=c&rep=17) Six possible first readers, three recorded runs. Each cell opens a real branch.
+3. [Beat the post office.](https://zhibird.github.io/ClaimTown/#page=route&first=c&rep=17) Route one letter per informed resident per day. A local breadth-first search can give you the next move.
 
-## Check the result
+## What happened?
 
-The open-ended pilot asks a policy question about retiring a ferry. The key document reached two residents by Sunday in one timeline, and all six in the other. **All six voted to run a trial in both.** Receiving evidence and changing a decision are different things.
+The headline says Spark was on time **83.6%** of the time and Mist just **33.6%**. When calm and rough water get equal weight, the historical ranking reverses. You can [check the four count rows](scenarios/manifest.csv) yourself.
 
-With Python 3.11+ you can inspect the fictional ledger and verify the saved mailboxes without installing a single dependency.
+On Sunday, how many of the six residents held a copy of the weather log? In this particular exercise, those counts also match the number who chose the correct ferry.
+
+| Wednesday release | Run 17 | Run 31 | Run 89 |
+| --- | ---: | ---: | ---: |
+| Mina · mayor | 5 | 6 | 6 |
+| Kit · reporter | 5 | 5 | 6 |
+| Ada · harbor clerk | 5 | 5 | 5 |
+| Sol · skipper | 6 | 6 | 6 |
+| Rue · engineer | 6 | 6 | 6 |
+| Pip · tea shop owner | 6 | 6 | 6 |
+| Everyone | 6 | 6 | 6 |
+
+**12 of 18** single-inbox paths reached everyone. The other six left one person out. All three public releases reached everyone on Wednesday by design. These are observations from a small, scripted setting and one model. Shared prefixes limit what these runs can tell us about real people. A job title does not cause a particular outcome.
+
+[Day-by-day CSV](replays/outcomes.csv) · [Scoring plan and amendments](scenarios/plan.md) · [Method and limitations](docs/METHOD.md)
+
+## Check it locally
+
+Download [index.html](https://github.com/zhibird/ClaimTown/raw/refs/heads/main/index.html), then double-click it. For the checks below, use a checkout with Python 3.11+ and no extra packages.
 
 ```sh
+git clone https://github.com/zhibird/ClaimTown.git
+cd ClaimTown
 python scenarios/check_ferry.py
-python -m claimtown verify scenarios/pilot.json --case scenarios/ferry.json
+python -m claimtown.gallery --check
 python -m unittest discover -s tests
-python -m claimtown build scenarios/pilot.json --out replay.html
 ```
 
-The live engine uses [Microsoft TinyTroupe](https://github.com/microsoft/TinyTroupe) with a bounded letter policy, a custom post office, episodic memory and optional [MLX LM](https://github.com/ml-explore/mlx-lm) inference. The included trace was generated locally. Each resident is fictional, all use the same model, and the text sometimes contains mistakes. Check the immutable ledger before trusting a statement.
+The optional live engine uses [Microsoft TinyTroupe](https://github.com/microsoft/TinyTroupe) with custom letter actions, agent-specific episodic memory and a post office. The main gallery contains **666 unique turns** generated by GPT-6.3 Astra. The three run numbers are labels, not provider seeds. Each run reuses its 12 pre-fork turns, then generates 30 turns for each of seven release policies. Inspect a specific pair with the export button. The original English letters stay available when reading Chinese.
 
-[Method and limits](docs/METHOD.md) · [Scoring plan](scenarios/plan.md) · [MIT license](LICENSE)
+To generate new timelines with a local model or an explicitly enabled paid API, see [the runner guide](docs/RUN.md). The earlier open-ended [policy pilot](scenarios/pilot.json) runs on a different question and model. It is preserved for comparison, not as a model benchmark.
+
+## Bring a case
+
+The most useful contribution is a **small, checkable mystery**. Give it a tempting headline, one document that changes the question, six distinct motives, and a tiny file that lets a reader check the answer. A good case can fit on one page.
+
+[Contribution guide](CONTRIBUTING.md) · [Design lineage and acknowledgments](docs/INFLUENCES.md) · [MIT](LICENSE)
