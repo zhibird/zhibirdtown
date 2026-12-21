@@ -246,3 +246,35 @@ if (story.guests) {
   }
   console.log("Verified all AI courier observations, moves and scores.");
 }
+
+{
+  const search = require("../scripts/rescue.cjs");
+  for (const [minimum, config] of Night.missions.entries()) {
+    const test = Night.edition(night, config);
+    assert.equal(Night.missionIndex(test.config), minimum);
+    const par = search(config);
+    assert.equal(par.visits, minimum);
+    const parState = test.simulate(par.plan);
+    assert.equal(parState.stamps, Night.postage - minimum);
+    assert.equal(test.measure(parState).complete, true);
+    const baseline = test.simulate(Array(10).fill("-"));
+    assert.equal(test.measure(baseline).complete, minimum === 0);
+    if (minimum === 1) {
+      assert.deepEqual(
+        baseline.people.map((p) => p.first),
+        [0, 2, 10, 9, 3, 9],
+      );
+      assert.equal(test.measure(baseline).correct, 3);
+      for (const index of [3, 5]) {
+        assert.equal(baseline.people[index].trail.at(-1).model, false);
+        assert.equal(baseline.people[index].choice, "B");
+      }
+    }
+    if (minimum === 3) {
+      assert.equal(baseline.lights, 15);
+      assert.equal(test.measure(baseline).reach, 3);
+      assert.equal(test.measure(parState).copies, 0);
+    }
+  }
+  console.log("Missions OK: 0, 1, 2 and 3 minimum interventions.");
+}

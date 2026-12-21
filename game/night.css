@@ -678,3 +678,69 @@
     font-size: 11px;
   }
 }
+
+.missiongrid {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.missioncard {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid #bfc8b7;
+  border-radius: 12px;
+  text-align: left;
+  background: #fffdf6;
+  color: var(--ink);
+}
+.missioncard:hover,
+.missioncard:focus-visible {
+  border-color: #276c64;
+  background: #f1f6e5;
+}
+.missioncard strong {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  border-radius: 38% 38% 46% 46%;
+  color: #ffdb88;
+  background: #244455;
+  font: bold 26px var(--mono);
+}
+.missioncard b {
+  font: 700 18px/1.2 var(--serif);
+}
+.missioncard small {
+  display: block;
+  color: #41574f;
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 5px;
+  font-weight: 450;
+}
+@media (max-width: 500px) {
+  .missioncard {
+    gap: 9px;
+    padding: 10px;
+  }
+  .missioncard strong {
+    width: 36px;
+    height: 40px;
+    font-size: 21px;
+  }
+  .missioncard small {
+    font-size: 13px;
+  }
+  .dock #foot .row {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .dock #foot .pale {
+    font-size: 12px;
+    padding: 7px;
+  }
+}

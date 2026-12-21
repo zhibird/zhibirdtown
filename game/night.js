@@ -8,6 +8,16 @@
   const params = new URLSearchParams(location.hash.slice(1)),
     ids = NightPort.ids,
     N = NightPort.dayLength;
+  if (/^[0-3]$/.test(params.get("mission") || "")) {
+    const m = NightPort.missions[Number(params.get("mission"))];
+    params.set("start", m.scenario);
+    params.set("who", m.source);
+    params.set("paper", m.paper);
+    params.set("copies", m.copies ? "on" : "off");
+    params.set("r", m.route || "");
+    params.delete("daypaper");
+    params.delete("level");
+  }
   const inherited = /^[a-fA-F]{3}$/.test(params.get("r") || "")
     ? params.get("r")
     : "";
@@ -233,35 +243,99 @@
   bg.height = 302;
   TownArt.paint(bg.getContext("2d"));
   const view = $("art").getContext("2d");
+  function missionTitles() {
+    return [
+      [
+        t("港口初夜", "The first night"),
+        t(
+          "艾达拿到了原表，镇报却支持 Spark。先旁观一晚，留意第一封信。",
+          "Ada has the log but the paper backs Spark. Watch the first letter and let the town work.",
+        ),
+      ],
+      [
+        t("最后半小时", "Half an hour late"),
+        t(
+          "米娜先收表。不帮忙时，六人都能拿到，但有三人来不及改票。你能只出手一次吗？",
+          "Mina starts with the log. Without help all six get it but three stay undecided. Fix that in one visit.",
+        ),
+      ],
+      [
+        t("无人寄出的信", "An unsent letter"),
+        t(
+          "头版留白。露忙着给码头挂灯，独自保管着原表。试着用两次拜访救场。",
+          "The headline is blank. Rue is busy with the lights and holds the only copy. Try to save the evening in two visits.",
+        ),
+      ],
+      [
+        t("暴雨截邮", "Rain on the mail"),
+        t(
+          "接续白天的 bBa 结局。邮局拦下所有附件，只剩三次亲自投递的机会。",
+          "Continue day route bBa. The post office drops every attachment. You have three hand deliveries left.",
+        ),
+      ],
+    ];
+  }
+  function missionsPanel() {
+    return (
+      txtShort(
+        t(
+          "选择一晚，从 18:00 重开。每个挑战都要六人持表并投对，再点八盏灯。数字是最少需要的干预次数。",
+          "Choose a new 18:00 start. Reach six readers, six correct votes and eight new lights. The number shows the minimum interventions needed.",
+        ),
+      ) +
+      '<div class="missiongrid">' +
+      missionTitles()
+        .map(([title, summary], i) =>
+          button(
+            "mission:" + i,
+            "<strong>" +
+              i +
+              "</strong><span><b>" +
+              title +
+              "</b><small>" +
+              summary +
+              "</small></span>",
+            "missioncard",
+          ),
+        )
+        .join("") +
+      "</div>" +
+      button("setup", t("自己设计开局", "Set up a custom night"), "btn")
+    );
+  }
   function greeting() {
+    const i = NightPort.missionIndex(settings);
+    const title = missionTitles()[i];
     return (
       '<div class="byline"><b>' +
       weatherLabel() +
       "</b>" +
-      t("周六", "Saturday") +
+      button("missions", t("四个挑战 ↗", "Four missions ↗"), "smallbtn") +
       "</div>" +
       "<h1>" +
-      t("末班船开之前", "Before the last boat") +
+      (title ? title[0] : t("末班船开之前", "Before the last boat")) +
       "</h1>" +
       text(
-        settings.scenario === "edition"
-          ? t(
-              "白天的头版已经送到。今晚从你留下的原表、灯笼和选票开始。",
-              "Your edition just landed. Start with the log holders, lights and votes you left behind.",
-            )
-          : settings.paper === "B"
+        title
+          ? title[1]
+          : settings.scenario === "edition"
             ? t(
-                "镇报把头版留白了。截稿之后，六人能找出船名，点亮码头吗？",
-                "The paper left a blank. Can the neighbors find the winner and light the quay?",
+                "白天的头版已经送到。今晚从你留下的原表、灯笼和选票开始。",
+                "Your edition just landed. Start with the log holders, lights and votes you left behind.",
               )
-            : t(
-                "镇报说 " +
-                  shot(settings.paper) +
-                  " 赢了。六位居民能靠自己查清这件事，再把码头点亮吗？",
-                "The paper’s pick is " +
-                  shot(settings.paper) +
-                  ". Can the neighbors check it and light the quay on their own?",
-              ),
+            : settings.paper === "B"
+              ? t(
+                  "镇报把头版留白了。截稿之后，六人能找出船名，点亮码头吗？",
+                  "The paper left a blank. Can the neighbors find the winner and light the quay?",
+                )
+              : t(
+                  "镇报说 " +
+                    shot(settings.paper) +
+                    " 赢了。六位居民能靠自己查清这件事，再把码头点亮吗？",
+                  "The paper’s pick is " +
+                    shot(settings.paper) +
+                    ". Can the neighbors check it and light the quay on their own?",
+                ),
       ) +
       '<div class="carddata">' +
       mini(t("开场条件", "Opening conditions")) +
@@ -492,13 +566,16 @@
   }
   function summary() {
     const r = game.measure(current);
+    const test = NightPort.missionIndex(settings);
+    const spent = NightPort.postage - current.stamps;
+    const best = r.complete && test >= 0 && spent === test;
     const missed = current.people
       .filter((x) => !x.has)
       .map((x) => name(ids.indexOf(x.id)));
     return (
       '<div class="byline">' +
       weatherLabel() +
-      tag(t("末班船", "Last ferry")) +
+      button("missions", t("四个挑战 ↗", "Four missions ↗"), "smallbtn") +
       "</div>" +
       "<h2>" +
       (r.complete
@@ -522,10 +599,18 @@
       row(t("投对的居民", "Correct votes"), r.correct + "/6") +
       row(t("亮灯数", "Lanterns"), r.lights + "/" + game.goal) +
       row(t("原件投递次数", "Copies delivered"), r.copies) +
+      (test >= 0
+        ? row(
+            best
+              ? t("达成最少干预", "Minimum reached")
+              : t("你的干预 / 最少需要", "Visits / Minimum"),
+            spent + " / " + test,
+          )
+        : "") +
       note(
         t(
-          "每次表决在当轮送达之前进行。刚收到的表，下一轮才会影响选择。",
-          "Voting comes before delivery. A copy that just arrived can first affect the next vote.",
+          "投票在送达之前。精力耗尽的人必须喝茶，原票保留到下次自主行动。",
+          "Voting comes before delivery. Exhausted residents must rest and keep their previous vote.",
         ),
       ) +
       button(
@@ -535,7 +620,9 @@
       ) +
       '<div class="sides">' +
       button("ledger", t("每一轮", "Events")) +
-      button("setup", t("重开", "New night")) +
+      (best && test < 3
+        ? button("mission:" + (test + 1), t("下一个挑战", "Next mission"))
+        : button("setup", t("重开", "New night"))) +
       "</div>"
     );
   }
@@ -716,6 +803,7 @@
       shot(settings.paper) +
       "</span></div>" +
       '<div class="row">' +
+      button("missions", t("挑战", "Missions"), "pale") +
       button("ledger", t("行动记录", "Activity"), "pale") +
       button("pair", t("平行对照", "Compare"), "pale") +
       button("share", t("分享与导出", "Share & export"), "pale") +
@@ -1404,6 +1492,7 @@
     display();
     const defs = {
       proof: [t("核实天气原表", "Weather log"), proof],
+      missions: [t("四个夜市挑战", "Four night missions"), missionsPanel],
       setup: [t("重设夜市开局", "Night setup"), settingsDialog],
       help: [t("怎么玩", "How to play"), rules],
       method: [t("行动策略", "How it works"), method],
@@ -1424,6 +1513,15 @@
     if (!el.open) el.showModal();
     if (op === "setup") $("source").disabled = $("scenario").value !== "single";
     el.scrollTop = 0;
+    if (op === "pair" || op === "missions") {
+      try {
+        history.replaceState(
+          null,
+          "",
+          url() + "&view=" + (op === "pair" ? "compare" : "missions"),
+        );
+      } catch {}
+    }
   }
   function reset() {
     active = false;
@@ -1466,6 +1564,11 @@
       picked = true;
     } else if (op === "overview" || op === "closing") {
       picked = false;
+    } else if (op === "mission" && /^[0-3]$/.test(arg)) {
+      const hash = "#lang=" + (zh ? "zh" : "en") + "&mission=" + arg;
+      if (location.hash === hash) location.reload();
+      else location.hash = hash;
+      return;
     } else if (op === "apply") {
       settings = {
         scenario: $("scenario").value,
@@ -1542,7 +1645,13 @@
   });
   $("body").addEventListener("submit", (e) => e.preventDefault());
   $("close").onclick = hide;
-  $("modal").addEventListener("close", wake);
+  $("modal").addEventListener("close", () => {
+    if ($("modal").open) return;
+    try {
+      history.replaceState(null, "", url());
+    } catch {}
+    wake();
+  });
   $("modal").addEventListener("click", (e) => {
     if (e.target === $("modal")) {
       const r = $("modal").getBoundingClientRect();
@@ -1583,4 +1692,6 @@
   display();
   wake();
   $("icon").href = $("logo").toDataURL("image/png");
+  if (params.get("view") === "missions") modal("missions");
+  if (params.get("view") === "compare") modal("pair");
 })();

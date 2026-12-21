@@ -1016,7 +1016,7 @@
       link(repo, "GitHub ↗") +
       button("about", t("制作与数据", "Credits & data"), "");
   }
-  function draw() {
+  function draw(initial = false) {
     document.title = t(
       "zhibirdtown · 灯节前的最后一版",
       "zhibirdtown · The Lantern Post",
@@ -1036,7 +1036,8 @@
     try {
       history.replaceState(null, "", url());
     } catch {}
-    if (route)
+    // A shared example in another tab must not replace a player's saved route.
+    if (route && !initial)
       remember({
         last: { r: route, at: mode, paper: headline, level: difficulty },
       });
@@ -2505,6 +2506,25 @@
     modalName = "";
     cardURL = "";
   }
+  function syncPanel(which = "") {
+    const hash = new URLSearchParams(url().slice(1));
+    if (which === "coach") {
+      hash.set("view", "coach");
+      hash.set("rule", rule);
+    } else if (which === "guests") {
+      hash.set("view", "couriers");
+      hash.set("first", opener);
+      hash.set("pair", String(sampleRound));
+    } else if (which === "findings") {
+      hash.set("view", "findings");
+    } else if (which === "fork" && mode === "done") {
+      hash.set("flip", String(comparedAt));
+      hash.set("to", alternative[comparedAt]);
+    }
+    try {
+      history.replaceState(null, "", "#" + hash.toString());
+    } catch {}
+  }
   function modal(which, arg = "") {
     let definitions = {
       choose: [t("今天拜访谁？", "Choose a neighbor"), choose],
@@ -2559,6 +2579,7 @@
     drawFaces();
     if (!panel.open) panel.showModal();
     panel.scrollTop = scroll;
+    syncPanel(which);
   }
   function download(src, suffix) {
     const a = document.createElement("a");
@@ -3050,9 +3071,11 @@
   reduce.addEventListener?.("change", () => awaken());
   $("close").addEventListener("click", hide);
   $("modal").addEventListener("close", () => {
+    if ($("modal").open) return;
     active.clear();
     modalName = "";
     cardURL = "";
+    syncPanel();
     awaken();
   });
   $("modal").addEventListener("click", (e) => {
@@ -3067,7 +3090,7 @@
         hide();
     }
   });
-  draw();
+  draw(true);
   $("icon").href = $("logo").toDataURL("image/png");
   if (P.get("view") === "findings") modal("findings");
   if (P.get("view") === "couriers" && data.guests) modal("guests");
@@ -3076,7 +3099,11 @@
   if (mode === "done" && ["0", "1", "2"].includes(matched)) {
     comparedAt = Number(matched);
     const earlier = route[comparedAt];
-    const later = log(earlier) ? earlier.toUpperCase() : earlier.toLowerCase();
+    const later = Harbor.symbols.includes(P.get("to"))
+      ? P.get("to")
+      : log(earlier)
+        ? earlier.toUpperCase()
+        : earlier.toLowerCase();
     alternative =
       route.slice(0, comparedAt) + later + route.slice(comparedAt + 1);
     modal("fork");

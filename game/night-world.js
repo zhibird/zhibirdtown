@@ -10,6 +10,29 @@ const NightPort = (() => {
       if (!b) throw Error(s);
     };
   const fresh = () => [0, 0, 0, 0, 0, 0];
+  // The index is the fewest interventions needed. See scripts/rescue.cjs.
+  const missions = [
+    { scenario: "single", source: "c", paper: "A", copies: true },
+    { scenario: "single", source: "a", paper: "C", copies: true },
+    { scenario: "single", source: "e", paper: "B", copies: true },
+    {
+      scenario: "edition",
+      source: "c",
+      route: "bBa",
+      paper: "C",
+      copies: false,
+    },
+  ];
+  const missionIndex = (cfg) =>
+    missions.findIndex(
+      (m) =>
+        m.scenario === cfg.scenario &&
+        m.paper === cfg.paper &&
+        m.copies === cfg.copies &&
+        (m.scenario === "single"
+          ? m.source === cfg.source
+          : m.route === cfg.route),
+    );
   function edition(data, settings = {}) {
     const { policies, actors, starts } = data;
     let paper = ["A", "B", "C"].includes(settings.paper) ? settings.paper : "A";
@@ -283,6 +306,6 @@ const NightPort = (() => {
     }
     return { start, step, simulate, measure, goal, config };
   }
-  return { edition, dayLength, ids, postage, cap };
+  return { edition, dayLength, ids, postage, cap, missions, missionIndex };
 })();
 if (typeof module !== "undefined") module.exports = NightPort;

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -248,10 +249,21 @@ def report(book, data):
                 winning=sum(p["result"]["win"] for p in runs),
                 distinct=len({p["route"] for p in runs}),
                 informed=sum(p["result"]["informed"] == 6 for p in runs),
+                correct_six=sum(p["result"]["correct"] == 6 for p in runs),
+                four_lamps=sum(p["result"]["lights"] >= 4 for p in runs),
+                lamp_visits=sum(c.isupper() for p in runs for c in p["route"]),
                 lamps=sum(p["result"]["lights"] for p in runs),
                 right_headlines=sum(p["result"]["headline"] == "C" for p in runs),
             ),
         )
+    pairs = [
+        {r["arm"]: r for r in data["plays"][i : i + 2]} for i in range(0, len(data["plays"]), 2)
+    ]
+    print(
+        "Paired wins (counts, names):",
+        Counter(tuple(match[arm]["result"]["win"] for arm in ARMS) for match in pairs),
+    )
+    print("Same route:", sum(m["counts"]["route"] == m["names"]["route"] for m in pairs))
     eligible = [r for r in book["results"] if r[0].islower()]
     print(
         "Uniform log-first histories with correct headline:",

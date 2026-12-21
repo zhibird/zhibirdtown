@@ -27,6 +27,13 @@ function search(config = {}, budget = 3) {
   const game = Night.edition(data, config);
   let checks = 0;
   function prospect(state, remaining) {
+    // An intercepted copy cannot inform anyone. Even perfect play can
+    // add at most one log holder per remaining intervention in this arm.
+    if (
+      !game.config.copies &&
+      state.people.filter((p) => !p.has).length > remaining
+    )
+      return null;
     if (state.tick === Night.dayLength) {
       checks++;
       const m = game.measure(state);
@@ -49,7 +56,22 @@ function search(config = {}, budget = 3) {
   }
   return { visits: null, checks };
 }
-if (require.main === module) {
+if (require.main === module && process.argv[2] === "--missions") {
+  Night.missions.forEach((config, i) => {
+    const r = search(config);
+    if (r.visits !== i) throw Error("Unexpected minimum for mission " + i);
+    console.log(
+      "Night",
+      i,
+      "minimum visits",
+      r.visits,
+      "plan",
+      r.plan.join("."),
+      "first full reach",
+      r.final.firstAll,
+    );
+  });
+} else if (require.main === module) {
   const query = process.argv[2] || "c";
   if (!Night.ids.includes(query))
     throw Error("Expected one initial reader a..f");

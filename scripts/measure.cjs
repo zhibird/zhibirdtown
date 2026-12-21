@@ -91,6 +91,19 @@ if (process.argv.includes("--check")) {
     ["words only", 1],
   ]) {
     const finals = examples.map((p) => p[index]);
+    for (const [j, headline] of ["A", "B", "C"].entries()) {
+      const arm = finals.filter((_, k) => k % 3 === j);
+      console.log(
+        flag,
+        headline,
+        "reach",
+        arm.filter((x) => x.reach === 6).length,
+        "complete",
+        arm.filter((x) => x.complete).length,
+        "correct",
+        arm.reduce((v, x) => v + x.correct, 0),
+      );
+    }
     console.log(
       flag,
       "single-inbox games",
@@ -103,6 +116,10 @@ if (process.argv.includes("--check")) {
       6 * finals.length,
       "total lights",
       finals.reduce((n, x) => n + x.lights, 0),
+      "copies delivered",
+      finals.reduce((n, x) => n + x.copies, 0),
+      "new readers",
+      finals.reduce((n, x) => n + x.reach - 1, 0),
     );
   }
 } else process.stdout.write(out);
