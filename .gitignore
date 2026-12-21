@@ -17,3 +17,5 @@ models/
 config.ini
 coverage.xml
 .coverage
+*.partial/
+.cache-game/
