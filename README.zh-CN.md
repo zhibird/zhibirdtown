@@ -2,6 +2,8 @@
 
 **[看开发者演示](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=song)**　·　[49 秒竖屏](https://zhibird.github.io/zhibirdtown/docs/song.mp4)　·　[87 秒横屏](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4)　·　[自己开局](docs/LIVE.md)　·　[English](README.md)
 
+六个人在港口过到了第十五天。这局没人给他们递纸条。[看这 506 轮里发生了什么](docs/FIFTEEN-DAYS.md)。
+
 “索尔，你听听，我爸是这么拐的吗？”
 
 半小时前，老船长还在码头，靠着栏杆学基特的父亲唱歌。等基特试着哼了一遍，船长已经去茶馆喝粥了。
@@ -20,8 +22,10 @@
 
 | 片段 | 看点 |
 | --- | --- |
+| [这句谢谢，谁听到了？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=again&beat=10&panel=trace) | 第十五天，露总算坐下来听了歌。点「这一轮」看看基特还在不在报社。 |
+| [谁丢了风筝？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=490&who=d&panel=props&item=kite) | 潮水冲来一只风筝。第十五天早上，米娜和皮普同时来问船长。 |
 | [这次可以录吗？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=tape&beat=2&panel=trace) | 这回基特先问了船长。第十天下午六点，两个人终于在报社碰上。 |
-| [谁输了谁洗碗](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=dishes) | 猜拳输了学猫叫，后来改成发牌。再过几天，连茶馆老板都说输了洗碗。 |
+| [输了洗碗，还是摆鞋？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=dishes) | 露第一晚就拿洗碗打赌。后来他们又赌了鞋、茶和一颗糖。 |
 | [码头的约定](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pier&beat=8&panel=trace) | 点「这一轮」。基特听到了船长唱的那句，船长听见他的回话了吗？ |
 | [闭眼算弃牌吗？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=cards&beat=2) | 皮普打牌打困了。艾达和露在同一轮给出了几乎一样的答案。 |
 | [两个人走岔了](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=crossing&beat=2) | 艾达带着放大镜去修理铺，露带着放映机去档案馆。 |
@@ -33,7 +37,7 @@
 
 **自己剪一段**　打开[两句话的版本](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&mix=first.23d.24b&beat=1)，点播放器下面的「剪一段」。搜「九点」或输入 `#24`，再挑几句话。点「分享」就能发给朋友。点「视频」可以做一条中英字幕的竖屏短片，也可以只保存字幕和片单。
 
-演示免费回看。点「看整局」可以逐轮走，点「对局记录」可以下载完整存档。前四份存档用 OpenAI API 跑出 231 轮、1,386 次决定，共用的开局只算一次。从第一局第三晚的存档又接着跑了两次，一次用 OpenAI API 的 GPT-6.1 Terra，一次用 Mac 上的 Qwen。两次都没给居民写信。[对照第四天早上八点的码头](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=93&who=d&panel=compare)。
+演示免费回看。点「看整局」可以逐轮走，点「对局记录」可以下载完整存档。最早的四份 API 存档共 231 轮，沿用第一局继续跑了 416 轮。共用开头只算一次，合计 647 轮、3,882 个 API 决定。Mac 上的 Qwen 也从第一局第三晚接着演了一遍。[对照第四天早上八点的码头](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=93&who=d&panel=compare)。
 
 ## 把对局拿来用
 

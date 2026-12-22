@@ -6,7 +6,9 @@
 
 在「这一轮」里，点索尔九点发来的消息，可以回到他哼歌的时候。点「同一刻」，可以换到别的存档，时间和人物都会保留。
 
-## 四份 API 实录
+[从第一天看到第十五天](FIFTEEN-DAYS.md)。这份记录有 506 轮。点[最后那一幕](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=506&who=b&view=day)能看到六个人最后一次各自选了什么。
+
+## 最早的四份 API 实录
 
 | 存档 | 新跑的轮次 | 人做了什么 |
 | --- | --- | --- |
@@ -86,7 +88,7 @@ python3 examples/replay_report.py town.jsonl
 
 [Watch the demo](https://zhibird.github.io/zhibirdtown/demo.html#lang=en) · [49-second portrait cut](https://zhibird.github.io/zhibirdtown/docs/song.mp4) · [87-second film](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [Live setup](LIVE.md#run-after-hours)
 
-Open [turn 24](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=first&turn=24&who=b). Sol was with Kit when Kit chose to sing. By the time he sang, Sol was at the tea shop. Click the previous message to see what Kit had heard. **Compare** switches recordings while keeping the time and resident fixed. **Full run** restores the turns between the selected lines.
+[Follow all fifteen days](FIFTEEN-DAYS.md#fifteen-days-at-the-harbor). Open [turn 24](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=first&turn=24&who=b). Sol was with Kit when Kit chose to sing. By the time he sang, Sol was at the tea shop. Click the previous message to see what Kit had heard. **Compare** switches recordings while keeping the time and resident fixed. **Full run** restores the turns between the selected lines.
 
 [Day view](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=99&who=d&view=day) follows six people across a day. Each square is one resident at the end of one turn. Matching colors mean the same site. The menus jump to speech without listeners, turns when all six were together, successful prop actions and actual screenings. Consecutive turns count separately. Letters are private notes between residents. Use the date arrows, or choose a new time. [Watch the two trips at noon](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=317&who=b&view=day), then try [six that evening](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=329&who=d&view=day).
 

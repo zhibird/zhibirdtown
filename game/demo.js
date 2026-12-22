@@ -1130,7 +1130,7 @@ function mountDemo() {
     const events = lib.trail(s.run, s.turn, item);
     const result = missing.length
       ? t(
-          name(w) + "想放电影，还缺" + what(missing) + "。",
+          name(w) + "要是现在放电影，还缺" + what(missing) + "。",
           name(w) + " still needs " + what(missing) + " to show the film.",
         )
       : t(
@@ -1147,9 +1147,9 @@ function mountDemo() {
       '<div class="props"><div class="gears">' +
       chips +
       '</div><div class="analysis">' +
-      '<p class="receipt">' +
-      esc(result) +
-      "</p>" +
+      (gear.includes(item)
+        ? '<p class="receipt">' + esc(result) + "</p>"
+        : "") +
       chooser +
       card +
       (note ? "<p>" + esc(note) + "</p>" : "") +
@@ -1395,6 +1395,12 @@ function mountDemo() {
       btn(
         "collection",
         icon("download") + t("全部对局 · JSONL", "All turns · JSONL"),
+      ) +
+      link(
+        repo +
+          "/blob/main/docs/FIFTEEN-DAYS.md" +
+          (s.zh ? "" : "#fifteen-days-at-the-harbor"),
+        t("第十五天的故事 ↗", "Through day 15 ↗"),
       ) +
       link("docs/song.mp4", t("49 秒竖屏 ↗", "49s portrait film ↗")) +
       link("docs/harbor.mp4", t("87 秒横屏 ↗", "87s film ↗")) +
@@ -2070,8 +2076,8 @@ function mountDemo() {
     const api = apiOption
       ? "<h3>OpenAI API</h3><p>" +
         t(
-          "用自己的密钥和 API 额度。先在本机设好 OPENAI_API_KEY。示例预算是 3 美元。",
-          "Set OPENAI_API_KEY locally. This uses your API credits. The example sets a $3 budget.",
+          "先核对付款设置和余额，再在本机设好 OPENAI_API_KEY。示例中的 3 美元是这份存档的本机预算，程序看不到账号余额。",
+          "Check payment settings and credits before setting OPENAI_API_KEY locally. The $3 estimate applies to this save. The game cannot see your account balance.",
         ) +
         "</p><code>" +
         esc(apiCmd) +

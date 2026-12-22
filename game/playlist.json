@@ -22,6 +22,34 @@
     ]
   },
   {
+    "slug": "again",
+    "run": "morning",
+    "name": ["「挺好听的」说给了谁？", "Who heard Rue’s thank-you?"],
+    "blurb": [
+      "露到报社听歌。基特问她好不好听，没等到回答就走了。下午，露又回来了。",
+      "Rue goes to the press to hear the song. Kit asks what she thinks, then leaves before her answer. By late afternoon she’s back."
+    ],
+    "pair": "eb",
+    "beats": [
+      [487, "e"],
+      [488, "b"],
+      [490, "b"],
+      [491, "e"],
+      [492, "b"],
+      [493, "e"],
+      [494, "b"],
+      [495, "b"],
+      [495, "e"],
+      [496, "e"],
+      [500, "b"],
+      [501, "e"],
+      [502, "b"],
+      [505, "e"],
+      [506, "e"],
+      [506, "b"]
+    ]
+  },
+  {
     "slug": "kitchen",
     "run": "morning",
     "name": ["谁来扶着壶？", "Can somebody hold the kettle?"],
@@ -61,6 +89,30 @@
       [86, "e"],
       [87, "e"],
       [88, "a"]
+    ]
+  },
+  {
+    "slug": "kite",
+    "run": "morning",
+    "name": ["谁丢了风筝？", "Who lost the kite?"],
+    "blurb": [
+      "第二天潮水冲来一只风筝。第十五天一早，米娜和皮普又问了同一个问题。点「道具」找找那只风筝。",
+      "A kite washes up on day two. Thirteen mornings later Mina and Pip ask the same question. Open Props to follow the kite."
+    ],
+    "pair": "da",
+    "beats": [
+      [19, "d"],
+      [57, "d"],
+      [84, "d"],
+      [95, "a"],
+      [96, "d"],
+      [476, "c"],
+      [487, "a"],
+      [487, "f"],
+      [488, "d"],
+      [489, "c"],
+      [490, "d"],
+      [502, "d"]
     ]
   },
   {
@@ -129,23 +181,29 @@
   {
     "slug": "dishes",
     "run": "morning",
-    "name": ["谁输了谁洗碗", "Loser does the dishes"],
+    "name": ["输了洗碗，还是摆鞋？", "Dishes or shoes?"],
     "blurb": [
-      "艾达提议，猜拳输了学猫叫。隔天再玩，输的人改成先发牌。到了第十晚，连茶馆老板都认下了洗碗这条。",
-      "Ada wants the loser to meow. Next day the loser has to deal. By the tenth evening even the tea shop owner has agreed to do the dishes if he loses."
+      "第一晚，露说输的人洗碗。几小时后，又改成给皮普摆鞋。后来他们赌过茶、糖和学猫叫。到了第八天，露又问了那句「敢不敢？」",
+      "Rue starts with the dishes, then suggests lining up Pip’s shoes. Tea, candy and a meow follow. On day eight an old wager returns."
     ],
     "pair": "ef",
     "beats": [
+      [4, "e"],
+      [13, "e"],
+      [14, "a"],
+      [15, "e"],
+      [18, "a"],
+      [43, "e"],
+      [44, "a"],
+      [44, "f"],
+      [78, "e"],
+      [79, "a"],
       [161, "c"],
-      [162, "c"],
       [181, "e"],
-      [182, "a"],
-      [183, "c"],
-      [184, "a"],
       [205, "e"],
       [206, "f"],
-      [261, "e"],
-      [296, "a"],
+      [257, "e"],
+      [258, "a"],
       [332, "e"],
       [333, "a"],
       [335, "e"],
@@ -158,7 +216,7 @@
     "name": ["这次可以录吗？", "May I record it this time?"],
     "blurb": [
       "第六天，基特说好只听不录。第九天，他又问了一次。船长答应了。到了第十天，基特带着录音机，两个人好几次走岔了。",
-      "Kit listened without recording on day six. Three days later he asks again. Sol says yes. Watch their trips between the pier and the press."
+      "Kit listens without recording on day six. Three days later he asks again and Sol says yes. The next day they keep missing each other."
     ],
     "pair": "bd",
     "beats": [

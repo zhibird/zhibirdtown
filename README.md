@@ -2,6 +2,8 @@
 
 **[Watch the developer demo](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=song)** · [49-second portrait film](https://zhibird.github.io/zhibirdtown/docs/song.mp4) · [87-second film](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [Run a live town](docs/LIVE.md#run-after-hours) · [中文](README.zh-CN.md)
 
+Six neighbors, 506 turns, no visitor notes. [Follow the town through day fifteen](docs/FIFTEEN-DAYS.md#fifteen-days-at-the-harbor).
+
 “Sol, listen. Is that how Dad took the note up?”
 
 Half an hour ago, Sol was leaning on the pier railing, singing the way Kit’s father used to. By the time Kit tried it himself, Sol had gone to the tea shop for breakfast.
@@ -20,8 +22,10 @@ Six AI residents read their own mail, remember promises and decide where to go n
 
 | Watch | Look for |
 | --- | --- |
+| [Who heard Rue’s thank-you?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=again&beat=10&panel=trace) | On day fifteen Kit plays a song for Rue. Where is he when she tells him what she thinks? |
+| [Who lost the kite?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=490&who=d&panel=props&item=kite) | A kite washes up by the pier. Follow it from the second morning to the fifteenth. |
 | [May I record it this time?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=tape&beat=2&panel=trace) | Sol agrees to sing. It takes a few trips to get both of them to the press together. |
-| [Loser does the dishes](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=dishes) | The penalty for losing starts with a meow. Who changed the rules? |
+| [Dishes or shoes?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=dishes) | Rue starts with a wager about washing the dishes. Why do Pip’s shoes get involved? |
 | [Nine at the pier](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pier&beat=8&panel=trace) | Open **Turn**. What did Kit hear? Who heard him sing back? |
 | [Does closing my eyes count?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=cards&beat=2) | Two neighbors make the same joke before either hears the other. |
 | [A missed connection](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=crossing&beat=2) | Follow Rue to the archive while Ada heads the other way. |
@@ -33,7 +37,7 @@ Six AI residents read their own mail, remember promises and decide where to go n
 
 **Cut a scene.** Start with [these two lines](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&mix=first.23d.24b&beat=1). Click **Make a clip**, search for “pier” or `#24` and pick another line. Share the link, export a captioned vertical **Video**, or download the subtitles and cut list.
 
-Choose **Full run** to see the turns between cuts. **Recordings** has the full saves. The original four API recordings share 231 distinct turns and 1,386 decisions. The visitor-free run continues in two directions. GPT-6.1 Terra runs through the OpenAI API. Qwen runs locally on a Mac. [Compare Sol at eight on day four](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=93&who=d&panel=compare).
+Choose **Full run** to see the turns between cuts. **Recordings** has the full saves. The original four API recordings share 231 distinct turns. Another 416 follow the visitor-free run with GPT-6.1 Terra. That makes 647 unique turns and 3,882 API decisions. A separate continuation runs locally with Qwen on a Mac. [Compare Sol at eight on day four](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=93&who=d&panel=compare).
 
 ### Work with the recordings
 

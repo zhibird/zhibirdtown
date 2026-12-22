@@ -13,9 +13,10 @@ import zipfile
 from copy import deepcopy
 
 from claimtown.protocol import digest, load
+from examples.replay_report import report
 from zhibirdtown import demo
 from zhibirdtown.harbor import IDS, settle, start
-from zhibirdtown.live_page import ROOT
+from zhibirdtown.live_page import ROOT, view
 
 
 class Demo(unittest.TestCase):
@@ -129,6 +130,46 @@ class Demo(unittest.TestCase):
             demo.inspect("movie", 67, "c")["screenings"][0]["audience"], ["b", "c"]
         )
 
+    def test_public_report(self):
+        stream = "".join(json.dumps(r) + "\n" for r in demo.rows(self.bundle))
+        records = report(io.StringIO(stream), words=["风筝", "水壶"])
+        live = records["first"] + records["morning"]
+        self.assertEqual(
+            [
+                live[k]
+                for k in (
+                    "turns",
+                    "decisions",
+                    "spoken",
+                    "unheard",
+                    "letters",
+                    "together",
+                    "notes",
+                )
+            ],
+            [506, 3036, 2032, 259, 595, 6, 0],
+        )
+        self.assertEqual([records["morning"]["say/" + k] for k in ("风筝", "水壶")], [158, 174])
+        two = report(io.StringIO(stream), days=(4, 5), words=["胶片"])
+        totals = (
+            "decisions",
+            "spoken",
+            "unheard",
+            "letters",
+            "board",
+            "together",
+            "tried",
+            "screened",
+            "say/胶片",
+        )
+        self.assertEqual(
+            [two["local"][k] for k in totals], [432, 113, 33, 227, 37, 0, 32, 0, 124]
+        )
+        self.assertEqual([two["morning"][k] for k in totals], [432, 292, 46, 57, 0, 3, 0, 0, 9])
+        self.assertEqual(
+            sum(stats["decisions"] for run, stats in records.items() if run != "local"), 3882
+        )
+
     def test_two_sides_of_the_pier(self):
         morning = demo.load_run("morning")
         self.assertEqual(morning["turns"][:90], demo.load_run("first")["turns"])
@@ -190,9 +231,12 @@ class Demo(unittest.TestCase):
             record = observed["saved"][k]
             self.assertEqual(digest(record), m["digest"])
             before = start()
+            projected = demo.frame_list(record)
+            self.assertEqual(projected[0], view(before, None))
             for n, line in enumerate(record["turns"], 1):
                 after, events = settle(before, line["choices"], line["visitor"])
                 self.assertEqual(events, line["events"])
+                self.assertEqual(projected[n], view(after, line), (k, n))
                 source = demo.source_at(k, n, self.takes)
                 for i in IDS:
                     target = demo.describe(k, n, i, source, self.takes, before, line, after)

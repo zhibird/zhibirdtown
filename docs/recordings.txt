@@ -4,6 +4,8 @@ zhibirdtown · Developer recordings
 先打开 https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=song
 第六天早上八点，基特听到了吗？
   python3 replay_report.py turns.jsonl
+对照第四、五天，数一数有几句台词提到了胶片。
+  python3 replay_report.py turns.jsonl --days 4 5 --word 胶片
 回放和分析都不用 API 密钥。命令只依赖 Python 3.11 或更新版本的标准库。
 
 saves/          一局一份完整 JSON，包含沿用的开局。
@@ -30,6 +32,8 @@ The first and final days may be shorter. All together counts turns with all
 six at one site. Letters count private notes between residents. Prop changes
 count successful pickups, handoffs, drops and fittings. Screenings require
 a successful show action. Unheard counts speech with no one else present.
+Use --days 4 5 for a matched two-day window. Each --word argument counts
+lines containing the given text in the original say field, once per line.
 Each subtitle file matches the original speed of its scene in playlist.json.
 
 GPT-6.3 Astra generated the original four runs. Two different models continue

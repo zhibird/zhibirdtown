@@ -147,6 +147,18 @@ assert.deepEqual(l.locate(l.runs.morning[329], "tape"), {
   site: "b",
   installed: false,
 });
+assert.equal(l.runs.morning.length, 507);
+assert.equal(l.runs.morning.at(-1).day, 15);
+assert.equal(l.runs.morning.at(-1).time, "16:30");
+assert.deepEqual(l.inspect("morning", 494, "b").audience, ["e"]);
+assert.deepEqual(l.inspect("morning", 496, "e").audience, []);
+assert.deepEqual(l.inspect("morning", 506, "e").audience, ["b"]);
+assert.deepEqual(l.inspect("morning", 506, "b").audience, ["e"]);
+assert.deepEqual(l.locate(l.runs.morning[506], "kite"), {
+  who: null,
+  site: "d",
+  installed: false,
+});
 assert.deepEqual(l.alternates(18), ["first"]);
 assert.deepEqual(l.alternates(19), ["first", "note"]);
 assert.deepEqual(l.alternates(30), ["first", "note", "lamp"]);

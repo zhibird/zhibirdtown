@@ -11,7 +11,6 @@ from claimtown.protocol import digest, load, require
 
 from .harbor import CAST, IDS, ITEMS, VERSION, settle, start, visible
 from .live_page import ENCORE, FORKS, GAME, MAX_TURNS, NOTE, ROOT, recording, view
-from .session import replay
 
 TAKES = ROOT / "stories" / "takes.json"
 PLAYLIST = GAME / "playlist.json"
@@ -100,13 +99,26 @@ def load_run(key):
     return prepare(key, load(TAKES))[0]
 
 
-def frame_list(r):
-    world = start(r["scenario"])
-    scenes = [view(world, None)]
-    for turn in r["turns"]:
-        world, events = settle(world, turn["choices"], turn["visitor"])
+def playback(turns, scenario):
+    """Project settled turns for display only. A live fork always uses session.replay."""
+    before = start(scenario)
+    for turn in turns:
+        after, events = settle(before, turn["choices"], turn["visitor"])
         require(turn["events"] == events, "changed world event")
-        scenes.append(view(world, turn))
+        yield before, turn, after
+        # Already recorded choices do not read the model's memory. Stop copying
+        # append-only logs into every new frame. Mail, bags, ties and all other
+        # state persist. Tests compare every frame against a full live replay.
+        for person in after["people"].values():
+            person["history"].clear()
+            person["journal"].clear()
+            person.pop("heard", None)
+        before = after
+
+
+def frame_list(r):
+    scenes = [view(start(r["scenario"]), None)]
+    scenes.extend(view(world, turn) for _, turn, world in playback(r["turns"], r["scenario"]))
     return scenes
 
 
@@ -122,10 +134,10 @@ def inspect(key, n, who):
     r, _ = prepare(key, takes)
     require(1 <= n <= len(r["turns"]) and who in tuple(IDS), "invalid turn or resident")
     source = source_at(key, n, takes)
-    line = r["turns"][n - 1]
-    before = replay({**r, "turns": r["turns"][: n - 1]})
-    after, _ = settle(before, line["choices"], line["visitor"])
-    return describe(key, n, who, source, takes, before, line, after)
+    for before, line, after in playback(r["turns"], r["scenario"]):
+        if after["tick"] == n:
+            return describe(key, n, who, source, takes, before, line, after)
+    raise ValueError("missing turn")
 
 
 def describe(key, n, who, source, takes, before, line, after):
