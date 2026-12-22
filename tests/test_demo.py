@@ -17,6 +17,7 @@ from examples.replay_report import report
 from zhibirdtown import demo
 from zhibirdtown.harbor import IDS, settle, start
 from zhibirdtown.live_page import ROOT, view
+from zhibirdtown.session import restore_turn
 
 
 class Demo(unittest.TestCase):
@@ -166,6 +167,13 @@ class Demo(unittest.TestCase):
             [two["local"][k] for k in totals], [432, 113, 33, 227, 37, 0, 32, 0, 124]
         )
         self.assertEqual([two["morning"][k] for k in totals], [432, 292, 46, 57, 0, 3, 0, 0, 9])
+        five = report(io.StringIO(stream), days=(4, 8), words=["胶片"])
+        self.assertEqual(
+            [five["local"][k] for k in totals], [1080, 295, 97, 580, 88, 0, 68, 3, 322]
+        )
+        self.assertEqual(
+            [five["morning"][k] for k in totals], [1080, 738, 110, 181, 0, 4, 0, 0, 26]
+        )
         self.assertEqual(
             sum(stats["decisions"] for run, stats in records.items() if run != "local"), 3882
         )
@@ -231,11 +239,16 @@ class Demo(unittest.TestCase):
             record = observed["saved"][k]
             self.assertEqual(digest(record), m["digest"])
             before = start()
+            restored = start()
             projected = demo.frame_list(record)
             self.assertEqual(projected[0], view(before, None))
             for n, line in enumerate(record["turns"], 1):
                 after, events = settle(before, line["choices"], line["visitor"])
                 self.assertEqual(events, line["events"])
+                # Compare every diary entry, message, prop, audience and tie,
+                # including state that is never shown in the public player.
+                restored = restore_turn(restored, line)
+                self.assertEqual(restored, after, (k, n))
                 self.assertEqual(projected[n], view(after, line), (k, n))
                 source = demo.source_at(k, n, self.takes)
                 for i in IDS:

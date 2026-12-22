@@ -9,8 +9,9 @@ from collections import Counter
 
 from claimtown.protocol import digest, load, require
 
-from .harbor import CAST, IDS, ITEMS, VERSION, settle, start, visible
+from .harbor import CAST, IDS, ITEMS, VERSION, start, visible
 from .live_page import ENCORE, FORKS, GAME, MAX_TURNS, NOTE, ROOT, recording, view
+from .session import restore_turn
 
 TAKES = ROOT / "stories" / "takes.json"
 PLAYLIST = GAME / "playlist.json"
@@ -103,16 +104,8 @@ def playback(turns, scenario):
     """Project settled turns for display only. A live fork always uses session.replay."""
     before = start(scenario)
     for turn in turns:
-        after, events = settle(before, turn["choices"], turn["visitor"])
-        require(turn["events"] == events, "changed world event")
+        after = restore_turn(before, turn)
         yield before, turn, after
-        # Already recorded choices do not read the model's memory. Stop copying
-        # append-only logs into every new frame. Mail, bags, ties and all other
-        # state persist. Tests compare every frame against a full live replay.
-        for person in after["people"].values():
-            person["history"].clear()
-            person["journal"].clear()
-            person.pop("heard", None)
         before = after
 
 

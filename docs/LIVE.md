@@ -87,6 +87,12 @@ python -m zhibirdtown.local --mlx models/qwen --out runs/morning.json --resume -
 
 打开页面时用的是已存好的记录。第一次点「走一轮」才会加载模型。六个人各看自己的信箱，模型一次处理多份请求。某个人的动作格式有误时，只重试那个人。等所有人选好，游戏一起结算。硬件和回复长度会影响速度，一轮有时要等几分钟。
 
+想接着[第十五天的最后一句](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=506&who=b)玩？下面这条命令会保留前 506 轮。下午四点半，基特在报社问露，要不要再听一遍。按「走一轮」，下午五点起由你的 Mac 接着演。关掉再回来，把 `--scene morning --after 506` 换成 `--resume`。
+
+~~~sh
+python -m zhibirdtown.local --mlx models/qwen --scene morning --after 506 --out runs/day15.json --open
+~~~
+
 新开一局就换一个文件名。每份存档最多 800 轮，包含沿用的开局。保留存档和同名的 `.partial` 文件夹，方便中断后继续。这个入口只加载本机权重，不会自动切换到付费 API。
 
 ## 三局和一场加映
@@ -137,5 +143,7 @@ Run `python3 -m zhibirdtown.live_page --check` to verify each transfer and rebui
 See the [installation commands](#在-mac-上接着玩) above for Python 3.12, Apple silicon and the pinned MLX model. The initial download takes about 6 GB. If the weights are already on disk, supply their directory with `--mlx`.
 
 Use `python -m zhibirdtown.local --mlx models/qwen --scene first --after 90 --turns 3 --out runs/morning.json` to watch without sending notes. For interactive play, add `--resume --open` to a command with the same `--mlx` and `--out` only. The local player loads the model at the first new turn. It can take minutes for the six moves to arrive. It reads no API key and has no hosted fallback.
+
+To pick up after [Kit’s last question to Rue](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=506&who=b), run `python -m zhibirdtown.local --mlx models/qwen --scene morning --after 506 --out runs/day15.json --open`. The player opens at 16:30 on day fifteen. Select **One turn** to generate the 17:00 choices on your Mac. Next time, replace `--scene morning --after 506` with `--resume`.
 
 Each save holds up to 800 turns including the borrowed opening. The runner batches separate observations, resubmits only invalid moves and keeps successful decisions next to the save for recovery. Up to twelve attempts are allowed per resident. The [recorded Mac continuation](DEMO.md#using-the-recordings) adopted this adapter after its first new turn. Replaying a saved turn gives the original choices. Generating it again can produce different words and actions.

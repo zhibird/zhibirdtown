@@ -7,7 +7,8 @@ from pathlib import Path
 
 from claimtown.protocol import load, require
 
-from .harbor import CAST, IDS, ITEMS, SEEDS, VERSION, clock, settle, start
+from .harbor import CAST, IDS, ITEMS, SEEDS, VERSION, clock, start
+from .session import restore_turn
 
 ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "game"
@@ -72,14 +73,12 @@ def frames(record, *, public=False, example="first"):
     game = start(record["scenario"])
     out = [view(game, None)]
     for line in record["turns"]:
-        require(line["tick"] == game["tick"], "skipped turn")
         if public:
             expected = NOTE if example != "first" and line["tick"] == 18 else None
             if example == "movie" and line["tick"] == 63:
                 expected = ENCORE
             require(line["visitor"] == expected, "private session")
-        game, ev = settle(game, line["choices"], line["visitor"])
-        require(line["events"] == ev, "invalid mail or inventory")
+        game = restore_turn(game, line)
         out.append(view(game, line))
     return out
 

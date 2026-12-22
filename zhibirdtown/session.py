@@ -17,19 +17,41 @@ def note(person, text):
     return {"to": person, "text": clean(text, 120)}
 
 
+def restore_turn(state, line):
+    """Rebuild one saved turn, preserving all memory for the next live decision.
+
+    The model already chose its action. Settlement needs the current mailbox
+    and world, but only appends to these three logs. Copying their old entries
+    recursively at every step dominates loading a long save. Reattach the
+    immutable entries after checking the turn. New live moves still use settle.
+    """
+    logs = ("history", "journal", "heard")
+    people = {
+        i: {k: [] if k in logs else v for k, v in person.items()}
+        for i, person in state["people"].items()
+    }
+    require(line["tick"] == state["tick"], "missing turn")
+    after, events = settle({**state, "people": people}, line["choices"], line["visitor"])
+    require(line["events"] == events, "wrong effect")
+    for i, person in state["people"].items():
+        result = after["people"][i]
+        for k in logs:
+            if k in person:
+                result[k] = person[k] + result[k]
+    return after
+
+
 def replay(record):
     require(
         record["version"] == VERSION and isinstance(record["turns"], list),
         "incompatible edition",
     )
     s = start(record["scenario"])
-    for n, h in enumerate(record["turns"]):
+    for h in record["turns"]:
         visitor = h["visitor"]
         if visitor is not None:
             require(note(visitor["to"], visitor["text"]) == visitor, "unexpected visitor")
-        require(h["tick"] == n, "missing turn")
-        s, e = settle(s, h["choices"], visitor)
-        require(h["events"] == e, "wrong effect")
+        s = restore_turn(s, h)
     return s
 
 

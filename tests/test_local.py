@@ -131,6 +131,26 @@ class LocalRun(unittest.TestCase):
         self.assertTrue(all(t["visitor"] is None for t in s.record["turns"]))
         self.assertEqual(s.world["tick"], 91)
 
+    def test_fork_at_the_last_complete_api_turn(self):
+        seed = starting_record("morning", 506)
+        dump(self.out, seed)
+        batch = Fake()
+        town = self.session(batch)
+        self.assertEqual(run_info(town)["when"], [15, "17:00"])
+        self.assertEqual(run_info(town)["requests"], 0)
+        self.assertFalse(batch.inputs)
+        for p in town.world["people"].values():
+            self.assertEqual(len(p["journal"]), 506)
+            self.assertEqual(len(p["history"]), 506)
+        self.assertIn("tape", town.world["people"]["b"]["bag"])
+        self.assertIn("你想再听一遍", town.world["people"]["e"]["mail"][0]["text"])
+        town.step()
+        self.assertEqual(len(batch.inputs), 1)
+        self.assertEqual(town.record["turns"][:506], seed["turns"])
+        self.assertEqual(town.world["tick"], 507)
+        self.assertEqual(run_info(town)["usd"], 0)
+        self.assertEqual(town.world, replay(load(self.out)))
+
     def test_cli_ignores_api_key_and_preserves_a_local_save(self):
         folder = self.out.parent / "weights"
         folder.mkdir()

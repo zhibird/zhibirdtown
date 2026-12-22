@@ -31,18 +31,26 @@
 
 台词里有不少重复。只算第四天起的续局，含“水壶”的有 174 句，含“风筝”的有 158 句。两人说起了船班的准点率，几次约好一起核算，又说手头没有数字。镇报问题写在背景里，日常模式没有把白天送信游戏的整张数据表交给他们。
 
-## 同一个早晨，两种过法
+## 第三晚存个档，再过五天
 
-我们又把第一局的前三天交给一台 Mac 上的 Qwen 做下去。下面只比[第四天和第五天](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=93&who=d&panel=compare)，每边都是 72 轮、432 个决定。
+第三晚结束时，港口存了档。第四天早上七点，同一批居民带着同样的信、日记、体力和随身物品出门。一局接着用 API，另一局让 Mac 上的 Qwen 接手。两局都没有访客来信。
+
+[八点，码头](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=93&who=d&panel=compare)。API 那局的船长在吹口琴。Mac 这边，船长让大家别出声，说画面出来了。三个人听见他的话。码头上没有放映机，也没有胶片和灯泡。
+
+[下午五点，茶馆](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pockets&beat=8&panel=props&item=machine)。露和皮普同时想放电影。机器在露的包里，胶片跟着艾达去了码头。第四、五天合起来，六个人试了 32 次，一场也没放成。
+
+[第六天，档案馆](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=solo&beat=6&panel=trace)。米娜终于把放映机带到了存放胶片的地方。她一天放了三次，三次都只有她一个人在场。第二场的公告传到了另外五个人手里。她在这一轮动身之前就写好了日记，“首映顺利，大家好像挺喜欢。” [看 46 秒短片](https://zhibird.github.io/zhibirdtown/docs/premiere.mp4)。
+
+[第七天，露拿到了胶片](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=214&who=e&panel=props&item=film)。第八天下午四点半，她在茶馆喊“灯亮片齐，开演吧！” 这回她手里有胶片，放映机却在[档案馆的米娜手里](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=254&who=e&panel=props&item=machine)。
+
+到了[最后一轮](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=270&who=e&panel=props&item=machine)，露还在茶馆等放映机。米娜还在档案馆找胶片。放映机呢？夜里十一点半，米娜亲手把它搁在了广场。
+
+下表只数第四天到第八天。每边 180 轮，1,080 个决定。API 这边，台词里有 97 句提到“饺子”，26 句提到“胶片”。Mac 这边，提到“胶片”的有 322 句。两次试跑的模型、采样方式和格式提示都不同。
 
 | 记录 | 当面说话 | 没人听见 | 居民私信 | 公告 | 六人同场 | 尝试放映 | 成功 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| API · Terra | 292 | 46 | 57 | 0 | 3 | 0 | 0 |
-| 本机 · Qwen | 113 | 33 | 227 | 37 | 0 | 32 | 0 |
-
-第四天早上八点，API 那局的船长在码头吹口琴。本机那局里他说电影开了，三个人都听到了，但码头缺放映机、胶片和灯泡。下午五点，露和皮普都在茶馆，两人同时试着放映。[点道具](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pockets&beat=8&panel=props&item=machine)，机器在露的包里，胶片却跟着艾达到了码头。
-
-两次试跑的采样方式、模型和回答格式提示不同。这里可以查两份记录是怎样分开的。要比较模型的一般表现，还需要更多独立试跑。
+| API · Terra | 738 | 110 | 181 | 0 | 4 | 0 | 0 |
+| 本机 · Qwen | 295 | 97 | 580 | 88 | 0 | 68 | 3 |
 
 ## 自己核对
 
@@ -51,6 +59,7 @@
 ~~~sh
 python3 replay_report.py turns.jsonl --word 水壶 --word 风筝
 python3 replay_report.py turns.jsonl --days 4 5 --word 胶片
+python3 replay_report.py turns.jsonl --days 4 8 --word 胶片 --word 饺子
 ~~~
 
 `first` 和 `morning` 两行合起来才是这 506 轮。单独的 `saves/morning.json` 已经含有完整的开头。每个关键词只检查中文台词，同一句出现两遍也只算一次。更多字段见[数据说明](DEMO.md)。
@@ -67,6 +76,12 @@ The opening biographies include Kit’s wish and Sol’s memory. No visitor send
 
 In the full run, 259 of 2,032 spoken lines reached nobody. There were 595 private notes and six turns with all six people together. The 506 complete turns include 90 from GPT-6.3 Astra and 416 from GPT-6.1 Terra. The last day ends at 16:30. All six choices are required to advance the clock.
 
-The first three days also lead to a [second continuation](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=local&turn=93&who=d&panel=compare) on a Mac. On days four and five Terra recorded 292 spoken lines, 57 private notes and no screening attempts. Qwen recorded 113 spoken lines, 227 private notes and 32 failed attempts to start the projector. Sampling and formatting instructions differed. These are two individual trajectories.
+We also picked up the same save on a Mac. On [day four at eight](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=local&turn=93&who=d&panel=compare), Sol played the harmonica in one run. In the other he told everyone the picture was on. There was no projector at the pier.
 
-Download the **Replay kit** under **Recordings** and run the two commands above. The first reports every new turn once, with optional literal counts of words in the original dialogue. The second compares the same two days in each continuation. See [how to read and reuse the data](DEMO.md#using-the-recordings).
+For two days the neighbors in the local run tried 32 times to start a screening. On [day six](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=solo&beat=6&panel=trace), Mina finally carried the projector to the archive. She put on three screenings there that day, all three on her own. Five people got her notice. She had already written in her diary that everyone seemed to like it. [Watch the seating chart](https://zhibird.github.io/zhibirdtown/docs/premiere.mp4).
+
+On day seven Rue picked up the reel. On [day eight](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=local&turn=254&who=e&panel=props&item=machine) she had the film in the tea shop. Mina had the projector at the archive. By the [last turn](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=local&turn=270&who=e&panel=props&item=machine), Mina had left the projector in the square and gone back to the archive looking for the film.
+
+Across **days four to eight** each continuation had 180 turns and 1,080 choices. Terra recorded 738 spoken lines, 181 private notes and no screening attempts. Qwen recorded 295 spoken lines, 580 private notes and 68 attempts, with 3 successful screenings. The two runs used different sampling and formatting instructions.
+
+Download the **Replay kit** under **Recordings**. The commands above count each new turn once, then cover the first two days after the fork and the entire five-day comparison. See [how to read and reuse the data](DEMO.md#using-the-recordings).
