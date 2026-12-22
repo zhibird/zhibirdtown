@@ -14,6 +14,6 @@ The map, courier, residents, dialogue rules, story, event log and game code were
 | [Virtual Lab](https://zenodo.org/records/15320492) | Complementary roles and distinct discussion agendas | Residents have different jobs, biases and reasons to ask about a common case. |
 | [MLX LM](https://github.com/ml-explore/mlx-lm) | Local inference on Apple silicon | The lab can use local weights. The [pilot](../scenarios/pilot.json) used [Qwen3.5-9B-4bit](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit). |
 
-The optional lab runner depends on Microsoft TinyTroupe under its [upstream license](https://github.com/microsoft/TinyTroupe/blob/main/LICENSE). It is installed separately. The four standalone pages use our own code and bundled records. No upstream maps, character sprites, models, fonts, databases or copied art assets are included.
+The optional lab runner depends on Microsoft TinyTroupe under its [upstream license](https://github.com/microsoft/TinyTroupe/blob/main/LICENSE). It is installed separately. The five standalone pages use our own code and bundled records. No upstream maps, character sprites, models, fonts, databases or copied art assets are included.
 
 The main story and night shift use the same six fictional residents and measurements as the lab. They run their own small engines.

@@ -1,6 +1,6 @@
 # 散场以后 · After Hours
 
-[看一局实录](https://zhibird.github.io/zhibirdtown/live.html#lang=zh) · [English instructions](#run-after-hours) · [这几局发生了什么](#三局和一场加映)
+[看开发者演示](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh) · [看一局实录](https://zhibird.github.io/zhibirdtown/live.html#lang=zh) · [English instructions](#run-after-hours) · [这几局发生了什么](#三局和一场加映)
 
 ## 让镇上的人回你的话
 
@@ -56,6 +56,8 @@ python3 -m zhibirdtown.live --scene note --after 63 --out runs/cinema.json --all
 三局都走到第三晚。每次接着已有的记录往下跑，新回复都可能不同。为免有人忘了赴约，后来给每个人留了一本记着约会原话的日历。后来，拿到机器和灯泡的人都能动手安装了。加映时，我们特意挑了两个人都在档案馆的那一刻给艾达写信。
 
 ## Run After Hours
+
+[Browse the developer demo and export the recordings](DEMO.md#using-the-recordings).
 
 Open [a replay](https://zhibird.github.io/zhibirdtown/live.html#lang=en) for free. To start a new town, open a terminal in the checkout, use Python 3.11+ and set your own `OPENAI_API_KEY` in your local environment. Run the first command above. Choose **One turn** and select a portrait. Type a note, then **Send + step**. Choose a count and **Let them play** to watch without intervention. **Stop after this** lets the current turn finish. Use **EN** to switch from Chinese. Choose **Find a line** to search either language. Select two people to see exchanges between them. The spoken lines have English captions. The diaries and visitor notes keep their original language.
 

@@ -1,5 +1,9 @@
 # Contributing to zhibirdtown
 
+## Show a new scene
+
+Find a moment in a [recording](docs/DEMO.md). Add a clip to the [playlist](game/playlist.json) using turn numbers and character IDs. Rebuild with `python -m zhibirdtown.demo`. The page reads the words and outcomes straight from the session. Give the clip a short title in English and Chinese.
+
 ## Give a neighbor something to do
 
 Try an errand that takes two people. Who starts with the item? What happens if the two miss each other? Put the rule in [the harbor](zhibirdtown/harbor.py) and cover both outcomes with a [test](tests/test_live.py). The test actors run offline.
@@ -25,8 +29,10 @@ python -m unittest discover -s tests
 python -m claimtown.gallery --check
 python -m zhibirdtown.build --check
 python -m zhibirdtown.live_page --check
+python -m zhibirdtown.demo --check
 node tests/game.cjs
 node tests/dialogue.cjs
+node tests/demo.cjs
 node scripts/measure.cjs --check
 ```
 

@@ -650,10 +650,10 @@
       '<span class="nav-label">' +
       t("白天送信", "Day game") +
       "</span></a>" +
-      '<a class="house-link" href="live.html#lang=' +
+      '<a class="house-link" href="demo.html#lang=' +
       (zh ? "zh" : "en") +
       '">' +
-      t("散场以后", "After hours") +
+      t("实机演示", "Demos") +
       "</a>" +
       buttonIcon("setup", "sliders", t("开局", "Set up")) +
       buttonIcon("pair", "fork", t("对照", "Compare")) +

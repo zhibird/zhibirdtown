@@ -1,0 +1,83 @@
+# 谁听见了那句歌？
+
+[看开发者演示](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pier) · [87 秒短片](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [English](#using-the-recordings)
+
+点开[码头，第二天早上九点半](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=first&turn=24&who=b)。这一轮开始前，船长索尔还在基特身边。基特学着哼了父亲唱过的那一句，想让索尔听听像不像。这时索尔已经走了。
+
+在「这一轮」里，点索尔九点发来的消息，可以回到他哼歌的时候。点「同一刻」，可以换到别的存档，时间和人物都会保留。
+
+## 四份 API 实录
+
+| 存档 | 新跑的轮次 | 人做了什么 |
+| --- | --- | --- |
+| [first](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=first&turn=1&who=b) | 1–90 | 写好人物背景，摆好道具。镇上开门以后，没人递纸条。 |
+| [note](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=bulb&beat=1) | 19–90 | 沿用 first 的前 18 轮。第二天早上，访客告诉艾达去哪里找机器和灯泡。 |
+| [lamp](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=lamp&turn=30&who=e&panel=compare) | 30–90 | 沿用 note 的前 29 轮。程序加了装灯泡的动作，机器借出去时能连灯泡一块儿带走。 |
+| [movie](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=matinee&beat=1) | 64–71 | 从 note 的第 63 轮继续。访客看到档案馆里只有艾达和基特，第二次写信问能否放映。 |
+
+每轮六个人分别向 GPT-6.3 Astra 请求一次决定。共 90 + 72 + 61 + 8 = 231 轮，1,386 次决定。开局人物各有所求。基特想听父亲的声音，艾达手里有一卷胶片。两个人会不会见面、会说什么，由当时的回答决定。
+
+公开演示只收录了两张示例纸条。模型看过的提示、记忆规则和可选动作在开发中有调整，每次重跑也会得到新回答。看两次试跑的区别时，把这些变化一并算进去。
+
+## 第四天，换本机继续
+
+[local](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=91&who=b) 从 first 的第三晚继续，带上六个人的信、日记、体力和物品。第四天早上七点起，六个角色用 Mac 上的 Qwen3.5-9B-4bit 做决定。没给居民写信，也没加临时任务。
+
+[八点那一轮](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=93&who=d)尤其值得看。船长说灯亮了，有三个人听到。点「看原始记录」，能看到放映动作失败，少了胶片、放映机和灯泡。再看[档案馆那一场](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=movie&turn=67&who=c)。那里能查到放映地点和两个在场的人。
+
+台词和动作描述保留每次选中的回答。游戏另行核对移动、体力、物品、听众和放映。饭菜、歌声等细节写在角色描述里。短片的中文导读、访客纸条的英译、配乐和镜头选择来自制作过程。曲子是为短片写的。
+
+## 自己查一轮
+
+下载[源码](https://github.com/zhibird/zhibirdtown/archive/refs/heads/main.zip)解压。双击 `demo.html` 可以断网看。用 Python 3.11 或更新版本，在项目目录试下面几行。都不需要密钥。
+
+~~~sh
+python3 -m zhibirdtown.demo --list
+python3 -m zhibirdtown.demo --turn first 24 b
+python3 -m zhibirdtown.demo --turn local 93 d
+python3 -m zhibirdtown.demo --jsonl > town.jsonl
+python3 examples/replay_report.py town.jsonl
+~~~
+
+- **看一局**。网页「对局记录」里的 JSON 按钮会下载整局，含共用的开头。命令行也可以运行 `python3 -m zhibirdtown.demo --save movie > movie.json`。
+- **做统计**。网页「全部对局」和命令中的 `--jsonl` 都是一行一轮。只保留每局新增的部分。用 `run` 和 `turn` 两列一起定位。
+- **选镜头**。在[放映单](../game/playlist.json)里给 `beats` 填上轮次和人物代号。两个人同时答话就写两次相同轮次。运行 `python3 -m zhibirdtown.demo`，再打开生成的 `demo.html`。
+- **接着玩**。用 [Live Mode](LIVE.md) 能从 API 实录的任一轮开新局。网页中的「自己开局」会显示从当前时间继续的命令。新的 API 请求会使用你自己的额度。
+
+人物代号为 a 米娜、b 基特、c 艾达、d 索尔、e 露、f 皮普。放映单里另有 v，表示该轮收到的访客纸条。
+
+## Using the recordings
+
+[Watch the demo](https://zhibird.github.io/zhibirdtown/demo.html#lang=en) · [Watch the short film](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [Live setup](LIVE.md#run-after-hours)
+
+Open [turn 24](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=first&turn=24&who=b). Sol was with Kit when Kit chose to sing. By the time he sang, Sol was at the tea shop. Click the previous message to see what Kit had heard. **Compare** switches recordings while keeping the time and resident fixed. **Full run** restores the turns between the selected lines.
+
+Run the commands above from the checkout with Python 3.11+. They read local files. **JSON** includes the complete opening for one run. **JSONL** stores every new turn once. The [example](../examples/replay_report.py) reads that file with the standard library. It counts spoken lines, missed speech, screening attempts and screenings that actually took place.
+
+| Field | Meaning |
+| --- | --- |
+| `run`, `turn` | Together they identify one new turn. The first turn is 1. The engine’s `tick` starts at 0. |
+| `parent`, `fork` | Keep the first `fork` turns of the parent, then append this run’s rows in order. Follow parent links back to the original when needed. |
+| `day`, `time` | Harbor time. Midnight and 03:00 belong to the preceding night. The next day starts at 07:00. |
+| `visitor` | A fictional note delivered to one resident before decisions. Empty in the unprompted town. |
+| `choices` | One proposal per resident. `act` and `action` describe an attempt. `say` and `en` are its Chinese and English captions. |
+| `events` | The engine records the outcome after movement. Check `ok`, `reason` and `missing` for a failed transfer or screening. |
+| `heard` | Resident IDs that received the words. Letters reach their addressee across town. Speech reaches the other people present after movement. A visitor is outside that list. |
+| `model` | The model that chose these six moves. An exported mixed-model session also labels the turn boundary. |
+
+The four [API sessions](../stories/afterhours.json) use GPT-6.3 Astra. The first has 90 turns without a visitor. The second reuses 18 and adds one note. The repair run reuses 29 of that recording and introduces a bulb-fitting action. The screening reuses 63 of the one-note run. A second note arrived while Ada and Kit were alone. Memory and action rules changed during development, and the model sampled again on each continuation.
+
+The [local continuation](../stories/local.json) picks up the unprompted opening at turn 91. Qwen3.5-9B-4bit runs on Apple silicon with MLX, using separate observations for each resident. The adapter supplies a list of legal codes, accepts equivalent spellings and clears unused fields. A silent move sends no words. Invalid actions go back to the model. The narrator adds no visitor notes. The [manifest](../stories/takes.json) counts returned responses, including format retries, and input and output tokens for each new segment. The SHA-256 value identifies the restored save serialized as compact UTF-8 JSON with sorted keys. It lets you check that the files still match.
+
+### Cut your own scene
+
+Edit [the playlist](../game/playlist.json). Each beat names a turn and a resident. Use a for Mina, b for Kit, c for Ada, d for Sol, e for Rue and f for Pip. A v selects a visitor note. For simultaneous answers, use the same turn twice. The clip player looks up the original lines.
+
+~~~sh
+python3 -m zhibirdtown.demo
+python3 -m zhibirdtown.demo --check
+node tests/demo.cjs
+python3 -m unittest discover -s tests -p test_demo.py
+~~~
+
+The Python and JavaScript checks compare every character’s incoming mail, selected action, resulting inventory and audience. The game’s [world rules](../zhibirdtown/harbor.py) decide which actions succeed. The 87-second film uses the recorded dialogue with an original score and editorial captions. For free play in the mailbird games, try [day](https://zhibird.github.io/zhibirdtown/) or [night](https://zhibird.github.io/zhibirdtown/night.html).

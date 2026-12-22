@@ -1,31 +1,38 @@
 # 知鸟镇 · zhibirdtown
 
-[跟着船长去码头](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=23&who=d)　·　[在电脑上开一局](docs/LIVE.md)　·　[English](README.md)
+**[看开发者演示](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pier)**　·　[87 秒短片](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4)　·　[自己开局](docs/LIVE.md)　·　[English](README.md)
 
-记者基特从没听过父亲的声音。他给老船长写了张纸条，问他能不能学一句。
+“索尔，你听听，我爸是这么拐的吗？”
 
-船长说，明早九点，码头见。
+半小时前，老船长还在码头，靠着栏杆学基特的父亲唱歌。等基特试着哼了一遍，船长已经去茶馆喝粥了。
 
-[第二天九点](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=23&who=d)，两个人都到了。船长靠着栏杆哼了一句，故意把尾音唱高了半拍。
+[![九点两人在码头碰面。九点半基特学着哼了一句，船长却已先走。点开看他们各自去了哪里。](docs/demo.gif)](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pier&beat=7)
 
-[前一天晚上，茶馆里也很热闹。](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=9&who=a)修理工露和老板皮普要跳舞，镇长米娜说，“你俩跳吧，我刷盆给你们打拍子。”
+知鸟镇有六个居民。每轮，他们各自看信、翻日记，决定去哪儿，做什么，跟谁说话。六个人都选完，游戏才让他们动身。你可以在开局后给其中一个人递纸条，也可以一句话都不说，看他们下班后会约谁、去哪里。
 
-[![艾达收到纸条，装上灯泡，问基特想不想看片子。第三天一点，档案馆开场了。](docs/afterhours.gif)](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&cut=movie&turn=64&who=c)
+## 挑一段看
 
-[从纸条送到那一刻开始看](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&cut=movie&turn=64&who=c) · [如果没递第二张纸条呢？](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&cut=note&turn=64&who=c&tab=compare)
+| 片段 | 看点 |
+| --- | --- |
+| [码头的约定](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pier&beat=8&panel=trace) | 点「这一轮」。基特听到了船长唱的那句，船长听见他的回话了吗？ |
+| [闭眼算弃牌吗？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=cards&beat=2) | 皮普打牌打困了。艾达和露在同一轮给出了几乎一样的答案。 |
+| [两个人走岔了](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=crossing&beat=2) | 艾达带着放大镜去修理铺，露带着放映机去档案馆。 |
+| [三明治和放映机](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=movie&turn=67&who=c&panel=compare) | 第三天下午一点。点「同一刻」，看艾达在两局里分别做了什么。 |
+| [码头真的放映了吗？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=empty&beat=4&panel=trace) | 第四天的本机续局。索尔说银幕亮了。点开这轮的记录，看看还缺什么。 |
 
-## 跟着一个人走
+演示免费回看。点「看整局」可以逐轮走，点「对局记录」可以下载完整存档。前四份存档用 OpenAI API 跑出 231 轮、1,386 次决定，共用的开局只算一次。第四天起的本机续局单独标明 Qwen。它沿用第一局的记忆和物品，全程没有访客留言。
 
-- [看船长的信箱](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=23&who=d&tab=mail)。点「找对话」，搜“九点”。选基特和索尔，能读到两个人昨晚写的纸条。
-- [给档案员递纸条之后](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=19&who=c&cut=note)。艾达找到一卷旧胶片。有人告诉她，修理工有放映机，茶馆里有灯泡。点「下一步」，看看她会找谁。
-- [看看露手里的灯泡](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=30&who=e&cut=lamp&tab=compare)。点「对照」就能看到，三局里她去了哪儿、机器交给了谁。
-- [两个人的放映会](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=67&who=c&cut=movie)。这是玩家又递了一张纸条之后的八轮。艾达先问基特愿不愿意看，等他答应了才开机。
+## 把对局拿来用
 
-[第三晚的牌局](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=84&who=f)还没结束，皮普先困了。点「下一步」，再点露的头像，看她怎么说。
+用 Python 3.11 或更新版本，在项目目录运行下面两行。第一行会显示基特上轮收到的话、这轮选的动作和听到他回话的人。第二行把去重后的所有轮次写进一个文件。
 
-人物关系和各自带来的东西是开局设定。镇上有六个人，每走一轮，他们分别读自己收到的信、翻自己的日记，再通过 API 决定去哪儿、做什么、和谁说话。开口时对方已经走了，这句话就落了空。给他寄信，下轮他能读到。
+~~~sh
+python3 -m zhibirdtown.demo --turn first 24 b
+python3 -m zhibirdtown.demo --jsonl > town.jsonl
+~~~
 
-**网页放的是三次试跑和一段加映的实录。** 点头像可以跟人，拖时间条可以往回看。看多久都不需要密钥。
+[字段和使用示例](docs/DEMO.md)　·　[编辑放映单](game/playlist.json)　·　[搜索三天的原话](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=23&who=d&tab=mail)
+
 
 ## 自己加入小镇
 
@@ -53,6 +60,6 @@ python3 -m zhibirdtown.live --allow-api --budget 3 --open
 
 [七天实验室](https://zhibird.github.io/zhibirdtown/lab.html#page=compare&lang=zh&day=7&first=c&rep=17)用 TinyTroupe 跑了 21 条时间线。把第一份记录交给不同的人，谁最后还在等信？
 
-这几种玩法都能离线打开。源码包里的 `index.html`、`night.html`、`lab.html` 和 `live.html` 放在一起就能互相跳转。
+解压源码包，双击 `demo.html` 离线看演示。把同目录的五个网页放在一起，就能在演示、实录、送信、夜市和实验室之间跳转。
 
 [开发说明](docs/GAME.md) · [实录和方法](docs/LIVE.md) · [用过的开源项目](docs/INFLUENCES.md) · [贡献指南](CONTRIBUTING.md) · [MIT](LICENSE)

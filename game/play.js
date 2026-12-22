@@ -312,10 +312,10 @@
       );
     $("tools").setAttribute("aria-label", t("游戏选项", "Game controls"));
     $("tools").innerHTML =
-      '<a class="house-link" href="live.html#lang=' +
+      '<a class="house-link" href="demo.html#lang=' +
       (zh ? "zh" : "en") +
       '">' +
-      t("散场以后", "After hours") +
+      t("实机演示", "Demos") +
       "</a>" +
       navbtn("journal", "mail", t("邮袋", "Postbag")) +
       navbtn("goals", "star", t("挑战", "Challenges")) +
@@ -575,10 +575,13 @@
         t("先去谁家？", "Choose your first stop") + icon("arrow"),
         "block main",
       ) +
-      '<a class="after-hours" href="live.html#lang=' +
+      '<a class="after-hours" href="demo.html#lang=' +
       (zh ? "zh" : "en") +
       '">' +
-      t("看他们下班后在干嘛 →", "Follow the neighbors after work →") +
+      t(
+        "看实机演示 · 下班以后他们去了哪儿？",
+        "Watch the neighbors after work →",
+      ) +
       "</a>" +
       "</div>"
     );

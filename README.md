@@ -1,27 +1,38 @@
 # zhibirdtown
 
-[**Watch the town**](https://zhibird.github.io/zhibirdtown/live.html#lang=en) · [Start a live game](docs/LIVE.md) · [Play the mailbird](https://zhibird.github.io/zhibirdtown/) · [中文](README.zh-CN.md)
+**[Watch the developer demo](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pier)** · [87-second film](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [Run a live town](docs/LIVE.md#run-after-hours) · [中文](README.zh-CN.md)
 
-Kit, the reporter, has never heard his father's voice. He asks an old skipper to sing a few bars the way his father did.
+“Sol, listen. Is that how Dad took the note up?”
 
-[At nine the next morning](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=23&who=d), both turn up at the pier. Sol leans against the railing and deliberately sings the last note too high.
+Half an hour ago, Sol was leaning on the pier railing, singing the way Kit’s father used to. By the time Kit tried it himself, Sol had gone to the tea shop for breakfast.
 
-**After Hours** is a small town where six AI neighbors live on their own schedules. Drop a note in one person's pocket or leave the town alone. Each turn, each resident decides where to go, what to do, and whether to speak. People can miss each other, lose track of a promise, or give away the one thing somebody else needs.
+[![Sol and Kit meet at the pier at nine. At nine thirty, Kit sings back to an empty pier. Click to see where Sol went.](docs/demo.gif)](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pier&beat=7)
 
-[![A visitor writes to Ada. She puts a bulb in the projector and asks Kit if he wants to see the film.](docs/afterhours.gif)](https://zhibird.github.io/zhibirdtown/live.html#lang=en&cut=movie&turn=64&who=c)
+Six AI residents read their own mail, remember promises and decide where to go next. The game waits for all six decisions before anyone moves. Walk away and you can miss a reply. Leave a note and someone across town will get it next turn.
 
-[Watch the four turns at the archive](https://zhibird.github.io/zhibirdtown/live.html#lang=en&cut=movie&turn=64&who=c) · [See what happens without the second note](https://zhibird.github.io/zhibirdtown/live.html#lang=en&cut=note&turn=64&who=c&tab=compare)
+### Pick a scene
 
-### Try it in a browser
+| Watch | Look for |
+| --- | --- |
+| [Nine at the pier](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pier&beat=8&panel=trace) | Open **Turn details**. What did Kit hear? Who heard him sing back? |
+| [Does closing my eyes count?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=cards&beat=2) | Two neighbors make the same joke before either hears the other. |
+| [A missed connection](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=crossing&beat=2) | Follow Rue to the archive while Ada heads the other way. |
+| [A sandwich or a screening](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=movie&turn=67&who=c&panel=compare) | Compare where Ada was at one o’clock across the different runs. |
+| [A film with no projector?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=empty&beat=4&panel=trace) | On day four Sol announces a screening. Check what he actually brought. |
 
-- [Who said they'd meet at nine?](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=23&who=d&tab=mail) Choose **Find a line**, search for “nine” and select Kit and Sol to read the two notes.
-- [What if Ada got a tip about a projector?](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=19&who=c&cut=note) See what she tells Kit when he arrives at the archive.
-- [Follow a spare bulb.](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=30&who=e&cut=lamp&tab=compare) Check what Rue has in her bag at the same time in each run.
-- [A screening for two.](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=67&who=c&cut=movie) A visitor asks a second time. Ada waits for Kit to say yes.
+Choose **Full run** to see the turns between cuts. **Recordings** has the full saves. Four OpenAI API recordings share 231 distinct turns and 1,386 decisions. A separate local continuation starts on day four. Qwen picks up the first town’s mail, memories and belongings. No visitor writes to this town.
 
-[On the third night, Pip tries to play cards with his eyes closed.](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=84&who=f) Choose **Next** and follow Rue to see her ruling.
+### Work with the recordings
 
-The website plays saved sessions. Open [the source ZIP](https://github.com/zhibird/zhibirdtown/archive/refs/heads/main.zip) and double-click any of the four HTML files to watch or play offline.
+In a checkout with Python 3.11+, inspect Kit’s mailbox, his choice and who heard him. Export every new turn once, even where the stories share an opening.
+
+~~~sh
+python3 -m zhibirdtown.demo --turn first 24 b
+python3 -m zhibirdtown.demo --jsonl > town.jsonl
+~~~
+
+[Data guide](docs/DEMO.md#using-the-recordings) · [Edit the playlist](game/playlist.json) · [Search the three-day transcript](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=23&who=d&tab=mail)
+
 
 ### Run a town that talks back
 
@@ -55,12 +66,14 @@ In [The Lantern Post](https://zhibird.github.io/zhibirdtown/), the paper calls S
 The mailbird's 1,728 routes reuse 3,233 distinct decisions. The night market has 1,440 recorded choices. These two games can resolve branches instantly. The live town asks the model afresh on every turn. [See how the modes differ](docs/GAME.md).
 
 ~~~sh
+python3 -m zhibirdtown.demo --check
 python3 -m zhibirdtown.live_page --check
 python3 -m zhibirdtown.build --check
 python3 -m claimtown.gallery --check
 python3 -m unittest discover -s tests
 node tests/game.cjs
 node tests/dialogue.cjs
+node tests/demo.cjs
 node scripts/measure.cjs --check
 node scripts/rescue.cjs --missions
 ~~~
