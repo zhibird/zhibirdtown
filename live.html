@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta property="og:title" content="zhibirdtown · After hours">
 <meta property="og:description" content="It’s four in Port Rowan. Pull up a chair at the tea shop or follow the reporter down to the pier.">
-<meta property="og:image" content="https://zhibird.github.io/zhibirdtown/docs/lantern.png">
+<meta property="og:image" content="https://zhibird.github.io/zhibirdtown/docs/afterhours.png">
 <title>知鸟镇 · 散场以后</title>
 <link rel="icon" id="icon" href="data:,">
 <style>* {
@@ -330,6 +330,7 @@ h1 {
 #buttons select,
 #composer select,
 #jump,
+#find,
 .tagbtn {
   background: #ffffff0c;
   border: 1px solid #ffffff38;
@@ -369,7 +370,8 @@ h1 {
   color: #c5dedb;
   font-size: 13px;
 }
-#jump {
+#jump,
+#find {
   font-size: 12px;
   padding: 3px 8px;
   white-space: nowrap;
@@ -931,7 +933,8 @@ dialog a {
   .footline {
     font-size: 12px;
   }
-  #jump {
+  #jump,
+  #find {
     padding: 1px 6px;
   }
   #headline {
@@ -1024,6 +1027,86 @@ body.film #bubble {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+.reviewTools {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.lookup {
+  display: grid;
+  gap: 11px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0 12px;
+}
+.lookup input,
+.lookup select {
+  background: #fffefa;
+  color: var(--ink);
+  border: 1px solid #bfc9be;
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+}
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.filters span,
+.found {
+  color: #506960;
+  font-size: 14px;
+}
+.samples {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.samples button,
+.more {
+  color: var(--jade);
+  background: #e2eddf;
+  padding: 5px 10px;
+}
+.samples .reset {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#hits mark {
+  border-radius: 3px;
+  background: #ffe19e;
+  color: #593518;
+}
+#hits .more {
+  display: block;
+  margin: 15px auto;
+}
+@media (max-width: 500px) {
+  dialog {
+    padding: 16px;
+  }
+  .footline {
+    gap: 6px;
+  }
+  .reviewTools {
+    gap: 4px;
+  }
+  .reviewTools button {
+    padding-inline: 5px !important;
+  }
+  #hint {
+    overflow-wrap: anywhere;
+  }
+  .lookup {
+    gap: 9px;
+  }
+}
 </style></head>
 <body>
 <header><div class="mast">
@@ -1046,7 +1129,7 @@ body.film #bubble {
 <section class="controls">
 <div id="buttons"></div>
 <div class="slider"><span id="first"></span><input id="track" type="range" min="0" max="1" value="0"><span id="last"></span></div>
-<div class="footline"><span id="hint" role="status"></span><button id="jump"></button></div>
+<div class="footline"><span id="hint" role="status"></span><div class="reviewTools"><button id="find"></button><button id="jump"></button></div></div>
 </section>
 <section id="composer" hidden>
   <div class="bar"><label for="target" id="toLabel"></label><select id="target"></select><span id="counter"></span></div>
@@ -2266,8 +2349,63 @@ const HarborScene = (() => {
 })();
 if (typeof module !== "undefined") module.exports = HarborScene;
 </script>
-<script>// The same player accepts a sealed record or new turns from the local town.
-(() => {
+<script>// A search result links to the turn in which the speaker said the words.
+// Only people recorded as recipients can be the other side of a conversation.
+const TownDialogue = (() => {
+  "use strict";
+  function index(frames) {
+    const lines = [];
+    for (const f of frames.slice(1)) {
+      const turn = f.tick + 1;
+      if (f.visitor) {
+        const { to, text } = f.visitor;
+        lines.push({
+          turn,
+          speaker: "visitor",
+          focus: to,
+          recipients: [to],
+          zh: text,
+          en: text,
+        });
+      }
+      for (const { who, heard } of f.events) {
+        const a = f.choices[who];
+        if (!a.say) continue;
+        lines.push({
+          turn,
+          speaker: who,
+          focus: who,
+          recipients: a.to === "visitor" ? ["visitor"] : heard,
+          zh: a.say,
+          en: a.en,
+        });
+      }
+    }
+    return lines;
+  }
+  function matches(lines, term = "", left = "", right = "") {
+    const text = term.trim().toLowerCase();
+    const people = [...new Set([left, right].filter(Boolean))];
+    return lines.filter((line) => {
+      if (
+        people.length &&
+        !people.every((i) => i === line.speaker || line.recipients.includes(i))
+      )
+        return false;
+      if (people.length === 2 && !people.includes(line.speaker)) return false;
+      return (
+        !text ||
+        line.zh.toLowerCase().includes(text) ||
+        line.en.toLowerCase().includes(text)
+      );
+    });
+  }
+  return { index, matches };
+})();
+if (typeof module !== "undefined") module.exports = TownDialogue;
+
+// The same player accepts a sealed record or new turns from the local town.
+function playAfterHours() {
   "use strict";
   const $ = (id) => document.getElementById(id);
   const data = JSON.parse($("town").textContent),
@@ -2825,6 +2963,8 @@ if (typeof module !== "undefined") module.exports = HarborScene;
           : t("下一轮 ", "Next · ") + day(stats.when[0]) + " " + stats.when[1];
     $("hint").textContent = warning || info;
     $("hint").classList.toggle("warn", !!warning);
+    $("find").textContent = t("找对话", "Find a line");
+    $("find").disabled = frozen || !count();
     $("jump").textContent = t("选时间", "Go to time");
     $("jump").disabled = frozen || !count();
     $("composer").hidden = !live || past;
@@ -3147,6 +3287,13 @@ if (typeof module !== "undefined") module.exports = HarborScene;
       if (cut === "first") {
         push(23, "d", "九点，码头见", "Meet me at nine on the pier");
         push(55, "b", "报社多了一台录音机", "A tape recorder at the press");
+        push(
+          84,
+          "f",
+          "闭眼算弃牌吗？",
+          "Does closing my eyes count as folding?",
+        );
+        push(85, "e", "打呼噜才算", "Only if you snore");
       } else if (cut === "movie") {
         push(65, "c", "艾达拧上了灯泡", "Ada fits the bulb");
         push(66, "b", "就咱俩", "Just us");
@@ -3245,8 +3392,167 @@ if (typeof module !== "undefined") module.exports = HarborScene;
     $("heading").textContent = title;
     $("close").setAttribute("aria-label", t("关闭", "Close"));
     $("explain").innerHTML = body;
+    $("info").scrollTop = 0;
     if (!$("info").open) $("info").showModal();
   }
+  const search = { text: "", left: "", right: "" };
+  function findDialogue() {
+    if (busy || queued || !count()) return;
+    const lines = TownDialogue.index(log);
+    const visitorLabel = isPremiere ? t("访客", "Visitor") : t("你", "You");
+    const people = [...ids];
+    if (lines.some((line) => line.speaker === "visitor"))
+      people.push("visitor");
+    const choices = (key) =>
+      opt("", t("不限", "Anyone"), search[key]) +
+      people
+        .map((i) => opt(i, known(i) ? name(i) : visitorLabel, search[key]))
+        .join("");
+    const hints = (
+      zh
+        ? ["跑调", "九点", "洗碗", "灯泡", "弃牌", "签名", "饺子", "风筝"]
+        : [
+            "sing",
+            "nine",
+            "dishes",
+            "bulb",
+            "fold",
+            "signature",
+            "dumpling",
+            "kite",
+          ]
+    )
+      .filter((x) => TownDialogue.matches(lines, x).length)
+      .slice(0, 6);
+    const title = t("找对话", "Find a line");
+    showBox(
+      title,
+      '<div class="lookup"><input type="search" id="words" maxlength="90" autocomplete="off" aria-label="' +
+        t("搜台词和纸条", "Search words and notes") +
+        '" placeholder="' +
+        t("记得哪几个字？", "What did they say?") +
+        '">' +
+        '<div class="filters"><select id="leftWho" aria-label="' +
+        t("第一个人", "First person") +
+        '">' +
+        choices("left") +
+        "</select><span>" +
+        t("和", "and") +
+        '</span><select id="rightWho" aria-label="' +
+        t("第二个人", "Second person") +
+        '">' +
+        choices("right") +
+        "</select></div>" +
+        '<div class="samples">' +
+        hints.map((x) => button("term", esc(x))).join("") +
+        button("clearSearch", t("清空", "Clear"), "reset") +
+        '</div><div class="found" id="found" role="status"></div></div><div id="hits"></div>',
+    );
+    const input = $("words"),
+      left = $("leftWho"),
+      right = $("rightWho");
+    input.value = search.text;
+    let hits = [],
+      added = 0;
+    function more() {
+      const needle = search.text.trim().toLowerCase();
+      const group = hits.slice(added, added + 45);
+      const html = group
+        .map((line) => {
+          const f = log[line.turn],
+            visitor = line.speaker === "visitor";
+          const who = visitor ? visitorLabel : name(line.speaker);
+          const channel = visitor
+            ? t("写给", "to ") + name(line.focus)
+            : conversation(f, line.speaker);
+          const primary = zh ? line.zh : line.en;
+          const phrase = primary.toLowerCase().includes(needle)
+            ? primary
+            : zh
+              ? line.en
+              : line.zh;
+          const j = needle ? phrase.toLowerCase().indexOf(needle) : -1;
+          const speech =
+            j < 0
+              ? esc(phrase)
+              : esc(phrase.slice(0, j)) +
+                "<mark>" +
+                esc(phrase.slice(j, j + needle.length)) +
+                "</mark>" +
+                esc(phrase.slice(j + needle.length));
+          return button(
+            "back:" + line.turn + ":" + line.focus,
+            '<div class="actor"><b>' +
+              esc(who) +
+              "</b>" +
+              esc(channel) +
+              "<time>" +
+              stamp(f) +
+              '</time></div><div class="said">' +
+              speech +
+              "</div>",
+            "post",
+          );
+        })
+        .join("");
+      added += group.length;
+      $("hits").querySelector(".more")?.remove();
+      $("hits").insertAdjacentHTML(
+        "beforeend",
+        html +
+          (added < hits.length
+            ? button("moreHits", t("接着看", "More lines"), "more")
+            : ""),
+      );
+    }
+    function update() {
+      search.text = input.value;
+      search.left = left.value;
+      search.right = right.value;
+      hits = TownDialogue.matches(
+        lines,
+        search.text,
+        search.left,
+        search.right,
+      );
+      $("found").textContent = hits.length
+        ? t(
+            "这局共 " + hits.length + " 句，点一句回到当时。",
+            hits.length +
+              (hits.length === 1 ? " line" : " lines") +
+              ". Pick one to go back.",
+          )
+        : t(
+            "这局没找到。换个词，或少选一个人。",
+            "No matches. Try fewer words or one person.",
+          );
+      $("hits").replaceChildren();
+      added = 0;
+      more();
+      $("info").scrollTop = 0;
+    }
+    $("explain").querySelector(".samples").onclick = (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.act === "clearSearch") {
+        input.value = "";
+        left.value = "";
+        right.value = "";
+      } else input.value = b.textContent;
+      update();
+    };
+    $("hits").onclick = (e) => {
+      if (e.target.closest(".more")) more();
+    };
+    input.oninput = update;
+    left.onchange = update;
+    right.onchange = update;
+    update();
+    if (matchMedia("(pointer:fine)").matches)
+      input.focus({ preventScroll: true });
+  }
+
+  $("find").onclick = findDialogue;
   function guide() {
     let body =
       "<p>" +
@@ -3255,11 +3561,18 @@ if (typeof module !== "undefined") module.exports = HarborScene;
         "Choose a name to follow someone. Mail shows what they heard and who heard them.",
       ) +
       "</p>";
+    body +=
+      "<p>" +
+      t(
+        "点「找对话」搜一句话，或选两个人看他们聊过什么。点一句就能回到现场。",
+        "Use Find a line to look up a phrase or pick two neighbors to see what they said to each other. Select a line to go back.",
+      ) +
+      "</p>";
     if (live) {
       body +=
         "<p>" +
         t(
-          "每走一轮，六个人各自调用一次 OpenAI。回复格式有误时会再问，最多三次。点「本轮后停」可以让时间停下来。",
+          "每轮通常会问六次模型。有人给出的动作读不懂，就再问他，最多重试两次。想歇会儿就点「本轮后停」。",
           "Each turn asks OpenAI for six moves. An invalid move gets at most two retries. Stop after any turn.",
         ) +
         "</p><p>" +
@@ -3592,6 +3905,7 @@ if (typeof module !== "undefined") module.exports = HarborScene;
   $("icon").href = $("logo").toDataURL();
   draw();
   requestAnimationFrame(animate);
-})();
+}
+if (typeof document !== "undefined") playAfterHours();
 </script>
 </body></html>

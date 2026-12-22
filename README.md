@@ -8,12 +8,18 @@ Kit, the reporter, has never heard his father's voice. He asks an old skipper to
 
 **After Hours** is a small town where six AI neighbors live on their own schedules. Drop a note in one person's pocket or leave the town alone. Each turn, each resident decides where to go, what to do, and whether to speak. People can miss each other, lose track of a promise, or give away the one thing somebody else needs.
 
+[![A visitor writes to Ada. She puts a bulb in the projector and asks Kit if he wants to see the film.](docs/afterhours.gif)](https://zhibird.github.io/zhibirdtown/live.html#lang=en&cut=movie&turn=64&who=c)
+
+[Watch the four turns at the archive](https://zhibird.github.io/zhibirdtown/live.html#lang=en&cut=movie&turn=64&who=c) · [See what happens without the second note](https://zhibird.github.io/zhibirdtown/live.html#lang=en&cut=note&turn=64&who=c&tab=compare)
+
 ### Try it in a browser
 
-- [Who said they'd meet at nine?](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=23&who=d&tab=mail) Follow Sol's mail back to the previous evening.
+- [Who said they'd meet at nine?](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=23&who=d&tab=mail) Choose **Find a line**, search for “nine” and select Kit and Sol to read the two notes.
 - [What if Ada got a tip about a projector?](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=19&who=c&cut=note) See what she tells Kit when he arrives at the archive.
 - [Follow a spare bulb.](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=30&who=e&cut=lamp&tab=compare) Check what Rue has in her bag at the same time in each run.
 - [A screening for two.](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=67&who=c&cut=movie) A visitor asks a second time. Ada waits for Kit to say yes.
+
+[On the third night, Pip tries to play cards with his eyes closed.](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=84&who=f) Choose **Next** and follow Rue to see her ruling.
 
 The website plays saved sessions. Open [the source ZIP](https://github.com/zhibird/zhibirdtown/archive/refs/heads/main.zip) and double-click any of the four HTML files to watch or play offline.
 
@@ -54,6 +60,7 @@ python3 -m zhibirdtown.build --check
 python3 -m claimtown.gallery --check
 python3 -m unittest discover -s tests
 node tests/game.cjs
+node tests/dialogue.cjs
 node scripts/measure.cjs --check
 node scripts/rescue.cjs --missions
 ~~~

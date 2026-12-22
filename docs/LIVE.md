@@ -14,7 +14,7 @@ python3 -m zhibirdtown.live --allow-api --budget 3 --open
 ~~~
 
 3. 点「走一轮」看六个人分别去了哪里。点艾达的头像，在纸条上写一句话，例如“档案馆那张照片背面有名字吗？”，再点「送出并走一轮」。
-4. 点「对话」能看到这个人写过、收到过的消息。有时她直接回你，有时她去问别人。只有站在同一处，才听得见当面说的话。
+4. 点「对话」能看到这个人写过、收到过的消息。有时她直接回你，有时她去问别人。只有站在同一处，才听得见当面说的话。点「找对话」搜几个字，也可以选两个人，看看他们之间说过什么。
 5. 选好轮数，点「让他们自己过」。可以中途按「本轮后停」。关闭终端或按 Control+C 结束这次游戏。模型需要时间回复，推进一轮通常比看回放慢。
 
 每轮通常有六次请求。模型给出的动作无法执行时，每个角色最多重试两次。预算按美元估算，用量接近上限时会提前停。示例中的 3 是这份存档从创建到现在的总预算。重新打开同一份存档不会清零。新存档单独计费。平台付款设置和赠金余额可在[账单概览](https://platform.openai.com/settings/organization/billing/overview)核对。
@@ -57,7 +57,7 @@ python3 -m zhibirdtown.live --scene note --after 63 --out runs/cinema.json --all
 
 ## Run After Hours
 
-Open [a replay](https://zhibird.github.io/zhibirdtown/live.html#lang=en) for free. To start a new town, open a terminal in the checkout, use Python 3.11+ and set your own `OPENAI_API_KEY` in your local environment. Run the first command above. Choose **One turn** and select a portrait. Type a note, then **Send + step**. Choose a count and **Let them play** to watch without intervention. **Stop after this** lets the current turn finish. Use **EN** to switch from Chinese. The spoken lines have English captions. The diaries and visitor notes keep their original language.
+Open [a replay](https://zhibird.github.io/zhibirdtown/live.html#lang=en) for free. To start a new town, open a terminal in the checkout, use Python 3.11+ and set your own `OPENAI_API_KEY` in your local environment. Run the first command above. Choose **One turn** and select a portrait. Type a note, then **Send + step**. Choose a count and **Let them play** to watch without intervention. **Stop after this** lets the current turn finish. Use **EN** to switch from Chinese. Choose **Find a line** to search either language. Select two people to see exchanges between them. The spoken lines have English captions. The diaries and visitor notes keep their original language.
 
 - The local server binds to 127.0.0.1. Press Control+C to close it. It times out after 30 minutes of inactivity. Opening the page and reviewing past turns costs nothing.
 - Each new turn normally makes six requests. The simulation sends the characters’ observations and any visitor note to the OpenAI Responses API. Keep private data out of the game. The browser talks to the local Python server. Your key stays in that process.

@@ -26,6 +26,7 @@ python -m claimtown.gallery --check
 python -m zhibirdtown.build --check
 python -m zhibirdtown.live_page --check
 node tests/game.cjs
+node tests/dialogue.cjs
 node scripts/measure.cjs --check
 ```
 

@@ -8,12 +8,20 @@
 
 [第二天九点](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=23&who=d)，两个人都到了。船长靠着栏杆哼了一句，故意把尾音唱高了半拍。
 
-## 你可以从这里开始
+[前一天晚上，茶馆里也很热闹。](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=9&who=a)修理工露和老板皮普要跳舞，镇长米娜说，“你俩跳吧，我刷盆给你们打拍子。”
 
-- [看船长的信箱](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=23&who=d&tab=mail)。往前翻，找找他们什么时候约好的。
+[![艾达收到纸条，装上灯泡，问基特想不想看片子。第三天一点，档案馆开场了。](docs/afterhours.gif)](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&cut=movie&turn=64&who=c)
+
+[从纸条送到那一刻开始看](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&cut=movie&turn=64&who=c) · [如果没递第二张纸条呢？](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&cut=note&turn=64&who=c&tab=compare)
+
+## 跟着一个人走
+
+- [看船长的信箱](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=23&who=d&tab=mail)。点「找对话」，搜“九点”。选基特和索尔，能读到两个人昨晚写的纸条。
 - [给档案员递纸条之后](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=19&who=c&cut=note)。艾达找到一卷旧胶片。有人告诉她，修理工有放映机，茶馆里有灯泡。点「下一步」，看看她会找谁。
 - [看看露手里的灯泡](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=30&who=e&cut=lamp&tab=compare)。点「对照」就能看到，三局里她去了哪儿、机器交给了谁。
 - [两个人的放映会](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=67&who=c&cut=movie)。这是玩家又递了一张纸条之后的八轮。艾达先问基特愿不愿意看，等他答应了才开机。
+
+[第三晚的牌局](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=84&who=f)还没结束，皮普先困了。点「下一步」，再点露的头像，看她怎么说。
 
 人物关系和各自带来的东西是开局设定。镇上有六个人，每走一轮，他们分别读自己收到的信、翻自己的日记，再通过 API 决定去哪儿、做什么、和谁说话。开口时对方已经走了，这句话就落了空。给他寄信，下轮他能读到。
 

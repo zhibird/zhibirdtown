@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src @@CONNECT@@; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <meta property="og:title" content="zhibirdtown · After hours">
 <meta property="og:description" content="It’s four in Port Rowan. Pull up a chair at the tea shop or follow the reporter down to the pier.">
-<meta property="og:image" content="https://zhibird.github.io/zhibirdtown/docs/lantern.png">
+<meta property="og:image" content="https://zhibird.github.io/zhibirdtown/docs/afterhours.png">
 <title>知鸟镇 · 散场以后</title>
 <link rel="icon" id="icon" href="data:,">
 <style>@@STYLE@@</style></head>
@@ -33,7 +33,7 @@
 <section class="controls">
 <div id="buttons"></div>
 <div class="slider"><span id="first"></span><input id="track" type="range" min="0" max="1" value="0"><span id="last"></span></div>
-<div class="footline"><span id="hint" role="status"></span><button id="jump"></button></div>
+<div class="footline"><span id="hint" role="status"></span><div class="reviewTools"><button id="find"></button><button id="jump"></button></div></div>
 </section>
 <section id="composer" hidden>
   <div class="bar"><label for="target" id="toLabel"></label><select id="target"></select><span id="counter"></span></div>

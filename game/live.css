@@ -317,6 +317,7 @@ h1 {
 #buttons select,
 #composer select,
 #jump,
+#find,
 .tagbtn {
   background: #ffffff0c;
   border: 1px solid #ffffff38;
@@ -356,7 +357,8 @@ h1 {
   color: #c5dedb;
   font-size: 13px;
 }
-#jump {
+#jump,
+#find {
   font-size: 12px;
   padding: 3px 8px;
   white-space: nowrap;
@@ -918,7 +920,8 @@ dialog a {
   .footline {
     font-size: 12px;
   }
-  #jump {
+  #jump,
+  #find {
     padding: 1px 6px;
   }
   #headline {
@@ -1009,5 +1012,85 @@ body.film #bubble {
 @media (min-width: 1120px) {
   .strip.quartet {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.reviewTools {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.lookup {
+  display: grid;
+  gap: 11px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0 12px;
+}
+.lookup input,
+.lookup select {
+  background: #fffefa;
+  color: var(--ink);
+  border: 1px solid #bfc9be;
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+}
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.filters span,
+.found {
+  color: #506960;
+  font-size: 14px;
+}
+.samples {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.samples button,
+.more {
+  color: var(--jade);
+  background: #e2eddf;
+  padding: 5px 10px;
+}
+.samples .reset {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#hits mark {
+  border-radius: 3px;
+  background: #ffe19e;
+  color: #593518;
+}
+#hits .more {
+  display: block;
+  margin: 15px auto;
+}
+@media (max-width: 500px) {
+  dialog {
+    padding: 16px;
+  }
+  .footline {
+    gap: 6px;
+  }
+  .reviewTools {
+    gap: 4px;
+  }
+  .reviewTools button {
+    padding-inline: 5px !important;
+  }
+  #hint {
+    overflow-wrap: anywhere;
+  }
+  .lookup {
+    gap: 9px;
   }
 }
