@@ -1,4 +1,6 @@
-# Anatomy of a visit
+# How the mailbird games work
+
+For a game in which the residents make fresh decisions, open [After Hours](LIVE.md). The games below use saved decisions so you can rewind and try a different route instantly.
 
 ## Reproduce a route
 
@@ -29,28 +31,28 @@ For instance, [bdE](https://zhibird.github.io/zhibirdtown/#r=bdE&paper=C&level=2
 
 ## What the model sees
 
-A [private observation](../zhibirdtown/story.py) is a small JSON object. It names the actor and shift, today's visit to that actor if any, their own prior actions, current lamp count, the latest incoming mail and verified access to the weather table. The prompt adds a fixed personality, legally reachable contacts, the public headline and the scoring question. If an actor holds no table the raw weather breakdown is omitted. The model can still infer facts or hear a claim in a letter.
+A [private observation](../zhibirdtown/story.py) is a small JSON object. It names the actor and shift, today's visit to that actor if any, their own prior actions, current lamp count, the latest incoming mail and verified access to the weather table. The prompt adds a fixed personality, the people they can write to, the public headline and the scoring question. If an actor holds no table the raw weather breakdown is omitted. The model can still infer facts or hear a claim in a letter.
 
-The [compiler](../zhibirdtown/compiler.py) traverses the tree one day at a time. At each depth it groups identical observations, requests one valid action per group and records the decision. The game must treat two indistinguishable local situations identically. This reuse is an experimental choice. A new call could sample different prose.
+The [compiler](../zhibirdtown/compiler.py) traverses the tree one day at a time. At each depth it groups identical observations, requests one valid action per group and records the decision. For example, if Pip has seen the same mail on two different routes, the game can use his answer twice.
 
 - There are 12 first visits, 144 two-visit histories and 1,728 full routes.
 - Each route has six actors on three workdays plus six final votes. That is 41,472 actor positions if evaluated separately.
 - The archive needs 18 + 102 + 678 + 2,435 = **3,233 different resident decisions**. Distinct views can still produce similar text.
-- The game includes 266 additional morning interviews, each with three bilingual questions. A question reads a precomputed answer based on the local view before the delivery. It cannot silently consume a turn.
+- The game includes 266 additional morning interviews, each with three bilingual questions. You can ask all three questions before you deliver anything. The first morning opens with shorter Chinese dialogue. Expand the original to read the full answer.
 - The opening introductions, interface, animations, challenge targets and narrative summaries are authored by the project. Model-generated lines, ballots and moves remain in [the public record](../stories/lantern.json). Spoken asides are fictional dialogue written for the player.
 - Lamp thresholds were chosen after inspecting the attainable delivery outcomes. The game includes both successes and failures. The target does not enter the daytime model's prompt.
 
-The evaluator checks allowed recipients, possession, energy in the night game, next-shift delivery and ballot codes. A valid action is no guarantee of a true statement. The answer comes from [four count rows](../scenarios/manifest.csv), so readers can judge the written explanations. The observed policies come from one model family. No confidence intervals, population claims or causal conclusions about people are warranted.
+The evaluator checks allowed recipients, possession, energy in the night game, next-shift delivery and ballot codes. To check whether a resident has the right ferry, calculate both rates from [the four rows in the log](../scenarios/manifest.csv).
 
-## The live night shift
+## The night shift
 
 [Watch the quay](https://zhibird.github.io/zhibirdtown/night.html) for ten half-hour turns from 18:00 to 23:00. At normal playback speed one turn lasts about seven seconds of active, visible browser time. You can pause, step, undo or move between recorded times. Select a resident to inspect their letterbox and queue an intervention. Enter from a completed edition to carry over the holders, votes and lights. Trust, energy and inboxes reset for the new game.
 
-The night shift is simulated on the device. It uses [1,440 recorded policies](../stories/night.json) with a compact key formed from the resident, paper headline, original in hand, light deficit, fatigue, most salient new mail and whether its sender is trusted. A cue is a category such as a request or a verified copy. A resident does not read unrestricted text at runtime. A trusted reply and a new contact can change the social network without generating a new model response.
+The browser chooses among [1,440 recorded responses](../stories/night.json). It checks the resident, the headline, whether the resident holds a copy, how many lights the town still needs and how tired the resident is. For mail it checks the most important message and whether the sender is trusted. An enclosed log takes priority over a request for one.
 
 The knowledge and energy rules are in [night-world.js](../game/night-world.js). Each tick applies a player order, gathers all six proposals, selects the actual recipients and spends energy. Only then can mail arrive. A resident who just got a copy at 23:00 may still be undecided. At zero energy the next action is a fixed tea break. Full-energy residents have four units. Sending costs one, building costs two, and tea restores capacity.
 
-The comparison keeps the opening state and completed player orders fixed. One arm drops the enclosures from posted mail while delivering the words. The other transmits both. Direct player deliveries work in both arms. If you compare before the last turn, the unplayed turns use no intervention. The [48 control histories](../stories/controls.csv) show three headlines, eight starting distributions and two attachment policies, with no player orders. Regenerate with the following commands.
+The comparison keeps the opening state and completed player orders fixed. Try sending the words alone, then include the log. Your own deliveries still work in both games. If you compare before the last turn, the unplayed turns use no intervention. The [48 control histories](../stories/controls.csv) show three headlines, eight starting distributions and two attachment policies, with no player orders. Regenerate with the following commands.
 
 ~~~sh
 node scripts/measure.cjs > stories/controls.csv
@@ -59,13 +61,13 @@ node scripts/measure.cjs --check
 
 ## Play a newly generated route
 
-This optional mode costs money or credit. The local web game never asks for a key. Use a separate project key with Responses write access, supplied privately in the OPENAI_API_KEY environment variable. Never put it in an HTML file or command argument. The example sends only this checkout's fictional ferry setup and the simulated notes. Check your own inputs before enabling upload.
+This command spends API credit to play one mail route from scratch. It sends the ferry setup and the residents’ notes to OpenAI. Set `OPENAI_API_KEY` in your local environment with Responses write access. Keep it out of HTML files and shell history.
 
 ~~~sh
 python -m zhibirdtown new bdD --allow-upload --budget 1 --out runs/fresh.json
 ~~~
 
-The command requests 24 valid decisions with at most five attempts per decision. The local budget estimate reserves the maximum response size before each call. Check [current pricing](https://developers.openai.com/api/docs/pricing) before running. No background inference, external tools or paid calls occur on a normal build. If interrupted, keep the partial folder and repeat the command with the same settings and the resume option. Comparing a new run to the shipped route measures another model draw. The printed decisions can differ.
+The command requests 24 valid decisions with at most five attempts per decision. The local budget estimate reserves the maximum response size before each call. Check [current pricing](https://developers.openai.com/api/docs/pricing) before running. If the run stops, keep the partial folder and repeat the command with the same settings and the resume option. A fresh run can produce different choices.
 
 ## Rebuild after editing
 

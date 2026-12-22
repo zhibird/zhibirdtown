@@ -2,7 +2,7 @@
 
 We can replay all 1,728 three-day histories because the residents have a small set of possible observations and the player's choices are finite. This page describes the recorded edition. Another set of model outputs could change every count.
 
-Every resident with the verified log voted for Mist in these day-game records. Without a log the actor withheld judgment. We observed no Spark ballot. This limits the game as a test of persuasion. The useful variation here is in who gets the evidence, how it moves, and what work residents give up to send it.
+Everyone who saw the log voted for Mist. Everyone else stayed undecided. So why not spend every visit delivering copies? Try Friday.
 
 ## The third copy nobody needed
 
@@ -15,7 +15,7 @@ On Friday morning Mina, Kit, Sol and Rue hold the weather log. Ada and Pip need 
 | Show Sol the log again | Ada | Ada | 5 | 6 |
 | Hang a light for Sol | Pip | Ada | 6 | 7 |
 
-Two original copies can meet in one mailbox. In the second history Sol chooses a different addressee. Pip reads the log and switches from undecided to Mist. The **Change one visit** panel identifies the altered handoff. The log shows what changed. It cannot tell us whether an actual sailor would respond the same way.
+Two original copies can meet in one mailbox. In the second history Sol chooses a different addressee. Pip reads the log and switches from undecided to Mist. The **Change one visit** panel identifies the altered handoff. Check the copy that left Sol’s desk.
 
 ## How often does that happen?
 
@@ -28,7 +28,7 @@ For each day, take all 864 routes that deliver the log on that day. Replace just
 | Friday | 6 | 461 | 397 |
 | All switch pairs | **9** | **789** | **1,794** |
 
-In eight of those nine exceptions the recipient already had the log. That makes a repeated visit a request to forward, not a transfer to a new reader. One exception occurs on the very first day. Compare [bbe](https://zhibird.github.io/zhibirdtown/#r=bbe&paper=C) with [Bbe](https://zhibird.github.io/zhibirdtown/#r=Bbe&paper=C).
+In eight of those nine exceptions the recipient already had the log. A second visit can still prompt them to forward their copy. One exception occurs on the very first day. Compare [bbe](https://zhibird.github.io/zhibirdtown/#r=bbe&paper=C) with [Bbe](https://zhibird.github.io/zhibirdtown/#r=Bbe&paper=C).
 
 There are also 48 switches in which bringing a light ends up producing **fewer** lights across the harbor. That includes 40 Wednesday changes and 8 Thursday changes. The courier contributes one immediately. The agents’ subsequent jobs determine the rest.
 
@@ -43,13 +43,13 @@ Working from [the route table](../stories/routes.csv), count the number of couri
 | 2 | 648 | 206 | 182 | 51 | 5 |
 | 3 | 216 | 136 | 58 | 3 | 0 |
 
-Try **python scripts/analyze.py** to reproduce the tables and print all nine exceptions. These are exact counts over reused decisions, not independent trials or estimates for human observers.
+Try **python scripts/analyze.py** to reproduce the tables and print all nine exceptions. Routes share earlier decisions whenever a resident has seen the same information.
 
 The [seven-day lab](LAB.md) asks a different question. A resident who does well in one simulation need not do well in another. The duration, tasks, contact constraints, incoming messages and objectives all change.
 
-## What happens on a live night?
+## What happens at the night market?
 
-The [night shift](https://zhibird.github.io/zhibirdtown/night.html#view=missions) runs ten rounds of simultaneous actions and delayed mail. One resident starts with the log. In one arm the post office delivers the enclosure. In its paired run it drops the enclosure and preserves a message cue. The players do nothing in either arm. The residents are free to react after that. The rows below cover the same six starting residents for each newspaper.
+The [night shift](https://zhibird.github.io/zhibirdtown/night.html#view=missions) runs ten rounds of simultaneous actions and delayed mail. One resident starts with the log. Play once with the weather log enclosed and once with just the message. Let the town run both nights on its own. The residents are free to react after that. The rows below cover the same six starting residents for each newspaper.
 
 | Headline | Full reach with copies | Full goal with copies | Correct votes with copies | Correct votes without copies |
 | --- | ---: | ---: | ---: | ---: |

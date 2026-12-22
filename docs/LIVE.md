@@ -1,0 +1,74 @@
+# 散场以后 · After Hours
+
+[看一局实录](https://zhibird.github.io/zhibirdtown/live.html#lang=zh) · [English instructions](#run-after-hours) · [这几局发生了什么](#三局和一场加映)
+
+## 让镇上的人回你的话
+
+在[项目主页](https://github.com/zhibird/zhibirdtown)下载并解压源码，打开终端，进入含有 README 的文件夹。需要 Python 3.11 或更新版本。实时版只用 Python 标准库。
+
+1. 把自己的 OpenAI 项目密钥设为本机环境变量 `OPENAI_API_KEY`。只需允许发送 Responses 请求。密钥留在运行 Python 的电脑上。
+2. 确认你的账户有可用 API 额度。执行下面这条命令，浏览器会打开一座新小镇。
+
+~~~sh
+python3 -m zhibirdtown.live --allow-api --budget 3 --open
+~~~
+
+3. 点「走一轮」看六个人分别去了哪里。点艾达的头像，在纸条上写一句话，例如“档案馆那张照片背面有名字吗？”，再点「送出并走一轮」。
+4. 点「对话」能看到这个人写过、收到过的消息。有时她直接回你，有时她去问别人。只有站在同一处，才听得见当面说的话。
+5. 选好轮数，点「让他们自己过」。可以中途按「本轮后停」。关闭终端或按 Control+C 结束这次游戏。模型需要时间回复，推进一轮通常比看回放慢。
+
+每轮通常有六次请求。模型给出的动作无法执行时，每个角色最多重试两次。预算按美元估算，用量接近上限时会提前停。示例中的 3 是这份存档从创建到现在的总预算。重新打开同一份存档不会清零。新存档单独计费。平台付款设置和赠金余额可在[账单概览](https://platform.openai.com/settings/organization/billing/overview)核对。
+
+你输入的纸条会随剧情发给 OpenAI，也会写进存档。请只写愿意交给模型的游戏内容。下载回放或者转给朋友时，纸条和日记也在里面。
+
+### 换一个地方接着演
+
+要是你也想看看那卷旧胶片，试试下面的命令。它从第三天上午十一点的存档开局。下一轮是 11:30。放映机、灯泡和记者都在档案馆。你决定要不要提醒艾达。
+
+~~~sh
+python3 -m zhibirdtown.live --scene note --after 63 --out runs/cinema.json --allow-api --budget 3 --open
+~~~
+
+网页实录里的「开实时局」会列出你正在看的那一刻对应的命令。每次新开一局都用新的文件名。
+
+### 继续和分享
+
+| 你想做的事 | 在项目目录运行 |
+| --- | --- |
+| 继续默认存档 | `python3 -m zhibirdtown.live --resume --allow-api --budget 3 --open` |
+| 继续档案馆那一局 | `python3 -m zhibirdtown.live --resume --allow-api --budget 3 --out runs/cinema.json --open` |
+| 把默认存档变成离线网页 | `python3 -m zhibirdtown.live --replay runs/harbor.json --html runs/story.html` |
+| 查验公开实录 | `python3 -m zhibirdtown.live_page --check` |
+
+默认存档在 `runs/harbor.json`。旁边的 `harbor.partial` 保留已经返回的决定和用量。遇到断网，保留这两项，再用同一命令加 `--resume` 继续。如果在半轮中断，重试时输入同一张纸条，才能沿用这轮已经返回的决定。
+
+## 三局和一场加映
+
+角色的职业、往事、各自手里的东西都写在[开局设定](../zhibirdtown/harbor.py)里。基特想听父亲的声音，艾达找到旧胶片，都是故事的起点。几点碰面、愿不愿意借东西、怎么回答，是模型在当时分别选的。
+
+| 版本 | 从哪里开始 | 实际发生的事 |
+| --- | --- | --- |
+| [没人插话](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=23&who=d) | 第一天 16:00 | 基特约船长第二天九点在码头唱一句。两个人都来了。 |
+| [递张纸条](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=28&who=f&cut=note) | 第二天 07:00 | 试玩者给艾达写信，说哪里有器材。皮普交出灯泡，露借出机器。露说装过灯泡，可她借出机器时，灯泡还在自己手里。 |
+| [装上灯泡](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=30&who=e&cut=lamp) | 第二天 12:30 | 新增安装动作后，露把灯泡拧进了放映机。她去档案馆时，艾达刚好出门去找她。 |
+| [加映](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=64&who=c&cut=movie) | 接着「递张纸条」第三天 11:00 的记录再走八轮 | 试玩者又问了一次。艾达先问基特的意思，13:00 开了机，在场的只有他们两个。 |
+
+三局都走到第三晚。每次接着已有的记录往下跑，新回复都可能不同。为免有人忘了赴约，后来给每个人留了一本记着约会原话的日历。又给修理工加了拧灯泡的动作。加映时，我们特意挑了两个人都在档案馆的那一刻给艾达写信。
+
+## Run After Hours
+
+Open [a replay](https://zhibird.github.io/zhibirdtown/live.html#lang=en) for free. To start a new town, open a terminal in the checkout, use Python 3.11+ and set your own `OPENAI_API_KEY` in your local environment. Run the first command above. Choose **One turn** and select a portrait. Type a note, then **Send + step**. Choose a count and **Let them play** to watch without intervention. **Stop after this** lets the current turn finish. Use **EN** to switch from Chinese. The spoken lines have English captions. The diaries and visitor notes keep their original language.
+
+- The local server binds to 127.0.0.1. Press Control+C to close it. It times out after 30 minutes of inactivity. Opening the page and reviewing past turns costs nothing.
+- Each new turn normally makes six requests. The simulation sends the characters’ observations and any visitor note to the OpenAI Responses API. Keep private data out of the game. The browser talks to the local Python server. Your key stays in that process.
+- `--budget` is a cumulative estimate in USD for one save. The server reserves the maximum reply allowance before a request. A failed request keeps its reservation. The provider's [pricing](https://developers.openai.com/api/docs/pricing) and billing ledger determine actual charges. Check your balance and payment settings before playing.
+- Use `--resume` with the same save name and scenario. Use a fresh `--out` to start another town. Use `--turns 3` in place of `--open` to run three turns in the terminal. To try rain or a broken noticeboard, choose `--scenario rain` or `--scenario quiet` on a new save.
+- The demo's **Play live** button shows how to keep every move up to the turn you are viewing and let the residents choose the next one. For example, `--scene note --after 63` restores the archive at 11:00 on day three. Give the new story its own filename. Resume that save without the scene options.
+
+### What happens behind the scenes?
+
+Each resident sees their location, nearby people, energy, belongings, mail, the town board, remembered encounters and dated messages about appointments. A person can write to someone across town, post a public notice, speak at the destination, reply to a visitor or stay silent. The server resolves movement before checking who hears speech and who can receive a gift. A line saying a bulb is installed will not put it in the projector. The `fit` action does that. Ordinary gestures such as singing, making tea or playing cards are narrated. The game tracks the listed props, locations, messages, energy, relationship scores and screenings.
+
+The [record](../stories/afterhours.json) stores each shared opening once. The first run has 90 turns. The note run shares 18, the bulb run shares 29 with the note run, and the eight-turn encore continues from turn 63 of the note run. That makes 90 + 72 + 61 + 8 = **231 distinct turns** and **1,386 recorded choices**. The original three runs had no screening. After a second visitor note in the encore, Ada started the film with just Kit in the room. We chose a moment when both people were already in the archive. The memory rules and available actions also changed between runs.
+
+Run `python3 -m zhibirdtown.live_page --check` to verify each transfer and rebuild the scene data in memory. Run without `--check` to write the public replay. Only the two sample visitor notes belong in that build.

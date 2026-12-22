@@ -2097,3 +2097,50 @@ dialog.coaching {
     scroll-padding-top: 80px;
   }
 }
+.house-link {
+  border: 1px solid #cceec45c;
+  color: #c2f0d5;
+  background: #47866c42;
+}
+.after-hours {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  color: #246550;
+  font-weight: 680;
+  margin-top: 12px;
+  text-decoration: none;
+}
+.after-hours:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1050px) {
+  #tools .lab {
+    display: none;
+  }
+}
+@media (max-width: 630px) {
+  #tools .house-link {
+    display: none;
+  }
+}
+@media (max-height: 780px) {
+  .after-hours {
+    margin-top: 7px;
+    font-size: 13px;
+  }
+}
+details.original {
+  margin: 10px 0 0;
+}
+details.original summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  color: #376659;
+}
+details.original p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4c594f;
+}

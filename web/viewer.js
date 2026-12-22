@@ -176,7 +176,7 @@
         : "",
       N.wager && event.say.includes("nine percentage points")
         ? t(
-            "按原始天气表，差距是 8.5 个百分点。这里把差距写成了 9，未说明取整。",
+            "按天气表算，差距是 8.5 个百分点。信里写的是 9。",
             "The exact gap is 8.5 percentage points. The letter gives nine without mentioning rounding.",
           )
         : "",
@@ -194,11 +194,11 @@
     ({
       town: [C.title, C.question],
       compare: [
-        t("同一周，两条时间线", "One week, two timelines"),
+        t("如果周三换个人收信", "One week, two timelines"),
         t(
           "从" +
             dayName(F.day) +
-            "起，只改变关键资料的首批收件人。看原件的传播范围和观点是否一同变化。",
+            "起，一边只给一个人发资料，一边给全镇发。到了周日，谁还没收到？",
           "On " +
             dayName(F.day) +
             ", change who gets the same document. Follow the paper trail and compare the votes.",
@@ -207,21 +207,21 @@
       cards: [
         t("证据档案", "The evidence desk"),
         t(
-          "按首次发放日查看全部资料。点击可查来源、原文摘要和每次传递。这里会显示后续日期的资料。",
+          "点一份资料，看谁传给了谁。这里也能提前看后几天的信。",
           "Open any card to see its source, first recipients and handoffs. Includes spoilers for the full week.",
         ),
       ],
       route: [
-        t("你能让所有人及时收到吗？", "Can you reach the whole town?"),
+        t("能赶在周日投票前送完吗？", "Can you reach the whole town?"),
         t(
-          "这轮你来投递关键证据。每位知情者每天限发一封，次日早上送到。争取周日表决前覆盖全部六人。",
+          "这次你来安排。每人一天能寄一封信，第二天早上才到。",
           "Deliver the key evidence yourself. Each informed resident gets one letter a day. Mail arrives next morning. Reach all six before Sunday’s vote.",
         ),
       ],
       notes: [
         t("一周之后", "After the vote"),
         t(
-          "原始发言、证据和下方的编辑核查分开展示。角色的意见不代表真实研究结论。",
+          "点开信能看到原话，再往下看它提到的资料。",
           "What the records say, what the agents said, and where those two came apart.",
         ),
       ],
@@ -233,7 +233,7 @@
       wordmark.href = "index.html#lang=" + (zh ? "zh" : "en");
       wordmark.setAttribute(
         "aria-label",
-        t("回到 zhibirdtown 游戏", "Back to zhibirdtown"),
+        t("回到送信游戏", "Back to zhibirdtown"),
       );
       wordmark.setAttribute(
         "title",
@@ -288,12 +288,16 @@
       esc(meta.seed) +
       "</span><span>" +
       t(
-        "虚构角色 · 本地回放不会发起 API 请求",
-        "Fictional residents · No API calls during playback",
+        "七天的信都在这里，随时可以回看。",
+        "All seven days of mail are available offline",
       ) +
       "</span>" +
       (archive
-        ? '<a class="source-link" href="index.html#lang=' +
+        ? '<a class="source-link" href="live.html#lang=' +
+          (zh ? "zh" : "en") +
+          '">' +
+          t("散场以后", "After hours") +
+          '</a><a class="source-link" href="index.html#lang=' +
           (zh ? "zh" : "en") +
           '">' +
           t("白天送信", "Day game") +
@@ -302,7 +306,7 @@
           '">' +
           t("夜市模拟", "Night shift") +
           '</a><a class="source-link" href="https://github.com/zhibird/zhibirdtown" target="_blank" rel="noopener noreferrer">' +
-          t("在 GitHub 查看源码与数据 ↗", "Code & data on GitHub ↗") +
+          t("在 GitHub 上看源码 ↗", "Code & data on GitHub ↗") +
           "</a>"
         : "");
     $("town").hidden = page !== "town";
@@ -475,7 +479,7 @@
         "sub",
         e.issued.length
           ? t("今天新发放：", "New releases · ") + e.issued.map(esc).join(" / ")
-          : t("今天没有直接发放的新卡。", "No direct release today."),
+          : t("今天没发新资料。", "No direct release today."),
       ) +
       h(
         "sub",
@@ -579,21 +583,21 @@
       "box margbtm",
       spread(
         "<h2>" +
-          t("周三，先把原件交给谁？", "Who should get the first copy?") +
+          t("周三，先把表交给谁？", "Who should get the first copy?") +
           "</h2>",
         h("tag posB", "18 " + t("条私信线", "single-inbox paths")),
       ) +
         h(
           "sub",
           t(
-            "每格显示周日「拿到天气表的人数 · 选对船的人数」，每次共 6 人。点任意格看回放。18 条私信线中，12 条及时传遍全镇，其余 6 条都漏了一人。",
+            "下面两个数是拿到表的人数和选对船的人数。18 次只交给一人的开局，有 12 次全镇都收到了，另 6 次各漏了一人。点一格看是哪一封信晚了。",
             "Sunday results out of six, shown as holders · correct votes. Select a cell to replay it. Twelve paths reached everyone. Six missed one person.",
           ),
         ) +
         h(
           "tablewrap",
           '<table class="proof branchgrid"><thead><tr><th>' +
-            t("首收人", "First reader") +
+            t("先给谁", "First reader") +
             "</th>" +
             archive.labels
               .map(
@@ -687,7 +691,7 @@
           h(
             "sub",
             t(
-              "点选居民查看信件。金色菱形表示已拿到关键表，虚线指向这封信的收件人。",
+              "点名字读信。金色菱形表示手里有表，虚线指向收件人。",
               "Pick a resident to read their mail. A gold diamond means they hold the key card. The dashed route follows the selected letter.",
             ),
           ) +
@@ -696,10 +700,10 @@
       h(
         "box",
         spread(
-          "<h3>" + t("关键证据到过谁手里？", "Who has the logbook?") + "</h3>",
+          "<h3>" + t("谁看过这份表？", "Who has the logbook?") + "</h3>",
           btn(
             "card:" + F.card,
-            t("查看原件和投递链 ↗", "Source and handoffs ↗"),
+            t("查查这封信怎么来的 ↗", "Source and handoffs ↗"),
             "jump",
           ),
         ) +
@@ -707,7 +711,7 @@
             "sub",
             day < F.day
               ? t(
-                  "两条线在发放前完全相同。",
+                  "周三以前，两边的信完全一样。",
                   "Both timelines are identical before release.",
                 )
               : names(seen),
@@ -935,7 +939,7 @@
                 "muted",
                 "◆ " +
                   t(
-                    "读过关键表，点任意一票看对照。",
+                    "看过表。点一票，把两边摆在一起看。",
                     "has a copy. Click a vote for its paired letter.",
                   ),
               ),
@@ -953,12 +957,12 @@
       h(
         "box read",
         "<h3>" +
-          t("能从对照中判断什么？", "What does this contrast show?") +
+          t("为什么有人改了票？", "What does this contrast show?") +
           "</h3>" +
           "<p>" +
           t(
-            "相同人物、证据、通路与日程，分支前逐条复用原信。分支后，模型可以自行选收件人、证据、立场和下一步。人数变化描述这一次模拟；不等同于对真实研究团队的因果估计。",
-            "Both worlds start with the same people, evidence, contacts and schedule. Earlier turns are reused exactly. After release, each agent chooses a recipient, a card, a position and a next step. This describes a simulated run, not a causal estimate about real voters.",
+            "周三以前，两边的人收到同样的信。周三一边全镇发，一边只发给一人。之后谁收到什么，要看邻居把信寄给谁。",
+            "Both weeks start with the same people and letters. On Wednesday the post office changes who gets the log. Follow the letters from there.",
           ) +
           "</p>",
       )
@@ -974,7 +978,7 @@
           h(
             "muted",
             t(
-              "完整一周 · 点击查看投递链",
+              "看这一周谁给谁写了信",
               "Full week · open a card to trace its route",
             ),
           ),
@@ -1095,9 +1099,9 @@
                 " 个不同回合。包含格式重试在内共 " +
                 meta.usage.calls +
                 (meta.reusedTurns
-                  ? " 次新请求，复用 " + meta.reusedTurns + " 个原始回合。"
+                  ? " 次新请求，沿用 " + meta.reusedTurns + " 个原始回合。"
                   : " 次模型请求。") +
-                "各角色共用一个模型，独立保存信箱。",
+                "六个人各自收信。",
               "42 letters per path. " +
                 meta.distinct +
                 " unique turns after sharing the prefix, " +
@@ -1112,8 +1116,8 @@
           h(
             "sub",
             t(
-              "角色发言可能有误。信件跟踪验证的是收件顺序与卡片可见性，不保证发言内容正确。",
-              "Agents may make mistakes. The audit verifies receipt and card availability, not the truth of a speaker’s interpretation.",
+              "想核对信里的数字？点信旁边的资料。",
+              "The receipt tells you who got the log. Open the log to check the sender’s arithmetic.",
             ),
           ) +
           '<p class="muted" style="overflow-wrap:anywhere">SHA-256 · ' +
@@ -1203,7 +1207,7 @@
         ) +
         h(
           "sub",
-          t("周日表决前读过的人", "Holders at the Sunday vote") +
+          t("投票前看过表的人", "Holders at the Sunday vote") +
             " · " +
             names(holders(side, 7, k)),
         ) +
@@ -1240,7 +1244,7 @@
           h(
             "sub",
             t(
-              "这是合并所有航次的准点率。风浪和平静天气各算一半，赢家会变吗？",
+              "把每趟船都算在一起，Spark 领先。要是两种天气各占一半呢？",
               "Those are the pooled rates. Does the winner change when each type of weather counts equally?",
             ),
           ) +
@@ -1255,12 +1259,7 @@
   }
   function startGuess() {
     modal(
-      mono(
-        t(
-          "玩家投票 · 不影响模拟",
-          "Your ballot · separate from the simulation",
-        ),
-      ) +
+      mono(t("先猜一下", "Your ballot · separate from the simulation")) +
         "<h2>" +
         esc(C.question) +
         "</h2><p>" +
@@ -1275,7 +1274,7 @@
         h(
           "sub",
           t(
-            "选一个猜测，揭开分层记录。只靠总数还不足以算出答案。",
+            "选一艘船，看看两种天气下各自的准点率。",
             "Make a guess to reveal the breakdown. The totals alone are insufficient.",
           ),
         ),
@@ -1294,11 +1293,11 @@
               ? t("猜中了。", "That matches the ledger.")
               : guess === "B"
                 ? t(
-                    "只看合并数据，暂不判断是合理的。",
+                    "光看报纸，确实还猜不出来。",
                     "From the headline alone, it is reasonable to wait.",
                   )
                 : t(
-                    "合并航次的赢家与等权比较的赢家不同。",
+                    "两种天气各算一半，名次就倒过来了。",
                     "The pooled result reverses when each condition gets equal weight.",
                   )),
         )
@@ -1306,7 +1305,7 @@
     const gap = (ranked[0].balanced - ranked[1].balanced) * 100;
     return h(
       "box read",
-      mono(t("复核 · 虚构账本", "Audit · synthetic ledger")) +
+      mono(t("算一遍", "Audit · synthetic ledger")) +
         "<h2>" +
         ranked[0].name +
         t(
@@ -1354,20 +1353,20 @@
         ) +
         "<p>" +
         t(
-          "分别计算两种天气的准点率，再取简单平均。Spark 有更多航次在平静水面上，合并后优势被放大。两组里都是 Mist 领先。这是辛普森悖论的一个例子。",
+          "两种天气里，Mist 都更准点。可 Spark 有 100 趟是晴天，Mist 只有 10 趟。把所有趟数加在一起，名次就反了。",
           "Average the two within-weather rates for each boat. Spark had more calm-water trips, so pooling flips the ranking even though Mist leads in both groups. This is an example of Simpson’s paradox.",
         ) +
         "</p>" +
         h(
           "sub",
           t(
-            "这只回答账本中的算术题，不能判断更换船或船员的因果效果。",
-            "This answers a question about the ledger. It does not establish a causal effect of the boat or crew.",
+            "把晴天和风浪天的两个百分数相加，再除以二。",
+            "For each boat, add its two rates and divide by two.",
           ),
         ) +
         h(
           "badges marg",
-          btn("chooseDay", t("到周三看原件", "See Wednesday"), "go") +
+          btn("chooseDay", t("到周三看原表", "See Wednesday"), "go") +
             btn("nav:compare", t("对照选票", "Compare votes"), "quiet"),
         ),
     );
@@ -1376,14 +1375,14 @@
     if (!N.wager.runs?.length) return "";
     return h(
       "box read",
-      mono(t("稳健性检查", "Robustness check")) +
+      mono(t("三次试投", "Three runs")) +
         "<h2>" +
-        t("谁拿到了表，谁算对了？", "Who had the log? Who called it?") +
+        t("谁拿到了表，谁选对了船？", "Who had the log? Who called it?") +
         "</h2>" +
         h(
           "sub",
           t(
-            "每行是一次完整周日表决。前两列是六人中见到原件、投给 Mist 的人数，末列是见过原件的人中投给 Mist 的比例。",
+            "一行是一周。前两列是收到表的人数和投给 Mist 的人数。最后一列只看收到表的人，算其中有多少比例投了 Mist。",
             "Each row is a Sunday vote. The first counts are out of six residents. The last column counts Mist votes among people with the log.",
           ),
         ) +
@@ -1423,8 +1422,8 @@
         h(
           "sub",
           t(
-            "表中固定由艾达首收。三轮实验使用同一模型，编号仅用来区分重复运行，不能视为独立人类样本。",
-            "This table holds Ada as first recipient. Run labels identify separate model calls, not reproducible provider seeds or independent human samples.",
+            "这里三次都先把表交给艾达。点编号切换。",
+            "Ada gets the first copy in all three runs. Each column follows a different week.",
           ),
         ),
     );
@@ -1481,13 +1480,13 @@
     modal(
       mono("zhibirdtown / TinyTroupe") +
         "<h2>" +
-        t("一封信，一天后送到。", "One letter. Delivered tomorrow.") +
+        t("周六寄出的信，周日早上到。", "One letter. Delivered tomorrow.") +
         "</h2><p>" +
         esc(C.intro) +
         "</p>" +
         "<p>" +
         t(
-          "每天，每位角色只向自己的一个联系人发一封信，附上一张已持有的卡。原件不会被移走，信件次日才进入收件人的记忆。表决在当天发信时记录。周日发出的信赶不上末次投票。",
+          "一人一天寄一封信，可以附上自己手里的资料。对方第二天早上收到。周日寄的信已经赶不上投票了。",
           "Each morning residents receive yesterday’s mail and any scheduled cards. Each may send a copy of one card they hold to one contact, along with a note. Votes are recorded before delivery. Sunday’s letters arrive too late to affect the final vote.",
         ) +
         "</p>" +
@@ -1498,7 +1497,7 @@
             esc(K[F.card].title) +
             "」在一条线只发给" +
             title(F.first) +
-            "，在另一条线发给所有人。点击居民、日期、证据卡或切换时间线，查看真实模拟记录。",
+            "，另一边全镇都收到了。点一个人，看看他的信箱。",
           "On " +
             dayName(F.day) +
             ", " +
@@ -1510,21 +1509,21 @@
           ? h(
               "note",
               t(
-                "本场采用轮换联络。每人今天不能再寄给自己昨天的收件人。投票选项的显示顺序按角色和日期轮换。",
+                "昨天寄过的人，今天要换一个。票上的选项也会换顺序。",
                 "In this case, senders cannot repeat yesterday’s contact. Ballot order rotates by resident and day.",
               ),
             )
           : "") +
         "<p>" +
         t(
-          "模拟使用微软 TinyTroupe 的角色、记忆和世界时钟，自定义策略负责生成受约束的口信。本页只回放存档。「送信挑战」采用同一联系人网络，只重算通路，不伪造角色的新观点。",
+          "七天的来信都由 TinyTroupe 保存。玩送信挑战时，可以另排路线，看最快几天送完。",
           "TinyTroupe supplies people, episodic memory and the clock. A custom policy proposes constrained letters. This viewer replays a stored run. Play mode recomputes routes on the same network without inventing new opinions.",
         ) +
         "</p>" +
         h(
           "sub",
           t(
-            "键盘 · ← → 切换日期，空格播放。",
+            "按左右键换天，按空格播放。",
             "Keyboard · ← → step through days. Space toggles playback.",
           ),
         ) +
@@ -1629,7 +1628,7 @@
         h(
           "sub",
           t(
-            "你只能重排信件，不能替任何角色改票。",
+            "这次只看送信速度。",
             "Delivery only. You cannot rewrite the agents’ votes.",
           ),
         ) +
@@ -1673,7 +1672,7 @@
                 (all
                   ? limit === d
                     ? t("最短路径达成！", "Fastest possible delivery!")
-                    : t("全员收到！", "Everyone got a copy!")
+                    : t("全镇都收到了！", "Everyone got a copy!")
                   : t("表决时间到了。", "Time to vote.")) +
                 "</h3>"
             : kn
@@ -1728,11 +1727,11 @@
           "note",
           (limit
             ? t(
-                "从这里出发，最快可以全员收到的时间是",
+                "最快能送完的时间是",
                 "Earliest possible delivery to all six · ",
               ) + (limit <= 7 ? dayName(limit) : t("周日之后", "after Sunday"))
             : t(
-                "从这里出发无法覆盖所有人",
+                "从这里出发，有人收不到信",
                 "This network cannot reach everyone from here",
               )) +
             t(
@@ -1751,8 +1750,8 @@
         h(
           "sub",
           t(
-            "沿用真实模拟中的联系人。金色圆点代表已持有原件。转发是复制，重复投递不会增加覆盖面。",
-            "Same contacts as the recorded run. Gold markers mean informed. Forwarding makes a copy. Duplicate deliveries do not expand reach.",
+            "金点表示手里已经有一份。把下一封寄给还没收到的人吧。",
+            "Gold means the person has a copy. Pick someone without a gold marker to reach a new reader.",
           ),
         ) +
         "<hr>" +

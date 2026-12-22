@@ -161,9 +161,9 @@
     '<div class="replayline"><span>' + k + "</span><b>" + v + "</b></div>";
   const startName = (s) =>
     ({
-      single: t("一人持表", "One reader"),
-      all: t("全员持表", "All six"),
-      blank: t("无人持表", "No copies"),
+      single: t("只有一人有表", "One reader"),
+      all: t("六个人都有表", "All six"),
+      blank: t("无人有表", "No copies"),
       edition: t("继承白天结局", "From your edition"),
     })[s];
   const power = (v, c = "") =>
@@ -248,28 +248,28 @@
       [
         t("港口初夜", "The first night"),
         t(
-          "艾达拿到了原表，镇报却支持 Spark。先旁观一晚，留意第一封信。",
+          "镇报说 Spark 赢了。艾达手上有天气表，看看她先寄给谁。",
           "Ada has the log but the paper backs Spark. Watch the first letter and let the town work.",
         ),
       ],
       [
         t("最后半小时", "Half an hour late"),
         t(
-          "米娜先收表。不帮忙时，六人都能拿到，但有三人来不及改票。你能只出手一次吗？",
+          "米娜先拿到表。没人帮忙的话，有三人来不及改票。试试只出手一次。",
           "Mina starts with the log. Without help all six get it but three stay undecided. Fix that in one visit.",
         ),
       ],
       [
         t("无人寄出的信", "An unsent letter"),
         t(
-          "头版留白。露忙着给码头挂灯，独自保管着原表。试着用两次拜访救场。",
+          "报纸没写哪艘船赢。只有露拿到了表，她却在忙着挂灯。你打算先去找谁？",
           "The headline is blank. Rue is busy with the lights and holds the only copy. Try to save the evening in two visits.",
         ),
       ],
       [
         t("暴雨截邮", "Rain on the mail"),
         t(
-          "接续白天的 bBa 结局。邮局拦下所有附件，只剩三次亲自投递的机会。",
+          "三个人没收到表，雨水又打湿了邮包。你还能亲手送三份。",
           "Continue day route bBa. The post office drops every attachment. You have three hand deliveries left.",
         ),
       ],
@@ -279,7 +279,7 @@
     return (
       txtShort(
         t(
-          "选择一晚，从 18:00 重开。每个挑战都要六人持表并投对，再点八盏灯。数字是最少需要的干预次数。",
+          "每晚六点开始。让六个人都拿到表、选对船，另外挂八盏灯。左边的数字是过关最少要帮几次忙。",
           "Choose a new 18:00 start. Reach six readers, six correct votes and eight new lights. The number shows the minimum interventions needed.",
         ),
       ) +
@@ -320,18 +320,18 @@
           ? title[1]
           : settings.scenario === "edition"
             ? t(
-                "白天的头版已经送到。今晚从你留下的原表、灯笼和选票开始。",
+                "天刚黑。白天的灯还亮着，收到表的人也都还留着那份表。",
                 "Your edition just landed. Start with the log holders, lights and votes you left behind.",
               )
             : settings.paper === "B"
               ? t(
-                  "镇报把头版留白了。截稿之后，六人能找出船名，点亮码头吗？",
+                  "编辑空着标题等消息。还有人顾得上挂灯吗？",
                   "The paper left a blank. Can the neighbors find the winner and light the quay?",
                 )
               : t(
                   "镇报说 " +
                     shot(settings.paper) +
-                    " 赢了。六位居民能靠自己查清这件事，再把码头点亮吗？",
+                    " 赢了。等到收摊，他们还这么想吗？",
                   "The paper’s pick is " +
                     shot(settings.paper) +
                     ". Can the neighbors check it and light the quay on their own?",
@@ -340,32 +340,32 @@
       '<div class="carddata">' +
       mini(t("开场条件", "Opening conditions")) +
       strip(
-        t("天气原表", "Weather log"),
+        t("天气表", "Weather log"),
         settings.scenario === "single"
           ? name(ids.indexOf(settings.source))
           : startName(settings.scenario),
       ) +
       strip(
-        t("信件附件", "Attachments"),
+        t("寄信时", "Attachments"),
         settings.copies ? t("正常投递", "Delivered") : t("拦截", "Dropped"),
       ) +
       strip(
         t("目标", "Goal"),
         t(
-          "全员持表投对 · 再挂 " + data.target + " 盏灯",
+          "六人都选对，再挂 " + data.target + " 盏灯",
           "6 informed & correct · +" + data.target + " lights",
         ),
       ) +
       "</div>" +
       text(
         t(
-          "点播放旁观。点人物可暂停、读记忆，或用三次机会递表、送茶、帮忙点灯。",
+          "点播放看他们忙什么。想帮谁，就点他的名字。今晚能帮三次。",
           "Press play to watch. Select a person to pause, read their memory or spend one of three deliveries on a log, tea or light.",
         ),
       ) +
       '<div class="sides">' +
       button("setup", t("改开局", "Set up")) +
-      button("proof", t("看原表", "Weather log")) +
+      button("proof", t("看天气表", "Weather log")) +
       "</div>" +
       '<div class="base awaken">' +
       button(
@@ -391,10 +391,7 @@
   function cueText(a) {
     if (!a) return t("还没有行动", "No action yet");
     if (!a.model)
-      return t(
-        "规则动作 · 精力耗尽，必须休息",
-        "Rule · Out of energy. Rest required.",
-      );
+      return t("累坏了，这轮得歇歇。", "Rule · Out of energy. Rest required.");
     if (!a.noticed) return t("今轮信箱是空的", "No new mail");
     return (
       t(
@@ -418,13 +415,13 @@
       a = ended ? p.trail.at(-1) : next.log.at(-1).actions[i];
     const owns = ended ? p.has : a.hadLog;
     const status = owns
-      ? tag(t("持有原表", "Has log"), "sky")
-      : tag(t("尚无原表", "No log"), "warm");
+      ? tag(t("手里有表", "Has log"), "sky")
+      : tag(t("还没拿到表", "No log"), "warm");
     const hasMail = p.inbox.length > 0;
     const feed = hasMail
       ? p.inbox.map((m) => name(m.from)).join(t("、", ", "))
       : t("无", "None");
-    const color = t("本轮打算", "Planned action");
+    const color = t("接下来", "Planned action");
     return (
       '<div class="byline"><b>' +
       atTime(tick) +
@@ -463,7 +460,7 @@
         : "<hr>" +
           mini(
             t(
-              "你的干预 · 余 " + current.stamps + " 次",
+              "今晚还能帮 " + current.stamps + " 次",
               "Your delivery · " + current.stamps + " left",
             ),
           ) +
@@ -472,12 +469,10 @@
             .map((key, k) =>
               button(
                 "gift:" + key,
-                [t("递原表", "Log"), t("送热茶", "Tea"), t("帮点灯", "Lamp")][
-                  k
-                ] +
+                [t("送表", "Log"), t("送热茶", "Tea"), t("帮点灯", "Lamp")][k] +
                   "<small>" +
                   [
-                    t("立即持表", "Proof"),
+                    t("立即有表", "Proof"),
                     t("精力回满", "Full energy"),
                     t("灯笼 +1", "+1 light"),
                   ][k] +
@@ -500,7 +495,7 @@
               )
             : '<p class="helper">' +
               t(
-                "每轮选一件或跳过。选好后点「走一轮」执行。",
+                "选好一件事，点「走一轮」。也可以什么都不选。",
                 "Optional. Press Step to commit one visit and all six actions.",
               ) +
               "</p>") +
@@ -529,11 +524,11 @@
       t("六人行动", "Six actions") +
       "</div>" +
       "<h2>" +
-      t("今晚，大家各忙各的", "A harbor at work") +
+      t("这半小时谁去哪儿？", "A harbor at work") +
       "</h2>" +
       txtShort(
         t(
-          "点任一居民看他的计划，时钟会停下来。",
+          "点名字就能暂停，看看他打算干什么。",
           "Select anyone to pause and inspect their plan.",
         ),
       ) +
@@ -579,43 +574,43 @@
       "</div>" +
       "<h2>" +
       (r.complete
-        ? t("灯火通明，船笛响了", "A bright send-off")
+        ? t("灯都亮了，赶上了！", "A bright send-off")
         : r.reach < 6
-          ? t("还有人没看过原表", "Someone missed the log")
+          ? t("还有人没看过天气表", "Someone missed the log")
           : r.correct < 6
-            ? t("原表到了，意见仍不同", "Same log, different votes")
+            ? t("还有人没来得及改票", "Same log, different votes")
             : t("最后几盏灯没亮", "A few lights short")) +
       "</h2>" +
       txtShort(
         missed.length
-          ? t("还在等原表　", "Waiting for proof · ") +
+          ? t("还在等天气表　", "Waiting for proof · ") +
               missed.join(t("、", ", "))
           : t(
-              "六人都在船离港前拿到了原表。",
+              "末班船开走前，六人都收到了表。",
               "All six had the weather log before departure.",
             ),
       ) +
-      row(t("收到原表", "Read the log"), r.reach + "/6") +
+      row(t("收到天气表", "Read the log"), r.reach + "/6") +
       row(t("投对的居民", "Correct votes"), r.correct + "/6") +
       row(t("亮灯数", "Lanterns"), r.lights + "/" + game.goal) +
-      row(t("原件投递次数", "Copies delivered"), r.copies) +
+      row(t("收到几份表", "Copies delivered"), r.copies) +
       (test >= 0
         ? row(
             best
-              ? t("达成最少干预", "Minimum reached")
-              : t("你的干预 / 最少需要", "Visits / Minimum"),
+              ? t("刚好用够", "Minimum reached")
+              : t("你帮了几次 / 最少几次", "Visits / Minimum"),
             spent + " / " + test,
           )
         : "") +
       note(
         t(
-          "投票在送达之前。精力耗尽的人必须喝茶，原票保留到下次自主行动。",
+          "投完票才收信。体力用完的人，下一轮还得歇一歇才能改票。",
           "Voting comes before delivery. Exhausted residents must rest and keep their previous vote.",
         ),
       ) +
       button(
         "pair",
-        icon("fork") + t("只改邮局规则，再看一晚", "Compare mail policies"),
+        icon("fork") + t("如果信里没夹表呢？", "Compare mail policies"),
         "block main",
       ) +
       '<div class="sides">' +
@@ -655,6 +650,11 @@
       '<span class="nav-label">' +
       t("白天送信", "Day game") +
       "</span></a>" +
+      '<a class="house-link" href="live.html#lang=' +
+      (zh ? "zh" : "en") +
+      '">' +
+      t("散场以后", "After hours") +
+      "</a>" +
       buttonIcon("setup", "sliders", t("开局", "Set up")) +
       buttonIcon("pair", "fork", t("对照", "Compare")) +
       buttonIcon("help", "help", t("规则", "Rules")) +
@@ -679,9 +679,9 @@
       weatherLabel() +
       "</span></div>" +
       '<div class="stats">' +
-      metric("mail", t("原表", "Logs"), m.reach + "/6") +
+      metric("mail", t("天气表", "Logs"), m.reach + "/6") +
       metric("lamp", t("灯笼", "Lights"), m.lights + "/" + game.goal) +
-      metric("bird", t("干预次数", "Visits"), current.stamps + "/3") +
+      metric("bird", t("还能帮忙", "Visits"), current.stamps + "/3") +
       "</div>";
     $("crew").innerHTML = ids
       .map((k, i) =>
@@ -723,7 +723,7 @@
     $("art").setAttribute(
       "aria-label",
       t(
-        "夜市实时地图，按数字键 1 到 6 查看居民。",
+        "点名字，或按 1 到 6 选人。",
         "Night map. Use 1 to 6 to inspect the residents.",
       ),
     );
@@ -769,7 +769,7 @@
         "<h3>" + t("这一晚的轨迹", "One night on the quay") + "</h3>",
         sub(
           t(
-            "每格显示持表人数 · 灯数。点已完成的时间可以回到当时。",
+            "上面是时间，下面是收表人数和灯数。点时间就能回去。",
             "Holders · lights. Select a time to go back.",
           ),
         ),
@@ -794,8 +794,8 @@
       '<div class="flex hidephone">' +
       tag(
         settings.copies
-          ? t("附件正常", "Copies on")
-          : t("拦截附件", "Copies off"),
+          ? t("照常送信", "Copies on")
+          : t("抽走表", "Copies off"),
         "warm",
       ) +
       "<span>" +
@@ -811,7 +811,7 @@
     $("colophon").innerHTML =
       "<span>" +
       t(
-        "本机实时模拟 · 使用预先生成的角色策略 · 无在线推理",
+        "夜市用录好的决定，断网也能玩",
         "Local real-time simulation · Recorded NPC policies · No live inference",
       ) +
       "</span>" +
@@ -1027,7 +1027,7 @@
     display();
     toast(
       action === "-"
-        ? t("本轮不干预", "Observing this turn")
+        ? t("本轮不帮忙", "Observing this turn")
         : t("已安排　", "Queued · ") + orderName(action),
     );
   }
@@ -1044,13 +1044,13 @@
       '<form id="settings"><div class="setup">' +
       field(
         "scenario",
-        t("谁有原表", "Initial evidence"),
+        t("谁有天气表", "Initial evidence"),
         validStart.map((k) => [k, startName(k)]),
         settings.scenario,
       ) +
       field(
         "source",
-        t("单人首收人", "First reader"),
+        t("谁先拿到表", "First reader"),
         ids.map((id, i) => [id, name(i)]),
         settings.source,
       ) +
@@ -1064,15 +1064,15 @@
         "attachments",
         t("邮局规则", "Postal policy"),
         [
-          ["on", t("允许转寄原表", "Allow copies")],
-          ["off", t("只送口信，拦截附件", "Intercept attachments")],
+          ["on", t("允许转寄天气表", "Allow copies")],
+          ["off", t("只送信，把表拿掉", "Intercept attachments")],
         ],
         settings.copies ? "on" : "off",
       ) +
       "</div></form>" +
       note(
         t(
-          "重开会从 18:00 开始。若从白天结局进入夜市，可以继承当时的持表状态、票数和灯笼。",
+          "从傍晚六点重来。从白天接着玩，灯数、选票和每个人手里的表也会带过来。",
           "A new shift begins at 18:00. Enter from a finished day game to carry over its log holders, votes and lights.",
         ),
       ) +
@@ -1089,7 +1089,7 @@
     return (
       txtShort(
         t(
-          "哪艘船在平静与风浪各占一半时更准点？",
+          "如果晴天和风浪天各跑一半，哪艘船更准点？",
           "Which ferry has the higher on-time rate, weighting calm and rough weather equally?",
         ),
       ) +
@@ -1112,18 +1112,18 @@
       "</th><td>55%</td><td>63.5%</td></tr></tbody></table></div>" +
       note(
         t(
-          "正确答案是 Mist。原报合并所有航次才得出 Spark 83.6%、Mist 33.6%。收到说法与持有原表是两件事。",
-          "Mist is correct. Pooling all voyages gives the paper’s Spark 83.6% vs Mist 33.6%. Hearing a claim does not put the original in your bag.",
+          "镇报把每一趟都算在一起，Spark 就赢了。两种天气各占一半，赢的却是 Mist。",
+          "Mist wins when both kinds of weather count equally. The paper lumped all trips together and got 83.6% for Spark and 33.6% for Mist.",
         ),
       )
     );
   }
   function rules() {
     return (
-      mini(t("夜市 · 每轮半小时", "Night shift · Half an hour per turn")) +
+      mini(t("末班船晚上十一点开", "Night shift · Half an hour per turn")) +
       text(
         t(
-          "从 18:00 到 23:00，共十轮。你可以全程旁观，也可任选三轮派出邮鸟。目标是全员持表、六人都投对票、至少再点亮 " +
+          "一晚十轮，每轮半小时。让六个人都拿到表、选对船，再添 " +
             data.target +
             " 盏灯。",
           "Ten turns from 18:00 to 23:00. Watch or intervene on three turns. Aim for six readers, six correct votes and " +
@@ -1133,37 +1133,37 @@
       ) +
       text(
         t(
-          "点居民暂停。邮鸟可以送原表、把一人的精力补满，或直接帮忙挂一盏灯。选好后可以撤销。按「走一轮」或播放时才结算。",
+          "点名字暂停。可以送表、送杯热茶补满体力，或者挂灯。想好了就按「走一轮」。",
           "Select a resident to pause. Give them an original, refill their energy or hang one light. Cancel before stepping or playing to undo the order.",
         ),
       ) +
       text(
         t(
-          "每位居民根据自己的信箱、联系人、精力和头版作决定。寄信消耗一点精力，挂灯消耗两点，喝茶恢复到四点。精力为零就休息。蓝色信封代表持有原表。",
+          "寄信花一点体力，挂灯花两点。喝茶能回满四点。蓝信封表示手里有表。",
           "Residents choose from their own mail, the public headline and energy. Mail costs one, building costs two, tea restores four. At zero, a resident must rest. Blue envelopes mark log holders.",
         ),
       ) +
       text(
         t(
-          "居民先决定，再行动。所有信件在半小时结束时一起送达。刚拿到的表要等下轮才能影响投票。",
+          "先投票，后收信。这一轮拿到表，下一轮才能改票。",
           "Decisions precede movement. All deliveries land at the end of the half hour. New evidence can first affect the next ballot.",
         ),
       ) +
       note(
         t(
-          "空格播放或暂停。方向键左右回退或前进。数字 1 到 6 选择居民。切换标签时会暂停。",
+          "空格暂停或播放。左右键前后走一轮。按 1 到 6 选人。",
           "Space plays or pauses. Arrow keys step. Keys 1–6 select residents. Switching tabs pauses the clock.",
         ),
       ) +
       '<div class="sides">' +
-      button("proof", t("天气原表", "Weather log")) +
+      button("proof", t("天气表", "Weather log")) +
       button("method", t("查看原理", "Method")) +
       "</div>"
     );
   }
   function recordBody(p, i) {
     const labels = [
-      t("收到原表", "First copy"),
+      t("收到天气表", "First copy"),
       t("已挂灯笼", "Built"),
       t("目前一票", "Last vote"),
     ];
@@ -1171,7 +1171,7 @@
       p.source === "start"
         ? t("开场", "Opening")
         : p.source === "bird"
-          ? t("邮鸟", "Courier")
+          ? t("邮差", "Courier")
           : p.source
             ? name(ids.indexOf(p.source))
             : "—";
@@ -1202,7 +1202,7 @@
                 mini(name(m.from) + " → " + name(i)) +
                 text(say(data.policies[m.code])) +
                 (m.cue === "W"
-                  ? tag(t("附有原表", "Original included"), "sky")
+                  ? tag(t("附有天气表", "Original included"), "sky")
                   : m.failed
                     ? tag(t("附件丢失", "Copy lost"), "warm")
                     : tag(t("只有口信", "No attachment"))) +
@@ -1214,7 +1214,7 @@
       t("行动记忆", "Action history") +
       "</h3>" +
       (!p.trail.length
-        ? text(t("还没有结算过的行动。", "No completed turns yet."))
+        ? text(t("这一晚刚开始。", "No completed turns yet."))
         : p.trail
             .slice()
             .reverse()
@@ -1238,14 +1238,14 @@
     return (
       txtShort(
         t(
-          "每一条都来自已完成的半小时。回到任意时刻后，继续播放可复现原走法，改选会分叉。",
+          "点过去的时间能重看。想试另一种办法，换个选择再走一轮。",
           "Each row is a finished half-hour. Rewind to replay the same visits or change one and branch.",
         ),
       ) +
       (!current.log.length
         ? note(
             t(
-              "先按「走一轮」看第一批信。",
+              "先走一轮，看看谁会来信。",
               "Step once to see the first deliveries.",
             ),
           )
@@ -1263,9 +1263,9 @@
                   t(
                     "新增灯笼 " +
                       l.lamps +
-                      " · 送达原表 " +
+                      " · 送达天气表 " +
                       l.copies +
-                      " · 新持表人 ",
+                      " · 新有表人 ",
                     "Lights added " +
                       l.lamps +
                       " · Delivered copies " +
@@ -1355,7 +1355,7 @@
     return (
       txtShort(
         t(
-          "使用相同的头版、初态和已经执行的邮鸟操作。未走完的轮次按旁观推演，待执行的选择不计。左侧从 18:00 开始，右侧到 23:00。",
+          "同一晚过两遍，一遍照常送信，一遍把信里的表抽走。你已经做过的事都保留。剩下的时间先看他们自己怎么做。",
           "Same headline, opening state and completed player actions. Unplayed turns are simulated with no intervention. A queued action is excluded. Read the charts from 18:00 to 23:00.",
         ),
       ) +
@@ -1366,7 +1366,9 @@
             '<div class="tile"><h3>' +
             (j ? closed : open) +
             "</h3>" +
-            sub(t("每轮持有原表的人数", "Log holders at each turn")) +
+            sub(
+              t("每半小时数一次，几个人拿到了表？", "Log holders at each turn"),
+            ) +
             bars(s, !j) +
             "</div>",
         )
@@ -1379,48 +1381,46 @@
       "</th><th>" +
       t("无附件", "Words") +
       "</th></tr></thead><tbody>" +
-      row(t("持表人数", "Holders"), "reach") +
+      row(t("拿到表的人", "Holders"), "reach") +
       row(t("答对人数", "Correct"), "correct") +
       row(t("灯笼总数", "Lights"), "lights") +
-      row(t("原表投递次数", "Copies by mail"), "copies") +
+      row(t("寄出几份表", "Copies by mail"), "copies") +
       row(t("附件拦截次数", "Lost copies"), "lost") +
       "</tbody></table>" +
       note(
         (firstChanged < 0
-          ? t("两条线的持表名单始终相同。", "Holder lists never diverged.")
+          ? t("两晚拿到表的都是同一批人。", "Holder lists never diverged.")
           : t(
-              "持表名单首次不同在 " + atTime(firstChanged) + "。",
+              "从这里开始有人没收到表了　" + atTime(firstChanged) + "。",
               "First different inventories at " + atTime(firstChanged) + ". ",
             )) +
           (names.length
-            ? t("最终选票不同的人　", "Different final votes · ") +
+            ? t("改了票的人　", "Different final votes · ") +
               names.join(t("、", ", "))
             : t("最终选票相同。", "The final votes match.")),
       ) +
       txtShort(
         t(
-          "拦下的是角色信件里的复印件，玩家亲自送去的原表仍然有效。拦截不会改写原信，后续决定可以随收件情况变化。",
+          "口信照常送到。你亲手送的表也还在。看看少了哪一份复印件，谁就改了票。",
           "Only mailed attachments are intercepted. Hand-delivered originals still work. The letter still arrives. Later actions can change with the inbox.",
         ),
       ) +
       '<div class="sides">' +
       button(
         "watch:on",
-        t("回放 · 正常送达", "Watch with copies"),
+        t("看照常送信的那晚", "Watch with copies"),
         "btn main",
       ) +
-      button("watch:off", t("回放 · 只送口信", "Watch without copies")) +
+      button("watch:off", t("看只送口信的那晚", "Watch without copies")) +
       "</div>"
     );
   }
   function method() {
     return (
-      mini(
-        t("有限策略 · 浏览器实时结算", "Recorded policies · Live simulation"),
-      ) +
+      mini(t("他们怎么选下一步？", "How a turn works")) +
       text(
         t(
-          "模型为六位角色分别选择动作、目标偏好、选票、情绪和一条双语台词。游戏按当前状态查找相应决定，计算收件人、路程、精力、灯笼和下一轮信箱。没有在线推理。",
+          "居民先看信，再决定去哪儿。比如，手里只剩一点体力，能寄信，却挂不了灯。夜市从录好的动作里选出符合眼下情况的那一个。",
           "A model picked actions, target preferences, ballots, moods and bilingual lines for six roles. The game matches observations to those policies and computes actual recipients, travel, energy, lamps and future mail locally.",
         ),
       ) +
@@ -1437,20 +1437,20 @@
       ) +
       text(
         t(
-          "每个角色能看见自己的原表、精力是否见底、码头是否够亮、头版和一封优先来信的类别与信任标记。优先顺序为原表、索要原表、船名主张、点灯邀请。同级优先可信联系人。",
-          "A resident sees their own evidence, fatigue, whether the lighting goal has been met, the headline, and the category and trust flag of one incoming letter. The attention order is proof, requests for proof, endorsements, then invitations. Trust breaks ties.",
+          "同时来了几封信，会先读带表的。再看谁想要表、谁来谈船，最后才看挂灯的邀请。同样的事，先看熟人的信。",
+          "A weather log comes first, then requests for a copy, claims about a boat and invitations to hang lights. A friend’s letter wins a tie.",
         ),
       ) +
       text(
         t(
-          "附原表加两点信任。持表人对相符或相悖的船名口信加一或减一。角色可回信、找最久没联系的人或最信任的联系人。信任只在各自记录里生效。",
-          "Sending a verified copy earns two trust points. A holder gives one point for a matching claim and takes one for a conflicting one. An actor can reply or approach a trusted or least-recently contacted neighbor. Each trust record is private.",
+          "寄来天气表，信任加两点。只说船名，收信人拿手上的表一对，答对加一点，答错减一点。",
+          "Send the log to earn two trust points. Name a boat and a reader with the log can check your claim. A correct answer earns one point. A mistake costs one.",
         ),
       ) +
       note(
         t(
-          "这是一段虚构的机制演示。模型没有读取整封来信来生成新台词。角色可能重复自己，也可能带着错误的解释投对票。",
-          "This is a fictional demonstration. Mail is classified into signals, without a fresh reading by a model during play. Residents can repeat themselves or explain a correct vote poorly.",
+          "想和居民自由聊天，试试「散场以后」的实时版。",
+          "To talk to a resident in your own words, start a live game of After Hours.",
         ),
       )
     );
@@ -1469,7 +1469,7 @@
     return (
       text(
         t(
-          "这条链接记录开局、邮局规则和已经结算的干预。接收者可回放，也可以自己分叉。",
+          "朋友打开链接，可以从同一个时刻往下玩。",
           "This link preserves setup, mail policy and completed deliveries. Replay it or take a different turn.",
         ),
       ) +
@@ -1491,7 +1491,7 @@
     active = false;
     display();
     const defs = {
-      proof: [t("核实天气原表", "Weather log"), proof],
+      proof: [t("核实天气表", "Weather log"), proof],
       missions: [t("四个夜市挑战", "Four night missions"), missionsPanel],
       setup: [t("重设夜市开局", "Night setup"), settingsDialog],
       help: [t("怎么玩", "How to play"), rules],
@@ -1502,7 +1502,7 @@
       ],
       ledger: [t("行动记录", "Activity"), eventLog],
       share: [t("分享与导出", "Share & export"), sharing],
-      pair: [t("同一晚，两种邮局规则", "One night, two post offices"), compare],
+      pair: [t("如果邮局只送口信", "One night, two post offices"), compare],
     };
     const [name, fn] = defs[op];
     $("dialogtitle").textContent = name;
@@ -1593,7 +1593,7 @@
       field.select();
       const helper = () => {
         info.textContent = t(
-          "已选中，请用系统复制。",
+          "选好了，请用系统复制。",
           "Selected. Use your device’s copy command.",
         );
       };

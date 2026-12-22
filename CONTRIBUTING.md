@@ -1,8 +1,18 @@
-# A good first case
+# Contributing to zhibirdtown
+
+## Give a neighbor something to do
+
+Try an errand that takes two people. Who starts with the item? What happens if the two miss each other? Put the rule in [the harbor](zhibirdtown/harbor.py) and cover both outcomes with a [test](tests/test_live.py). The test actors run offline.
+
+Edit the After Hours player in `game/live.js`, `game/live.css` or `game/live.in`. Rebuild it with `python -m zhibirdtown.live_page`. Keep personal saves in `runs/`. The public player uses only the four stories in [the archive](stories/afterhours.json).
+
+## Try a new mail route
 
 Want to start with a single function? Edit [the starter courier](examples/courier.py), run `python -m examples.courier` and inspect one route where the courier missed its goal. Include both visibility scores and your favorite failure in the change description. The [courier rules](docs/COURIERS.md) explain which information each agent sees.
 
-Make the headline tempting, the evidence small, and the ground truth inspectable without a model.
+## Write a case for the seven-day lab
+
+Give the local paper a plausible headline that a reader can check with a pencil.
 
 1. Use fictional people and data you have permission to publish. Check consent and licensing before using real materials. The complete text of a replay travels with the HTML.
 2. Copy a case into a new folder, keeping the six actor IDs and seven days. Include all counts in a small CSV, a setup paragraph, one delayed document and the strongest counterexample to your own headline.
@@ -14,6 +24,7 @@ Make the headline tempting, the evidence small, and the ground truth inspectable
 python -m unittest discover -s tests
 python -m claimtown.gallery --check
 python -m zhibirdtown.build --check
+python -m zhibirdtown.live_page --check
 node tests/game.cjs
 node scripts/measure.cjs --check
 ```
@@ -28,4 +39,4 @@ A useful report includes the three-letter route with its capitalization, the cha
 
 ## Change a rule
 
-State which residents can observe the change. Add a test for a resident who should notice it and a test for a resident who should remain unaffected. Keep the source case and existing edition intact when sharing an exploratory fork. A pull request can use the scripted actor in the tests. Paid inference is never a condition for contributing.
+State which residents can observe the change. Add a test for a resident who should notice it and a test for a resident who should remain unaffected. Keep the source case and existing edition intact when sharing an exploratory fork. You can run the whole suite without an API key.

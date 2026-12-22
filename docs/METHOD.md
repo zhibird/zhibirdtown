@@ -6,7 +6,7 @@ What changes if exactly the same piece of information enters a small social netw
 
 A week has seven mornings and six named residents. Their contact graph is directed. Every morning the post office delivers yesterday’s mail, then issues that day’s scheduled cards. Each resident independently selects one contact, a card they actually hold, one utterance, a ballot position and a follow-up. The sender retains the original. Only the selected contact sees the note the following morning. There is no shared chat buffer. Sunday’s outgoing mail cannot affect Sunday's ballot.
 
-The visual town illustrates this network. The six buildings are mailboxes. Paths show the selected transfer. Pixel movement is decorative. Physical distance is not an input to the agent policy.
+Each building stands for a mailbox. The path shows where the letter went. A letter takes one night to arrive, even across the street.
 
 ## What runs
 
@@ -32,7 +32,7 @@ The generator checks JSON shape, repeated messages, available cards, permitted c
 
 ## Scope
 
-Six prompts running on one model are not independent human subjects. The examples describe software behavior at a small number of seeds. They should not be used to measure people, forecast a real election, or advise a consequential decision. New scenarios should use fictional people and data cleared for the intended provider. No location tracking, general shell tools, background jobs or telemetry are part of the viewer.
+One model plays all six roles. The counts describe this set of games and its mail rules. If you add a scenario, use fictional people and data you can share with the model provider.
 
 
 ## Public run receipt

@@ -1,10 +1,10 @@
 # Run the seven-day lab
 
-## No API and no installation
+## Watch a recorded week
 
-[Open the live demo](https://zhibird.github.io/zhibirdtown/lab.html) or download the single `lab.html` file and open it locally. The page contains all 21 recorded timelines and the illustrated town. No user prompts, telemetry, cookies or requests for API credentials. All controls work with the network disabled.
+[Open the lab](https://zhibird.github.io/zhibirdtown/lab.html) or download the single `lab.html` file and open it locally. The page contains all 21 recorded timelines and the illustrated town. You can unplug your computer from the network and still use every control.
 
-Choose **First** to change the Wednesday recipient, **Run** to select a replicate, or **Everyone** to compare against the same public branch. In **Compare**, select any score and then a ballot cell. In **Play**, choose whom to tell next. A letter is delivered one morning later. The game computes reach only. **Export** in the header downloads the selected pair, not all 21 timelines.
+Choose **First** to change the Wednesday recipient, **Run** to select a replicate, or **Everyone** to compare against the same public branch. In **Compare**, select any score and then a ballot cell. In **Play**, choose whom to tell next. A letter is delivered one morning later. The game computes reach only. **Export** in the header downloads the two weeks you’re comparing.
 
 ## Verify, extract and rebuild
 
@@ -33,7 +33,7 @@ python -m pip install -r requirements-live.txt
 python -m pip install --no-deps 'tinytroupe @ git+https://github.com/microsoft/TinyTroupe.git@8449140d1fef6be67660baff49eb4f68dead0782'
 ```
 
-This installs the libraries used by this runner, skipping unused upstream notebook, embedding, web-retrieval and testing extras. It is not a general-purpose TinyTroupe environment. If using Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell and use Python 3.12. Only macOS has been exercised with the MLX backend.
+This installs the libraries used by this runner, skipping unused upstream notebook, embedding, web-retrieval and testing extras. If using Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell and use Python 3.12. Only macOS has been exercised with the MLX backend.
 
 ### Option A · Local inference on Apple silicon
 
@@ -57,9 +57,11 @@ With `OPENAI_API_KEY` supplied by a local secret manager, run the following on t
 python -m claimtown run scenarios/wager.json --openai gpt-6.3-astra --allow-upload --budget 3 --out runs/week.json
 ```
 
-`--budget` is an estimated USD guard, not a provider-side spending cap. The client reserves a conservative input estimate and the maximum requested output before dispatch. Prices, processing tiers and billing behavior can change. It requests standard processing, no tools, no redirects and `store=false`. This setting is not a promise of zero retention. The CLI makes at most 140 requests per run. It stops on HTTP errors rather than retrying payment or authorization failures. Use a fresh output name. A controlled interruption saves a partial checkpoint. Repeat the same command with `--resume` to continue with the same parameters. A process kill or crash may lose progress since the last checkpoint. A server may have charged a request that never delivered a result.
+The runner estimates each request in dollars and stops near `--budget` or at 140 requests. It uses standard processing and `store=false`. Check actual charges with the provider, especially after a timeout. A request may have finished even if the reply never reached you.
 
-For hosted models the number passed via `--seed` is an experiment label. There is no claim of reproducible sampling by the service. Reproduce analyses with committed traces. New completions may differ.
+Choose a fresh output name. On an HTTP error the runner stops. If you find a partial checkpoint, repeat the same command with `--resume`.
+
+For hosted models, `--seed` labels a run. Reuse a saved record to see the same choices again. A new request may give a different answer.
 
 ### Branch without paying twice for the shared prefix
 

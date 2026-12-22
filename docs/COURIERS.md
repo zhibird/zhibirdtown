@@ -60,7 +60,7 @@ Even before you choose a strategy, some starts are more forgiving. Count the con
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Winning continuations out of 144 | 14 | 44 | 108 | 43 | 43 | 48 |
 
-All six openers together give 300 wins among 864 equally weighted continuations. The model and rule players each face all six starts. They choose which later histories to visit. They do not sample uniformly. This is an open puzzle with repeated observations and a shared resident model. Scores do not measure general intelligence.
+There are 300 wins among the 864 continuations. A courier starting at Ada’s door has 108 ways to win. A courier starting with Mina has only 14. That’s why both couriers get the same openings.
 
 ## What the model couriers did
 
@@ -78,4 +78,4 @@ Both players won in eight pairs. In ten, both missed. The names player alone won
 - [edB](https://zhibird.github.io/zhibirdtown/#lang=en&r=edB&paper=C&flip=2&to=F) hangs a light with Kit. Pip asks Sol a question. Ada sends Pip a copy, so all six vote correctly, but only three lamps are lit.
 - [edF](https://zhibird.github.io/zhibirdtown/#lang=en&r=edF&paper=C) hangs a light with Pip. Ada still sends the copy. Pip hangs one more light independently and the town clears the four-light goal.
 
-Replay with **python -m zhibirdtown.couriers**. This comparison is descriptive. Calls were separate samples from one model with repeated openings and shared resident decisions. There are few examples and successes depend strongly on the opener. A different world, goal, sampling run or player model could reverse the pattern.
+Replay with **python -m zhibirdtown.couriers**. The same model played both couriers in separate calls. Each faced the same 24 openings and the same recorded residents.

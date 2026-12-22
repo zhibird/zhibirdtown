@@ -87,9 +87,9 @@
     (zh ? ["周三", "周四", "周五", "周六"] : ["Wed", "Thu", "Fri", "Sat"])[n];
   const actionTitle = (a) =>
     ({
-      copy: t("寄出原表", "Sent the log"),
+      copy: t("寄出天气表", "Sent the log"),
       tell: t("传话", "Sent an opinion"),
-      ask: t("发问", "Sent a question"),
+      ask: t("问个问题", "Sent a question"),
       light: t("挂灯", "Lit a lantern"),
       vote: t("投票", "Voted"),
     })[a.job];
@@ -208,16 +208,19 @@
   };
   const badge = (i) =>
     verified(i).has
-      ? chip(t("已持表", "Has log"), "sky")
-      : chip(t("还没表", "No log"), "warm");
+      ? chip(t("拿到表了", "Has log"), "sky")
+      : chip(t("还没拿到", "No log"), "warm");
   function itemLink() {
     return button(
       "ledger",
       icon("ledger") +
         "<span><b>" +
-        t("翻看天气原表", "Open the weather log") +
+        t("看两艘船的记录", "Open the weather log") +
         "</b><small>" +
-        t("比较两种天气下的航次", "Four entries, two kinds of weather") +
+        t(
+          "分开看，有风浪和没风浪时各准点几趟",
+          "See how often each boat arrived on time",
+        ) +
         "</small></span><em>↗</em>",
       "card-link",
     );
@@ -267,27 +270,27 @@
   function talkLine(i) {
     return [
       t(
-        "上回剪彩，码头连一盏灯都没亮。这回，别再让我对着黑海剪红绸。",
+        "还记得上回剪彩吗？码头太黑，我连剪刀都找不着。",
         "Last time I cut a ribbon on a dark pier. I’d like to see the scissors this year.",
       ),
       t(
-        "那个夸 Spark 的头版是我写的。瞧，油墨还没干。",
+        "头版是我写的。要是算错了，现在改还来得及。",
         "I wrote that story about Spark. Look, the ink’s still wet.",
       ),
       t(
-        "一张表能折成纸船，也能折掉一条头版。想把它送去哪家？",
-        "One little sheet can fold into a paper boat or sink a headline.",
+        "你等会儿。我去翻翻两条船的出航记录。",
+        "Give me a minute. I’ll pull the sailing records for both boats.",
       ),
       t(
-        "我给 Mist 掌舵。镇报算过趟数，可算过我们顶过多少回风浪？",
+        "我开的是 Mist。我们出了多少趟大风天的船，报纸上写了吗？",
         "I steer Mist. The paper counted our trips. Did it count the storms?",
       ),
       t(
-        "Spark 的引擎是我调的。灯也归我管。工具箱只够带一样。",
+        "灯我来接线。你帮我扶一下梯子？",
         "I tuned Spark. I also wire the lanterns. There’s only room for one kit in my bag.",
       ),
       t(
-        "港里什么话传得最快？茶客嫌船晚点，茶还没凉，全镇就知道了。",
+        "早上那班船又晚了。你看，店里还坐着好几个等船的。",
         "A customer mutters about a late boat and the whole town knows before the tea cools.",
       ),
     ][i];
@@ -309,6 +312,11 @@
       );
     $("tools").setAttribute("aria-label", t("游戏选项", "Game controls"));
     $("tools").innerHTML =
+      '<a class="house-link" href="live.html#lang=' +
+      (zh ? "zh" : "en") +
+      '">' +
+      t("散场以后", "After hours") +
+      "</a>" +
       navbtn("journal", "mail", t("邮袋", "Postbag")) +
       navbtn("goals", "star", t("挑战", "Challenges")) +
       '<a class="nightvisit" href="' +
@@ -391,7 +399,7 @@
       '<div class="stats">' +
       metric(
         "mail",
-        t("拿到原表", "Log holders"),
+        t("拿到表", "Log holders"),
         informed + "/6",
         informed === 6,
         "copy",
@@ -488,14 +496,14 @@
     const repeat = state.people[i].has;
     return (
       '<div class="base">' +
-      mini(t("选一件事，时间就会走到今晚", "Pick one to end today’s shift")) +
+      mini(t("选完今天就过去了", "Pick one to end today’s shift")) +
       '<div class="actions" style="margin-top:9px">' +
       button(
         "visit:" + ids[i],
         icon("mail") +
           (repeat
-            ? t("请对方转寄", "Ask to forward")
-            : t("递出原表", "Give the log")),
+            ? t("请他再寄一份", "Ask to forward")
+            : t("送一份表", "Give the log")),
         "block blue",
       ) +
       button(
@@ -514,14 +522,14 @@
         "stamp",
       ) +
       '<div class="spaced head"><h1>' +
-      t("灯节前的最后一版", "The Lantern Post") +
+      t("哪艘船更准点？", "The Lantern Post") +
       "</h1>" +
       stamp() +
       "</div>" +
       txt(
         t(
-          "你是小镇的邮鸟。镇报说 Spark 最准点。船长不服，说它占了好天气的便宜。",
-          "Spark tops the paper’s on-time ranking. The skipper blames the weather.",
+          "镇报说 Spark 更准点。船长索尔不服气：“遇上大风，出海的多半是我的 Mist。”",
+          "The paper says Spark runs on time. Sol objects. “My ferry takes most of the rough crossings.”",
         ),
       ) +
       '<div class="frontpage">' +
@@ -538,7 +546,7 @@
       "</div>" +
       txt(
         t(
-          "把平静和风浪天气各算一半，哪艘船会赢？",
+          "要是两艘船都有一半航程碰上风浪，谁更准点？",
           "Which ferry wins if both kinds of weather count equally?",
         ),
       ) +
@@ -546,14 +554,16 @@
       task(
         1,
         t(
-          "三天，每天拜访一位居民。送表或帮忙挂一盏灯。",
+          "你是邮差。三天，每天选一家。送份表，或者帮忙挂盏灯。",
           "Fly to one neighbor each day. Share the log or hang a light.",
         ),
       ) +
       task(
         2,
         t(
-          "让六人都读表、投对票，点亮 " + g().lights + " 盏灯，选对头版。",
+          "周六前把表传给六个人，挂够 " +
+            g().lights +
+            " 盏灯。开票时大家都要选对船。",
           "Get six correct votes, light " +
             g().lights +
             " lanterns and print the right winner.",
@@ -562,9 +572,14 @@
       '<div class="base">' +
       button(
         "choose",
-        t("选第一位居民", "Choose your first stop") + icon("arrow"),
+        t("先去谁家？", "Choose your first stop") + icon("arrow"),
         "block main",
       ) +
+      '<a class="after-hours" href="live.html#lang=' +
+      (zh ? "zh" : "en") +
+      '">' +
+      t("看他们下班后在干嘛 →", "Follow the neighbors after work →") +
+      "</a>" +
       "</div>"
     );
   }
@@ -607,45 +622,47 @@
                 " new " +
                 (fresh.length === 1 ? "reader" : "readers"),
             )
-          : t("今早没有新读者", "No new readers today")) +
+          : t("拿到表的还是昨天那几个人", "No new readers today")) +
         "</h2>" +
         stamp() +
         "</div>" +
         txt(
           fresh.length
             ? t(
-                "昨晚的来信把原表带给了" + fresh.join("、") + "。",
+                "昨晚的表送到了" + fresh.join("、") + "。",
                 "Overnight copies reached " + fresh.join(", ") + ".",
               )
-            : t(
-                "有人收到问候，但消息不能替代原表。",
-                "Letters can carry a story without carrying proof.",
-              ),
+            : last.ballots.some((a) => a.job === "copy")
+              ? t(
+                  "昨晚寄出的表，都到了手上已经有一份的人家。",
+                  "Every new copy went to someone who already had one.",
+                )
+              : t("昨晚没人寄表。", "Nobody sent a copy last night."),
         ) +
         stat(
           t("昨晚新增灯笼", "New lanterns"),
           "+" + (state.lights - model.sum(last.before).lights),
         ) +
-        stat(t("待投递的天数", "Your visits left"), 3 - route.length) +
+        stat(t("还能去几家", "Visits left"), 3 - route.length) +
         note(
           a.length
             ? t(
-                "还没拿到原表的人有" + a.join("、") + "。",
+                "还在等表的有" + a.join("、") + "。",
                 "Still waiting for a copy · " + a.join(", "),
               )
             : t(
-                "原表传遍了港口。趁现在再点几盏灯。",
+                "六份表都送到了。去看看灯挂够了没。",
                 "Everyone has the log. A good time to light the quay.",
               ),
         ) +
         '<div class="sides">' +
         button("journal", t("读昨晚的信", "Read the mail")) +
-        button("ledger", t("看原表", "Check the log")) +
+        button("ledger", t("看天气表", "Check the log")) +
         "</div>" +
         '<div class="base">' +
         button(
           "choose",
-          t("选下一位居民", "Choose a neighbor") + icon("arrow"),
+          t("下一站去哪？", "Choose a neighbor") + icon("arrow"),
           "block main",
         ) +
         "</div>"
@@ -662,7 +679,7 @@
         : last
           ? say(last)
           : t(
-              "邮袋刚送到，今早还没收到别人的信。",
+              "今天还没人给我写信。",
               "The mailbag just came in. Nothing from my neighbors yet.",
             );
     const immediate = p.arrivals[0];
@@ -673,11 +690,11 @@
         (last.to !== "-" ? " → " + name(at(last.to)) : "")
       : t("见面的话", "At the door");
     const held = immediate
-      ? t("原表来自 ", "Copy from ") +
+      ? t("这份表来自", "Copy from ") +
         (immediate.from === "player"
           ? t("你", "you")
           : name(at(immediate.from)))
-      : t("手里还没有原表。", "No verified log in hand.");
+      : t("手里还没有天气表。", "No verified log in hand.");
     return (
       byline(
         t("今天拜访谁", "Today's visit"),
@@ -711,7 +728,7 @@
       small(held) +
       button(
         "memory:" + i,
-        t("来信与记忆 ", "Mail & memory ") + p.mail.length + " ↗",
+        t("看信 ", "Mail & memory ") + p.mail.length + " ↗",
         "smallbtn",
       ) +
       "</div>" +
@@ -719,11 +736,11 @@
       note(
         p.has
           ? t(
-              "这位居民已经有表，可以提醒转寄。挂灯会立即增加一盏灯。",
+              "对方手里有表了。可以请他再寄一份，也可以帮他挂灯。",
               "This resident has the log. Ask for another handoff or add one lantern yourself.",
             )
           : t(
-              "给表后，对方可以转寄。选挂灯，这次就不交表。",
+              "送表后，收件人也能转寄。挂灯能让码头多亮一盏。",
               "A new reader can forward a copy. Hanging a light uses the visit instead.",
             ),
       ) +
@@ -734,9 +751,9 @@
     const i = selected;
     const lines = data.conversations[data.morning[route][i]];
     const qs = {
-      fact: t("你掌握了什么线索？", "What do you actually know?"),
-      people: t("你最想去找谁？", "Who would you talk to?"),
-      night: t("灯节前我能帮什么忙？", "What can I help with?"),
+      fact: t("报上说得对吗？", "What do you actually know?"),
+      people: t("你想给谁写信？", "Who would you talk to?"),
+      night: t("今天要我帮忙吗？", "What can I help with?"),
     };
     const key = Object.hasOwn(qs, topicName) ? topicName : "fact";
     const localized = (s) =>
@@ -745,12 +762,45 @@
             name(ids.findIndex((_, j) => actor(j).name === n.trim())),
           )
         : s;
+    const original = localized(esc(lines[key][zh ? 1 : 0]));
+    const intro = {
+      fact: [
+        "我还没见着那张表。你说，镇报把大风天也算进去了吗？",
+        "头版是我写的。我只算了总数，还没按天气分开看。",
+        "报纸上是 Spark 领先。可我这儿还缺张按天气分开的表。",
+        "我没说 Spark 慢。可你看看，两条船各跑过几趟大风天？",
+        "我给 Spark 修过引擎，当然盼它赢。还是先看看记录吧。",
+        "茶客都说 Spark 快。可我问他们碰上大风呢，没人答得上来。",
+      ],
+      people: [
+        "我想问问基特，这几个数他是怎么算的。",
+        "先找米娜。要是得改稿，我想赶在明早之前。",
+        "我去问米娜要那张表。复印两份寄给同一个人有什么用？",
+        "找基特。我得跟他讲讲，我们船员每天跑的是什么班。",
+        "我想听听基特怎么说。我怕自己太偏心 Spark 了。",
+        "米娜。坐下来喝杯茶，码头上的事她知道得多。",
+      ],
+      night: [
+        "帮我试试那几盏灯？上回剪彩可把我摸黑摸怕了。",
+        "你帮我挂头一盏吧。我手上全是油墨。",
+        "帮我把第一盏灯挂起来。我腾不开手。",
+        "我这哨子又卡住了。你能帮我瞧瞧吗？",
+        "帮我扶住灯，我找找钳子。",
+        "帮我挂盏灯吧，水要开了，我得进去看着。",
+      ],
+    };
+    const edited = zh && !route;
     return (
       portrait(i, badge(i)) +
       mini(day(nDays()) + t(" · 上门之前", " · Before the visit")) +
       '<div class="speaking" style="margin-top:10px">' +
       small(qs[key]) +
-      quote(localized(esc(lines[key][zh ? 1 : 0]))) +
+      quote(edited ? intro[key][i] : original) +
+      (edited
+        ? '<details class="original"><summary>看原回答</summary><p>' +
+          original +
+          "</p></details>"
+        : "") +
       "</div>" +
       '<div class="questions">' +
       Object.keys(qs)
@@ -766,12 +816,12 @@
       "</div>" +
       note(
         t(
-          "访谈依据这位居民今早手中的资料和记忆。提问不会消耗拜访次数，也不会改写决定。",
-          "Answers draw on this resident’s own morning mail and memory. Questions are free and do not change the shift.",
+          "多聊几句也行。送表或挂灯才算过了一天。",
+          "Ask as much as you like. A day passes when you deliver a log or hang a light.",
         ),
       ) +
       '<div class="sides">' +
-      button("memory:" + i, t("查来信与记忆", "See the record")) +
+      button("memory:" + i, t("查看信", "See the record")) +
       button("hide", t("回去做决定", "Choose your visit"), "btn main") +
       "</div>"
     );
@@ -801,11 +851,11 @@
       ) +
       "</div>" +
       stat(t("今晚点亮", "New lights"), "+" + inc) +
-      stat(t("在途原表", "Copies in transit"), jobs) +
-      small(t("这些信次日一早送到。", "Mail lands next morning.")) +
+      stat(t("寄出去的表", "Copies in transit"), jobs) +
+      small(t("明早送到。", "Mail lands next morning.")) +
       '<div class="sides">' +
       button("letters:" + r.day, t("查看六人动态", "All six actions")) +
-      button("memory:" + i, t("查看记忆", "Memory")) +
+      button("memory:" + i, t("看信", "Memory")) +
       "</div>" +
       '<div class="base">' +
       button(
@@ -824,16 +874,16 @@
   function press() {
     let start =
       byline(
-        t("周六 · 清晨截稿", "Saturday · Press time"),
+        t("周六 · 报纸要印了", "Saturday · Press time"),
         button("journal", t("邮袋", "Postbag"), "smallbtn"),
         "stamp",
       ) +
       "<h2>" +
-      t("你给头版选哪艘船？", "Which boat gets the headline?") +
+      t("头版上写谁更准点？", "Which boat gets the headline?") +
       "</h2>" +
       txt(
         t(
-          "昨晚的信已送到。两种天气各占一半，想好了再付印。",
+          "编辑在等你的答复。记得把两种天气的准点率加起来除以二。",
           "The last mail is in. Give each kind of weather equal weight before naming a winner.",
         ),
       ) +
@@ -855,7 +905,7 @@
     } else {
       start += note(
         t(
-          "六位居民已经交了选票。选出头版后，大家一起开票。",
+          "六个人都投完票了。你选好就开票。",
           "Six sealed ballots are waiting. Print the headline to reveal the tally.",
         ),
       );
@@ -868,7 +918,7 @@
       '</div><div class="pager" style="margin-top:14px">' +
       button(
         "print:B",
-        t("证据不够，暂不宣布", "Withhold the result"),
+        t("还拿不准，先不登", "Withhold the result"),
         "smallbtn",
       ) +
       "</div>"
@@ -882,9 +932,10 @@
       return choice === "B"
         ? t("空白的头版", "The missing headline")
         : t("明早要刊登更正", "A correction at dawn");
-    if (s.informed < 6) return t("还有人没看到原表", "Someone missed the log");
-    if (s.correct < 6) return t("同一张表，两种读法", "A divided harbor");
-    return t("头版对了，灯还不够", "Right call, dim quay");
+    if (s.informed < 6)
+      return t("还有人没看到天气表", "Someone missed the log");
+    if (s.correct < 6) return t("有人还没拿定主意", "A divided harbor");
+    return t("船选对了，还差几盏灯", "Right call, dim quay");
   }
   function done() {
     const end = state.end,
@@ -896,10 +947,10 @@
       .filter(Boolean);
     const info = unmet.length
       ? t(
-          unmet.join("、") + "没拿到原表。",
+          unmet.join("、") + "没拿到表。",
           "Missed the log · " + unmet.join(", ") + ".",
         )
-      : t("六人都收到了原表。", "Everyone received the log.");
+      : t("六个人都拿到了表。", "Everyone received the log.");
     let by = byline(
       t("花楸港 · 周六号外", "Port Rowan · Saturday extra"),
       chip(
@@ -923,7 +974,7 @@
         ) +
         "</div>" +
         '<div class="sides">' +
-        button("memory:" + selected, t("追溯记忆", "Trace memory")) +
+        button("memory:" + selected, t("看以前的信", "Trace memory")) +
         button("intro", t("回到结局", "Back to results")) +
         "</div>";
     } else {
@@ -937,7 +988,7 @@
             "Your choice · " + vote(headline) + ". ",
           ) +
             t(
-              "把天气各算一半，Mist 领先 8.5 个百分点。",
+              "两种天气各算一半，Mist 领先 8.5 个百分点。",
               "Mist wins by 8.5 points with equal weather weights.",
             ),
         ) +
@@ -945,11 +996,11 @@
           small(info),
           button("ledger", t("看算式", "Check math"), "smallbtn"),
         ) +
-        stat(t("拿到原表", "Read the log"), end.informed + "/6") +
+        stat(t("拿到表", "Read the log"), end.informed + "/6") +
         stat(t("投给 Mist", "Voted Mist"), end.correct + "/6") +
         stat(t("节日灯笼", "Lanterns"), end.lights + "/" + l.lights) +
         '<div class="info-strip">' +
-        small(t("达到本关目标的路线", "Routes meeting this goal")) +
+        small(t("能过这关的走法", "Routes meeting this goal")) +
         "<b>" +
         num(data.report.wins[difficulty]) +
         " / 1,728</b></div>";
@@ -959,7 +1010,7 @@
       '<div class="base">' +
       button(
         "fork",
-        icon("branch") + t("只改一天，看谁改票", "Change one visit"),
+        icon("branch") + t("换一天试试", "Change one visit"),
         "block main",
       ) +
       '<div class="sides">' +
@@ -970,7 +1021,7 @@
       esc(nightURL()) +
       '">' +
       icon("moon") +
-      t("带着结局去夜市 →", "Continue into the night →") +
+      t("去夜市，接着玩 →", "Continue into the night →") +
       "</a>" +
       (beforeSwap
         ? '<div class="pager"><button class="smallbtn" data-do="swapBack">' +
@@ -1006,10 +1057,7 @@
     $("foot").innerHTML = keyboard + '<div class="flex">' + controls + "</div>";
     $("colophon").innerHTML =
       "<span>" +
-      t(
-        "虚构港口 · 预先生成的 AI 决策 · 试玩不调用 API",
-        "Fictional port · Recorded AI decisions · No API calls during play",
-      ) +
+      t("这局用的是录好的决定", "Offline game · Recorded choices") +
       "</span>" +
       link(nightURL(), t("夜市模拟 ↗", "Night shift ↗")) +
       link(laboratory(), t("七天实验室 ↗", "Seven-day lab ↗")) +
@@ -1017,10 +1065,7 @@
       button("about", t("制作与数据", "Credits & data"), "");
   }
   function draw(initial = false) {
-    document.title = t(
-      "zhibirdtown · 灯节前的最后一版",
-      "zhibirdtown · The Lantern Post",
-    );
+    document.title = t("知鸟镇 · 谁更准点？", "zhibirdtown · The Lantern Post");
     document.documentElement.lang = zh ? "zh-CN" : "en";
     document.body.dataset.scene = mode;
     document.body.classList.toggle("night", ["dusk", "done"].includes(mode));
@@ -1054,7 +1099,7 @@
     return (
       txt(
         t(
-          "航行日志按水况记录了每艘船的准点趟数与总趟数。镇报把所有趟数合在了一起。",
+          "比如 90 / 100，就是跑了 100 趟，90 趟准点。镇报把两种天气加在一起算。",
           "The weather log counts on-time trips out of all trips in each condition. The paper pooled the voyages.",
         ),
       ) +
@@ -1087,7 +1132,7 @@
       "</tbody></table>" +
       note(
         t(
-          "灯节规则　两种天气的准点率各占一半。先分别算百分比，再取平均。",
+          "对每艘船，把“平静”和“风浪”两行的百分数相加，再除以二。",
           "Festival rule · Give calm and rough water equal weight. Find each percentage, then average the two.",
         ),
       ) +
@@ -1100,7 +1145,7 @@
           ) +
           txt(
             t(
-              "Spark 的平静水面班次更多，合并时占了便宜。两组里领先的其实都是 Mist。这是辛普森悖论的一个例子，无法据此判断是哪位船员导致晚点。",
+              "海面平静时，Spark 跑了 100 趟，Mist 只跑了 10 趟。两种天气分开比，都是 Mist 更准点。合在一起，名次反倒变了。",
               "Spark made more trips on calm water. The pooled ranking favors it, although Mist leads in both weather groups. This illustrates Simpson’s paradox. The record cannot tell us which crew caused delays.",
             ),
           )
@@ -1110,7 +1155,7 @@
       "<hr>" +
       small(
         t(
-          "虚构账本 · 四行原始计数随游戏提供。",
+          "两艘船各跑了 110 趟。",
           "Fictional ledger · All four count rows are packaged in this game.",
         ),
       )
@@ -1120,7 +1165,7 @@
     return (
       txt(
         t(
-          "点一位居民聊聊。只有真正送表或挂灯才会推进时间。",
+          "想先找谁聊聊？",
           "Pick a resident to talk. Only handing over the log or hanging a light advances time.",
         ),
       ) +
@@ -1179,7 +1224,7 @@
       ) +
       txt(
         t(
-          "这六个决定是在收到今早的信之后，各自做出的。寄出的信明早才到。",
+          "这些信明早才到。",
           "These six decisions were made separately after the morning mail. Letters arrive tomorrow.",
         ),
       ) +
@@ -1192,7 +1237,7 @@
       return (
         txt(
           t(
-            "邮袋里装着一份天气原表。还没有寄出的信。",
+            "邮袋里有一张天气表。第一封信还没寄出去。",
             "Your bag holds the weather log. No letters have gone out yet.",
           ),
         ) +
@@ -1204,7 +1249,7 @@
       );
     let html = txt(
       t(
-        "蓝色信封附有可以转寄的原表。每个人的口信和持表状态分开记录。",
+        "蓝信封里夹着表，收件人明天就能再寄一份。",
         "A blue envelope carries the original. Letters and inventory are recorded separately.",
       ),
     );
@@ -1220,7 +1265,7 @@
           t("新增灯笼 ", "Lanterns +") +
             (model.sum(r.work).lights - model.sum(r.before).lights) +
             " · " +
-            t("寄出原表 ", "Copies sent ") +
+            t("寄出天气表 ", "Copies sent ") +
             r.ballots.filter((a) => a.job === "copy").length,
         ) +
         r.ballots
@@ -1271,7 +1316,7 @@
       peopleRow(i) +
       note(
         t(
-          "只有实际收到原表的人，才可以把表附在信上。角色有自己的看法，有时也会说错。",
+          "看看谁把表寄给了谁。",
           "Only a person holding the weather log can enclose a copy. Residents can be mistaken.",
         ),
       );
@@ -1333,45 +1378,40 @@
   }
   function rules() {
     return (
-      mini(
-        t(
-          "三次拜访 · 六位居民 · 一个港口",
-          "Three visits · Six neighbors · One port",
-        ),
-      ) +
+      mini(t("你有三天时间", "Three visits · Six neighbors · One port")) +
       txt(
         t(
-          "你是一只蓝色邮鸟。报纸只看全部航次的准点率，船长认为不公平。周六早上，你得为灯节版选一个标题。",
+          "船长说报纸算错了。周六早上，编辑要你选出更准点的船。",
           "You’re the blue mailbird. The paper pooled all the crossings. A skipper calls foul. On Saturday morning, you choose the festival headline.",
         ),
       ) +
       task(
         1,
         t(
-          "在地图上点人，或者点下方头像。每天只消耗一次拜访机会，聊天和查看原表不限次。",
+          "点地图上的人或下方头像。先问问他知道些什么。",
           "Tap a person or portrait. Talk and read freely. You only spend a day on a visit.",
         ),
       ) +
       task(
         2,
         t(
-          "送原表能给一人核实的依据。帮忙点灯保证多一盏灯，但当天无法交表。",
+          "每天选一次。送表，或者帮人挂一盏灯。",
           "Hand over a log to give someone proof. Hanging one light adds a guaranteed lantern instead.",
         ),
       ) +
       task(
         3,
         t(
-          "每位居民会自己决定挂灯、提问、传话或寄一份原表。过夜送达，原件会保留。看过表的人头上有蓝色标记。",
+          "有表的人可以寄给朋友。信明早到。蓝信封表示他手里已经有表。",
           "Residents choose to hang a light, ask, tell or mail a copy they hold. Copies arrive overnight and stay with the sender too. A blue mark indicates a holder.",
         ),
       ) +
       task(
         4,
         t(
-          "把两种天气的准点率各算一半。六人都读表并投对船、挂够 " +
+          "周六开票时，六个人都要拿到表、选对船，码头要亮起 " +
             g().lights +
-            " 盏灯，你也选对头版，就能通关。",
+            " 盏灯。别忘了你也得选对。",
           "Give the two weather rates equal weight. Win with all six informed and correct, " +
             g().lights +
             " lights or more, and the right headline.",
@@ -1379,13 +1419,13 @@
       ) +
       note(
         t(
-          "桌面上可以用方向键或 WASD 飞行，按 E 和最近的居民交谈。数字键 1 到 6 直接选人。点地图空处也能移动。",
+          "方向键或 WASD 移动，E 打招呼。按 1 到 6 也能选人。",
           "Use arrow keys or WASD to fly. Press E to visit the closest neighbor or 1–6 to pick directly. Tap anywhere on the map to fly there.",
         ),
       ) +
       txt(
         t(
-          "游戏会记住本机最近一条路线和通关记录。所有选择只在浏览器中生效。",
+          "进度保存在这台设备上。",
           "Your last route and completed challenges stay in this browser. Decisions only affect the game.",
         ),
       ) +
@@ -1415,7 +1455,7 @@
       "</h3>" +
       txt(
         t(
-          "所有难度都需要六位居民拿到天气表、投对船名，你也必须选对头版。更换难度只改变灯笼目标，保留现有路线。",
+          "选高一档就得多挂几盏灯。换难度会保留这局进度。",
           "All six must have the log and vote for the right ferry. You must also name it. Changing difficulty adjusts only the lantern goal. Your visits stay the same.",
         ),
       ) +
@@ -1425,7 +1465,7 @@
       ) +
       note(
         t(
-          "用同一条路线试试不同目标。记录只写在这台设备里。",
+          "每一档都要六人拿到表，所有人选对船。",
           "Try a harder goal on the same route. Records live only on this device.",
         ),
       ) +
@@ -1464,7 +1504,7 @@
         '<div class="sides">' +
         button(
           "guests",
-          t("与 AI 邮差同场", "Race the AI courier"),
+          t("和 AI 邮差比一局", "Race the AI courier"),
           "btn main",
         ) +
         "</div>";
@@ -1486,7 +1526,7 @@
     return (
       txt(
         t(
-          "选择重新开始的早晨。当天及之后的选择会重置。",
+          "从哪天重来？后面的选择可以再做一次。",
           "Pick a morning. The visit on that day and subsequent choices will reset.",
         ),
       ) +
@@ -1553,15 +1593,15 @@
     };
     const blurb = {
       i: t(
-        "优先找能从最少已知持表者那里收到信的人。",
+        "谁最难收到朋友寄来的表，先去谁家。",
         "Deliver to whoever has the fewest possible senders among known holders.",
       ),
       b: t(
-        "优先找能联系到最多尚未确认持表邻居的人。",
+        "谁能把表转给更多还在等的人，先去谁家。",
         "Deliver to whoever can write to the most neighbors outside the known list.",
       ),
       o: t(
-        "按本局排列，找第一位尚未确认持表的人。",
+        "从名单开头找第一个可能还没拿到表的人。",
         "Deliver to the first neighbor outside the known list in this round’s order.",
       ),
     }[priority];
@@ -1575,7 +1615,7 @@
         " · " +
         row.route +
         " · " +
-        t("持表 ", "Readers ") +
+        t("拿到表 ", "Readers ") +
         row.informed +
         "/6 · " +
         t("灯 ", "Lights ") +
@@ -1618,7 +1658,7 @@
       canonical + "#lang=" + (zh ? "zh" : "en") + "&view=coach&rule=" + rule;
     return (
       tagline(
-        mini(t("同一开局 · 24 局四灯挑战", "Classic · 24 matched starts")),
+        mini(t("四盏灯 · 24 局", "Classic · 24 matched starts")),
         chip(rule, "sky"),
       ) +
       '<div class="raceboard" role="status" aria-live="polite">' +
@@ -1630,17 +1670,17 @@
         ["c", t("人数", "Counts")],
         ["n", t("人数与名单", "Counts + names")],
       ]) +
-      toggle(1, t("送表优先给", "Deliver first to"), [
+      toggle(1, t("先去谁家", "Deliver first to"), [
         ["o", t("排在前面", "First in line")],
         ["i", t("少人联系", "Few senders")],
         ["b", t("能多转寄", "Wide reach")],
       ]) +
       toggle(
         2,
-        t("有几人持表就改去补灯", "Light at this many readers"),
+        t("几人拿到表就开始挂灯？", "Light at this many readers"),
         [..."23456"].map((n) => [n, n]),
       ) +
-      toggle(3, t("并列与挂灯顺序", "Ties and lamp visits"), [
+      toggle(3, t("顺序怎么排", "Ties and lamp visits"), [
         ["f", t("顺序", "Forward")],
         ["r", t("倒序", "Reverse")],
       ]) +
@@ -1649,13 +1689,13 @@
         blurb +
           " " +
           t(
-            "原表优先给还没有确认持表的人。灯满四盏后继续送表。周六由程序按天气各半算出头版。",
+            "有表的人先跳过。灯挂够四盏，再接着送表。周六程序会帮你算出答案。",
             "Known holders are skipped when possible. Once four lights are up, resume deliveries. The rule computes Saturday’s headline from the raw counts.",
           ),
       ) +
       txt(
         t(
-          "每行是周三的一位收件人。四列使用不同的名单顺序。点路线看信。",
+          "每行换一个起点，每列换一种名单顺序。点三个字母看那一局。",
           "Rows show Wednesday’s recipient. Columns rotate the roster. Open any route to read the mail.",
         ),
       ) +
@@ -1671,7 +1711,7 @@
       txt(
         small(
           t(
-            "✓ 通关，× 未通关。下面两个数字是持表人数和灯数。模型邮差用相同的起点和信息条件，自己选择头版。两种成绩都只对这套记录有效。",
+            "✓ 表示过关。下面是收表人数和灯数。AI 邮差要自己算出哪艘船赢。",
             "✓ Cleared, × missed. Small numbers show readers and lights. AI couriers share the starts and visibility setting but pick their own headline. Both scores apply to this edition only.",
           ),
         ),
@@ -1687,7 +1727,7 @@
       '</div><div role="status" id="copyresult"></div>' +
       link(
         repo + "/blob/main/docs/COURIERS.md",
-        t("自己写个 Python 邮差 ↗", "Build your own courier in Python ↗"),
+        t("用 Python 写个邮差 ↗", "Build your own courier in Python ↗"),
         "smallbtn",
       )
     );
@@ -1698,8 +1738,8 @@
     if (!opener) opener = route && log(route[0]) ? route[0] : "b";
     const titleArm = (arm) =>
       arm === "counts"
-        ? t("只报人数", "Counts only")
-        : t("附持表名单", "Names too");
+        ? t("只看人数", "Counts only")
+        : t("还能看名单", "Names too");
     const stats = (arm) => {
       const games = rows.filter((x) => x.arm === arm);
       const numWins = games.filter((r) => r.result.win).length;
@@ -1717,7 +1757,7 @@
         (100 * numWins) / games.length +
         '%"></i></div>' +
         txt(
-          t("全员持表 ", "Full reach ") +
+          t("六人都拿到表 ", "Full reach ") +
             games.filter((x) => x.result.informed === 6).length +
             " · " +
             t("不同路线 ", "Distinct paths ") +
@@ -1752,7 +1792,7 @@
             (isVote ? vote(move) : symbolName(move)) +
             "</b>" +
             "<small>" +
-            t("当时持表 ", "Holders ") +
+            t("当时拿到表 ", "Holders ") +
             report.seen +
             "/6 · " +
             t("灯 ", "Lights ") +
@@ -1794,16 +1834,16 @@
       );
     };
     return (
-      mini(t("同一座镇 · 邮鸟换人来当", "Same town · New players")) +
+      mini(t("四盏灯 · 48 局", "Same town · New players")) +
       "<h3>" +
       t(
-        "给 AI 邮差一份名单，会更有用吗？",
+        "知道谁还没拿到表，有用吗？",
         "Does giving the courier a list of names help?",
       ) +
       "</h3>" +
       txt(
         t(
-          "周三先把原表交给指定的一人。之后由 AI 决定两次拜访和头版。两组都知道持表人数、灯数、联系人和自己的路线，第二组还能看到谁手里有表。每个起点各玩四次，统一用四灯目标。",
+          "周三先把表送到同一家。接下来两天让 AI 自己选。一组只知道几人拿到了表，另一组还能看到名字。六个起点，各比四次。",
           "Wednesday’s log recipient is assigned. The model chooses two more visits and the headline. Both arms see holder and light counts, contacts and their own visits. One also sees holder names. Each of six starts gets four pairs at the four-light goal.",
         ),
       ) +
@@ -1814,18 +1854,18 @@
       '<div class="sides">' +
       button(
         "coach",
-        icon("filter") + t("给自己的邮差定规则", "Build a courier rule"),
+        icon("filter") + t("试试你自己的送信办法", "Build a courier rule"),
         "btn main",
       ) +
       "</div>" +
       note(
         t(
-          "参考值　周三从递表开始，后两天共有 864 条路线。假设头版选对，其中 300 条通关。模型样本很小，重复路线也会计入。",
+          "周三先送表，接下来有 864 种走法。假设头版选对，其中 300 种能过关。",
           "Reference · If the headline is correct, 300 of the 864 log-first histories clear this level. This is a small, repeated set of model plays.",
         ),
       ) +
       "<h3>" +
-      t("周三的第一位收件人", "Choose the Wednesday recipient") +
+      t("周三先去谁家？", "Choose the Wednesday recipient") +
       '</h3><div class="segment" style="margin-top:10px">' +
       ids.map(allChoices).join("") +
       "</div>" +
@@ -1849,7 +1889,7 @@
       txt(
         small(
           t(
-            "AI 台词只表述当时的选择，访谈和居民原信没有提供给它。记录的最终分数由同一套游戏规则复算。",
+            "两个邮差都知道谁能给谁写信，也都能数灯。谁都看不到居民之间的私信。",
             "Player dispatches report a choice. Neither courier gets the residents’ mail or interviews. Final scores are recomputed by the same game.",
           ),
         ),
@@ -1863,7 +1903,7 @@
     function pairedInvite() {
       let line = link(
         "index.html" + url(opener, null, "day", 0),
-        t("同一起点，我来试 ↗", "Try this start ↗"),
+        t("从这里开始，我来试试 ↗", "Try this start ↗"),
         "btn main",
       );
       if (mode === "done" && route[0] === opener) {
@@ -1926,7 +1966,7 @@
               other +
               "　" +
               (had
-                ? t("已有原表", "Already held")
+                ? t("已有天气表", "Already held")
                 : t("当时没表", "No prior log")),
           ) +
           '</div><b class="mono">' +
@@ -1942,23 +1982,23 @@
       })
       .join("");
     return (
-      mini(t("1,728 条路线 · 2,592 组对照", "1,728 routes · 2,592 pairs")) +
+      mini(t("三天里只改一次", "1,728 routes · 2,592 pairs")) +
       "<h3>" +
       t(
-        "少送一份表，怎么多了一位读者？",
+        "少送一张表，怎么多了个人收到？",
         "Can delivering one less log reach more people?",
       ) +
       "</h3>" +
       txt(
         t(
-          "选定一天，保持拜访对象相同，只把递表改为挂灯。其余两天原样保留。下表比较周六拿到原表的人数。",
+          "同一天去同一家，把送表换成挂灯。看周六拿到表的人多了还是少了。",
           "Change a log visit to a lantern for the same resident. Leave both other visits untouched. Compare how many people hold the log on Saturday.",
         ),
       ) +
       table +
       note(
         t(
-          "9 组对照中，换成挂灯反而多了一位读者。其中 8 组本来就是重复送表。点开一组，找出寄信人换了谁。",
+          "有 9 回，帮忙挂灯反倒多送到一个人。其中 8 回，那户人家早就有表了。",
           "Nine switches reached an extra reader. Eight were repeat deliveries to a person who already had the log. Open a pair and trace the changed letters.",
         ),
       ) +
@@ -1968,8 +2008,8 @@
       exceptions +
       txt(
         t(
-          "对照在新标签页打开，头版固定选 Mist。结果描述同一组模拟记录，共享角色决定，不能用作现实人群的概率估计。",
-          "Comparisons open in a new tab with Mist on the front page. These routes share recorded decisions. They do not estimate a frequency in real populations.",
+          "点开任意一组，看看是谁改了收件人。两边的头版都选 Mist。",
+          "Each pair opens with Mist on the front page. Look for the letter that went to a different door.",
         ),
       ) +
       '<div class="sides">' +
@@ -1988,36 +2028,36 @@
       mini(t("这座小镇怎样运转", "Inside this town")) +
       txt(
         t(
-          "六位虚构居民各自有角色、联系人、行动经历和独立来信。模型读到的是当前居民的视角。它决定向谁发问、是否转交证据、要不要挂灯，也要独立投票。",
-          "Six fictional residents have different jobs, contacts, memories and incoming mail. The model sees the acting resident’s view. It chooses a job, a recipient when required, and a private ballot.",
+          "皮普只知道自己收到了哪些信。你在码头跟谁说过话，他得等别人告诉他才知道。",
+          "Pip knows what came in the mail. If you spoke to Sol on the pier, someone has to tell Pip.",
         ),
       ) +
       stat(t("可能的路线", "Possible routes"), "12³ = 1,728") +
       stat(
-        t("不同视角生成的决策", "Distinct decisions"),
+        t("居民做过的不同决定", "Distinct decisions"),
         num(data.actions.length),
       ) +
-      stat(t("周六全员持表", "All read the log"), num(full())) +
+      stat(t("周六六人都拿到表", "All read the log"), num(full())) +
       stat(
-        t("周六全员选对", "All voted correctly"),
+        t("周六六人都选对", "All voted correctly"),
         num(data.report.consensus),
       ) +
       txt(
         t(
-          "每人每天的视角完全相同时，只生成一次决定。切换路线后，远处的事情要等来信送到，才能影响这个居民。动画只呈现动作。",
-          "Identical views reuse one decision. A distant choice has to reach a resident through their mail before it can change their behavior. Walking is for illustration.",
+          "如果两条路线里皮普看到的东西完全一样，他也会做同样的事。",
+          "When Pip sees exactly the same things on two routes, he makes the same choice.",
         ),
       ) +
       note(
         t(
-          "游戏采用预先演算的有限分支，试玩不请求模型。居民的台词可能出错。相同模型和共享决定不构成独立的人类样本。",
-          "This is a finite game with recorded AI decisions. It makes no live model calls. The dialogue can be wrong. The routes share many decisions and cannot be treated as independent human samples.",
+          "这局用的是提前录好的回答，可以断网玩。",
+          "The mail game plays offline using recorded choices.",
         ),
       ) +
       txt(
         t(
-          "七天实验室另用 TinyTroupe 比较私信与公告。游戏单独使用可枚举的投递规则，两者都围绕同一份虚构航海日志。",
-          "The separate seven-day lab uses TinyTroupe to compare private and public release. This game uses its own enumerable post office. Both start from the same fictional ferry records.",
+          "在七天实验室里，你能试试把表先交给一个人，或一早就发给全镇。",
+          "In the seven-day lab, try giving the log to one person or telling everyone at once.",
         ),
       ) +
       '<div class="sides">' +
@@ -2032,8 +2072,8 @@
           esc(data.meta.id.slice(0, 14)),
       ) +
       '<div class="sides">' +
-      button("receipt", t("下载本局记录 JSON", "Export this run · JSON")) +
-      button("forget", t("本机记录管理", "Local records")) +
+      button("receipt", t("下载这局的记录", "Export this run · JSON")) +
+      button("forget", t("清除本机记录", "Local records")) +
       "</div>"
     );
   }
@@ -2050,9 +2090,7 @@
   function nearest() {
     const choice = model.nearest(route, g());
     if (!choice)
-      return note(
-        t("当前条件没有可达路线。", "No matching path for this target."),
-      );
+      return note(t("这条路走不通。", "No matching path for this target."));
     const { first, path, edits, count, keep } = choice;
     const change = edits.length > 0,
       complete = route.length === 3;
@@ -2066,10 +2104,7 @@
             ".",
         )
       : complete
-        ? t(
-            "这三次投递已达到本关条件。",
-            "All three visits already meet the goal.",
-          )
+        ? t("三次拜访都选好了。", "All three visits already meet the goal.")
         : t(
             "保持已完成的选择，还有 " + keep + " 种走法可以达标。",
             "Keep your visits. " +
@@ -2082,22 +2117,20 @@
           "This suggestion starts again on " + day(first) + ".",
         )
       : complete
-        ? t("现在只需核对头版。", "Check your headline next.")
+        ? t("现在只剩选头版了。", "Check your headline next.")
         : t(
             "你下一次可以拜访" + name(at(path.route[route.length])) + "。",
             "Try visiting " + name(at(path.route[route.length])) + " next.",
           );
     return (
-      mini(
-        t("离线穷举 · 只读建议", "Offline search · Your route is unchanged"),
-      ) +
+      mini(t("离过关还有几步？", "Offline search · Your route is unchanged")) +
       "<h3>" +
       intro +
       "</h3>" +
       txt(clue) +
       note(
         t(
-          "计算只看持表、投对和灯数。头版仍要由你来决定。相同改动数时，优先保留较早的拜访。",
+          "能少改一天就少改一天。如果有几种改法，尽量从后面改。头版你自己选。",
           "This search scores readers, votes and lights. You still choose the headline. Ties favor keeping your early visits.",
         ),
       ) +
@@ -2127,7 +2160,7 @@
         t(
           "这条路线有 " +
             path.informed +
-            " 人持表，" +
+            " 人拿到表，" +
             path.correct +
             " 人投对，点亮 " +
             path.lights +
@@ -2183,7 +2216,7 @@
     if (!lines.length)
       return note(
         t(
-          "居民采取了相同的行动。持表和灯数仍取决于你亲自送了什么。",
+          "居民做的事没变。差别来自你送的那份表或挂的灯。",
           "Residents took the same actions. Your own deliveries can still affect the tally.",
         ),
       );
@@ -2193,7 +2226,7 @@
       "</h3>" +
       small(
         t(
-          "只列行动种类或收件人改变的回合。",
+          "这里只列出做了别的事或换了收件人的人。",
           "Only changes of job or addressee are shown.",
         ),
       ) +
@@ -2276,7 +2309,7 @@
       small(fixed) +
       txt(
         t(
-          "其余两次拜访不变。数值依次为持表人数、选对人数和灯笼数。金色是原选择。",
+          "点一天，试试另外的安排。三个数分别是拿到表的人、投对的人和灯数。金色那格是你原来的选择。",
           "Other visits stay fixed. Each option shows holders / correct votes / lamps. Gold is your original choice.",
         ),
       ) +
@@ -2297,7 +2330,7 @@
       '<div class="tablewrap"><table><thead><tr><th>' +
       t("路线", "Route") +
       "</th><th>" +
-      t("持表", "Holders") +
+      t("拿到表", "Holders") +
       "</th><th>" +
       t("投对", "Correct") +
       "</th><th>" +
@@ -2354,7 +2387,7 @@
       "</th><th>" +
       t("新票", "After") +
       "</th><th>" +
-      t("首次持表", "First copy") +
+      t("首次拿到表", "First copy") +
       "</th></tr></thead><tbody>" +
       ids
         .map(
@@ -2430,7 +2463,7 @@
       "right",
     );
     word(
-      t("持表 ", "Logs ") +
+      t("拿到表 ", "Logs ") +
         state.informed +
         "/6   ·   " +
         t("选对 ", "Correct ") +
@@ -2466,7 +2499,7 @@
       '">' +
       '<label for="perma">' +
       t(
-        "链接仅包含你的三次选择、头版、难度与语言。",
+        "对方打开链接就能看到这局的选择和难度。",
         "The link includes your three choices, headline, difficulty and language.",
       ) +
       "</label>" +
@@ -2491,7 +2524,7 @@
       rows +
       txt(
         t(
-          "清除后，本局仍可玩。本设备上这个游戏的语言偏好和路线记录都会被移除。",
+          "清除这台设备上的路线、成绩和语言设置？当前这局还能接着玩。",
           "Clearing removes this game’s language and route history from this browser. Your active game stays open.",
         ),
       ) +
@@ -2550,7 +2583,7 @@
         () =>
           txt(
             t(
-              "当前路线将重置。已完成的挑战记录会保留在这台设备。",
+              "要从周三重来吗？以前的通关记录还在。",
               "Reset your route. Completed challenges will remain in this browser.",
             ),
           ) +
@@ -2833,7 +2866,7 @@
         notes([523, 659, 784]);
         navbar();
       } catch {
-        notify(t("此设备不支持音效。", "Audio unavailable on this device."));
+        notify(t("这台设备播不了声音。", "Audio unavailable on this device."));
       }
       return;
     }
@@ -2877,7 +2910,7 @@
       follow = selected;
       draw();
       notes(log(arg) ? [494, 622, 740, 987] : [392, 523, 659, 784], 0.11);
-      sky(t("太阳落山了 · 六人各自行动", "Dusk · Six decisions"));
+      sky(t("天黑了，看看他们做了什么。", "Dusk · Six decisions"));
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
@@ -2971,7 +3004,7 @@
       const tip = $("copyresult");
       const fallback = () =>
         (tip.textContent = t(
-          "链接已选中，可用系统复制。",
+          "链接已选好，请用系统复制。",
           "Selected. Use your device’s copy command.",
         ));
       if (navigator.clipboard?.writeText)
