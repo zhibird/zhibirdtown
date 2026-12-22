@@ -29,6 +29,15 @@ python3 -m zhibirdtown.live --allow-api --budget 3 --open
 python3 -m zhibirdtown.live --scene note --after 63 --out runs/cinema.json --allow-api --budget 3 --open
 ~~~
 
+要从无人插话的第三晚继续，和开发者演示一样用 GPT-6.1 Terra，可以先运行三轮。来信、日记和物品都会接上。要从后面某一轮开始，用 `--scene morning --after 98`。
+
+~~~sh
+python3 -m zhibirdtown.live --model gpt-6.1-terra --scene first --after 90 --out runs/ferry.json --allow-api --budget 1 --turns 3
+python3 -m zhibirdtown.live --out runs/ferry.json --resume --allow-api --budget 1 --open
+~~~
+
+新局默认用 GPT-6.3 Astra。选 morning 续局默认用 GPT-6.1 Terra。续玩会沿用原模型。每份存档最多 800 轮，包含借用的开局和后来新跑的部分。
+
 网页实录里的「开实时局」会列出你正在看的那一刻对应的命令。每次新开一局都用新的文件名。
 
 ### 继续和分享
@@ -70,7 +79,7 @@ python -m zhibirdtown.local --mlx models/qwen --out runs/morning.json --resume -
 
 打开页面时用的是已存好的记录。第一次点「走一轮」才会加载模型。六个人各看自己的信箱，模型一次处理多份请求。某个人的动作格式有误时，只重试那个人。等所有人选好，游戏一起结算。硬件和回复长度会影响速度，一轮有时要等几分钟。
 
-新开一局就换一个文件名。每份存档最多 270 轮，包含沿用的开局。保留存档和同名的 `.partial` 文件夹，方便中断后继续。这个入口只加载本机权重，不会自动切换到付费 API。
+新开一局就换一个文件名。每份存档最多 800 轮，包含沿用的开局。保留存档和同名的 `.partial` 文件夹，方便中断后继续。这个入口只加载本机权重，不会自动切换到付费 API。
 
 ## 三局和一场加映
 
@@ -97,6 +106,8 @@ Open [a replay](https://zhibird.github.io/zhibirdtown/live.html#lang=en) for fre
 - Use `--resume` with the same save name and scenario. Use a fresh `--out` to start another town. Use `--turns 3` in place of `--open` to run three turns in the terminal. To try rain or a broken noticeboard, choose `--scenario rain` or `--scenario quiet` on a new save.
 - The demo's **Play live** button shows how to keep every move up to the turn you are viewing and let the residents choose the next one. For example, `--scene note --after 63` restores the archive at 11:00 on day three. Give the new story its own filename. Resume that save without the scene options.
 
+The default model is GPT-6.3 Astra. The API continuation from the fourth morning uses GPT-6.1 Terra. To try the same setup, use the `--model gpt-6.1-terra --scene first --after 90` example above. To fork a later turn in that recording, use `--scene morning --after 98`. A resumed save keeps its model and cumulative budget history.
+
 ### What happens behind the scenes?
 
 Each resident sees their location, nearby people, energy, belongings, mail, the town board, remembered encounters and dated messages about appointments. A person can write to someone across town, post a public notice, speak at the destination, reply to a visitor or stay silent. The server resolves movement before checking who hears speech and who can receive a gift. A line saying a bulb is installed will not put it in the projector. The `fit` action does that. Ordinary gestures such as singing, making tea or playing cards are narrated. The game tracks the listed props, locations, messages, energy, relationship scores and screenings.
@@ -111,4 +122,4 @@ See the [installation commands](#在-mac-上接着玩) above for Python 3.12, Ap
 
 Use `python -m zhibirdtown.local --mlx models/qwen --scene first --after 90 --turns 3 --out runs/morning.json` to watch without sending notes. For interactive play, add `--resume --open` to a command with the same `--mlx` and `--out` only. The local player loads the model at the first new turn. It can take minutes for the six moves to arrive. It reads no API key and has no hosted fallback.
 
-Each save holds up to 270 turns including the borrowed opening. The runner batches separate observations, resubmits only invalid moves and keeps successful decisions next to the save for recovery. Up to twelve attempts are allowed per resident. The [recorded Mac continuation](DEMO.md#using-the-recordings) adopted this adapter after its first new turn. Replaying a saved turn gives the original choices. Generating it again can produce different words and actions.
+Each save holds up to 800 turns including the borrowed opening. The runner batches separate observations, resubmits only invalid moves and keeps successful decisions next to the save for recovery. Up to twelve attempts are allowed per resident. The [recorded Mac continuation](DEMO.md#using-the-recordings) adopted this adapter after its first new turn. Replaying a saved turn gives the original choices. Generating it again can produce different words and actions.

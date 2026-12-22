@@ -391,6 +391,48 @@ class CostAndWeb(unittest.TestCase):
                 self.assertIn("connect-src 'none'", html.read_text(encoding="utf8"))
                 self.assertNotIn("dummy-for-test", html.read_text(encoding="utf8"))
 
+    def test_same_model_and_history_after_resume(self):
+        with tempfile.TemporaryDirectory() as d:
+            save = Path(d) / "continuation.json"
+            flags = ["live", "--allow-api", "--budget", "1", "--out", str(save)]
+            with (
+                patch("zhibirdtown.live.OpenAI") as provider,
+                patch.dict("os.environ", {"OPENAI_API_KEY": "dummy-for-test"}),
+                patch("zhibirdtown.live.os.umask"),
+                patch("zhibirdtown.live.serve") as serve_game,
+                patch("builtins.print"),
+            ):
+                for extra in (["--scene", "morning", "--after", "98"], ["--resume"]):
+                    with patch("sys.argv", flags + extra):
+                        main()
+                    town = serve_game.call_args.args[0]
+                    self.assertEqual(town.world["tick"], 98)
+                    self.assertEqual(town.provider.model, "gpt-6.1-terra")
+                    self.assertEqual(town.record["turns"][:90], recording("first")["turns"])
+                    self.assertIn("gpt-6.1-terra (91–98)", town.record["model"])
+                    self.assertTrue(town.record["model"].endswith("→ gpt-6.1-terra"))
+                    self.assertEqual(town.provider.stats()["requests"], 0)
+                with (
+                    patch("sys.argv", flags + ["--resume", "--model", "gpt-6.3-astra"]),
+                    self.assertRaises(ValueError),
+                ):
+                    main()
+                provider.assert_not_called()
+
+    def test_budget_uses_live_model_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            ledger = Path(d) / "usage.json"
+            with (
+                patch("zhibirdtown.live.OpenAI.complete", side_effect=OSError("offline")),
+                patch.dict("os.environ", {"OPENAI_API_KEY": "dummy-for-test"}),
+            ):
+                meter = Meter(ledger, 0.03, "gpt-6.1-terra", "recorded opening → gpt-6.1-terra")
+                with self.assertRaises(OSError):
+                    meter.complete(messages(start(), "a"), 0)
+                self.assertEqual(meter.entries[0]["state"], "uncertain")
+                self.assertLess(meter.entries[0]["usd"], 0.03)
+                self.assertEqual(Meter(ledger, 0.03, "gpt-6.1-terra").spent(), meter.spent())
+
     def test_static_archive(self):
         r = load(ARCHIVE)
         public = r["first"]

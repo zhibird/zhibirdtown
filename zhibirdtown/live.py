@@ -14,19 +14,22 @@ from pathlib import Path
 from claimtown.protocol import digest, dump, load, require
 from claimtown.providers import OpenAI
 
+from .demo import FOLLOW, TAKES, load_run, prefix_label
 from .harbor import SEEDS, clock
-from .live_page import FORKS, recording, render, view
+from .live_page import FORKS, MAX_TURNS, render, view
 from .session import Session, note, play, replay
 
 MODEL = "gpt-6.3-astra"
+API_MODELS = (MODEL, FOLLOW["morning"])
 
 
 class Meter:
     """One reservation per request. A timeout keeps the full reservation."""
 
-    name = MODEL
-
-    def __init__(self, path, budget):
+    def __init__(self, path, budget, model=MODEL, label=None):
+        require(model in API_MODELS, "Unknown live model.")
+        self.model = model
+        self.name = label or model
         require(0 < budget <= 20, "Choose a total budget up to $20 per save.")
         self.path = Path(path)
         self.lock = threading.Lock()
@@ -48,10 +51,10 @@ class Meter:
 
     def complete(self, messages, seed):
         count = len(json.dumps(messages, ensure_ascii=False).encode())
-        rate_in, rate_out = OpenAI.rates[self.name]
+        rate_in, rate_out = OpenAI.rates[self.model]
         require(count <= 28000, "One conversation is too long.")
         hold = ((count + 1024) * rate_in + 1600 * rate_out) / 1_000_000
-        client = OpenAI(self.name, hold)
+        client = OpenAI(self.model, hold)
         with self.lock:
             if self.stop or self.spent() + hold > self.budget:
                 self.stop = True
@@ -151,7 +154,7 @@ def server_for(session):
                     return self.send(409, {"error": "stale"})
                 if run_info(session)["stopped"]:
                     return self.send(402, {"error": "stop"})
-                if session.world["tick"] >= 270:
+                if session.world["tick"] >= MAX_TURNS:
                     return self.send(409, {"error": "end"})
                 try:
                     turn = session.step(visitor)
@@ -202,7 +205,10 @@ def main():
     ap.add_argument("--budget", type=float)
     ap.add_argument("--allow-api", action="store_true")
     ap.add_argument("--resume", action="store_true")
-    ap.add_argument("--scene", choices=tuple(FORKS), help="Start with a public recording.")
+    ap.add_argument("--model", choices=API_MODELS, help="Model for new decisions.")
+    ap.add_argument(
+        "--scene", choices=(*FORKS, "morning"), help="Start with a public API recording."
+    )
     ap.add_argument("--after", type=int, help="Keep this many turns of the recording.")
     ap.add_argument("--turns", type=int, default=0)
     ap.add_argument("--open", action="store_true")
@@ -213,6 +219,7 @@ def main():
         if (
             a.allow_api
             or a.scene
+            or a.model
             or a.after is not None
             or a.turns
             or not a.html
@@ -225,22 +232,33 @@ def main():
         a.html.parent.mkdir(parents=True, exist_ok=True)
         a.html.write_text(render(r), encoding="utf8")
         return
-    if not (a.allow_api and a.budget and 0 < a.budget <= 20 and 0 <= a.turns <= 270):
+    if not (a.allow_api and a.budget and 0 < a.budget <= 20 and 0 <= a.turns <= MAX_TURNS):
         ap.error(
             "Live play needs --allow-api and --budget in USD. For a free replay open live.html."
         )
     if not os.environ.get("OPENAI_API_KEY"):
         ap.error("Set OPENAI_API_KEY in your shell.")
     seed = None
+    model = a.model or FOLLOW.get(a.scene, MODEL)
+    label = model
     if a.scene:
+        takes = load(TAKES)
         if (
             a.resume
             or a.scenario != "harbor"
             or a.after is None
-            or not 0 <= a.after <= FORKS[a.scene][2]
+            or a.scene not in takes
+            or not 0 <= a.after <= takes[a.scene]["n"]
         ):
             ap.error("Use --scene NAME --after NUMBER with a new save.")
-        seed = recording(a.scene, a.after)
+        if a.after + max(1, a.turns) > MAX_TURNS:
+            ap.error("Choose an earlier turn.")
+        seed = load_run(a.scene)
+        seed["turns"] = seed["turns"][: a.after]
+        prefix = prefix_label(a.scene, a.after)
+        if a.after and prefix != model:
+            label = f"{prefix} · through {a.after} → {model}"
+        seed["model"] = label
         replay(seed)
     elif a.after is not None:
         ap.error("--after needs --scene")
@@ -252,13 +270,24 @@ def main():
         ap.error("Use --resume or choose a new save.")
     temp.mkdir(parents=True, exist_ok=True)
     marker = temp / "game.json"
-    expected = digest([a.scenario, MODEL, str(path.resolve())])
-    if marker.exists():
-        require(load(marker)["id"] == expected, "wrong save or scenario")
-    elif path.exists() or a.resume:
-        ap.error("Missing receipt for --resume.")
+    if a.resume:
+        if not marker.is_file():
+            ap.error("Missing receipt for --resume.")
+        receipt = load(marker)
+        saved = receipt.get("model", MODEL)
+        require(
+            saved in API_MODELS and a.model in (None, saved),
+            "Use the original model for this save.",
+        )
+        model = saved
+        label = receipt.get("label", model)
+        require(
+            receipt["id"] == digest([a.scenario, label, str(path.resolve())]),
+            "wrong save or scenario",
+        )
     else:
-        dump(marker, dict(id=expected))
+        expected = digest([a.scenario, label, str(path.resolve())])
+        dump(marker, dict(id=expected, model=model, label=label))
     handle = (temp / "running.lock").open("a+b")
     try:
         if os.name == "posix":
@@ -269,13 +298,13 @@ def main():
             import msvcrt
 
             msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
-        actor = Meter(temp / "usage.json", a.budget)
+        actor = Meter(temp / "usage.json", a.budget, model, label)
         if seed is not None:
             require(not path.exists(), "choose a new save")
             dump(path, seed)
         session = Session(actor, path, a.scenario)
         if a.turns:
-            require(session.world["tick"] + a.turns <= 270, "too many turns")
+            require(session.world["tick"] + a.turns <= MAX_TURNS, "too many turns")
             play(session, a.turns)
         else:
             serve(session, a.open)

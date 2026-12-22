@@ -1,5 +1,48 @@
 [
   {
+    "slug": "echo",
+    "run": "morning",
+    "name": ["这回，码头只剩船长", "Sol gets the last word"],
+    "blurb": [
+      "第二天，基特在码头哼了一句，船长已经走了。两天后，船长又说起基特的爸爸。这回谁还在听？",
+      "Kit sang on the pier just after Sol left. Two days later Sol remembers something about Kit’s father. Who hears him this time?"
+    ],
+    "pair": "bd",
+    "beats": [
+      [23, "d"],
+      [24, "b"],
+      [24, "d"],
+      [92, "b"],
+      [94, "c"],
+      [95, "b"],
+      [96, "b"],
+      [97, "d"],
+      [98, "b"],
+      [98, "d"],
+      [99, "d"]
+    ]
+  },
+  {
+    "slug": "boarding",
+    "run": "morning",
+    "name": ["喂，上船啦！", "All aboard!"],
+    "blurb": [
+      "基特想听爸爸当年在船上怎么喊人。末班船快开了。这一次，他听见了船长的回答。",
+      "Kit asks how his father used to call out to passengers. The last ferry is about to leave. This time he catches Sol’s reply."
+    ],
+    "pair": "bd",
+    "beats": [
+      [112, "b"],
+      [114, "b"],
+      [115, "b"],
+      [115, "d"],
+      [116, "b"],
+      [117, "d"],
+      [118, "b"],
+      [120, "b"]
+    ]
+  },
+  {
     "slug": "pier",
     "run": "first",
     "name": ["明早九点，码头见", "Nine at the pier"],
@@ -140,6 +183,26 @@
       [105, "e"],
       [111, "e"],
       [111, "f"]
+    ]
+  },
+  {
+    "slug": "lunch",
+    "run": "local",
+    "name": ["纸条到了，饭盒呢？", "A note without a lunch tin"],
+    "blurb": [
+      "皮普两次跑去修理铺送午饭。露回信说「饭盒收好」。点「道具」找找饭盒，再看皮普在日记里怎么写。",
+      "Pip tries twice to deliver lunch. Rue writes back about the tin. Check Props to find it, then compare the handoff with Pip’s diary."
+    ],
+    "pair": "fe",
+    "beats": [
+      [97, "f"],
+      [98, "f"],
+      [98, "e"],
+      [99, "f"],
+      [105, "f"],
+      [106, "f"],
+      [107, "e"],
+      [107, "f"]
     ]
   }
 ]

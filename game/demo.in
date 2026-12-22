@@ -11,7 +11,8 @@
 <meta property="og:image" content="https://zhibird.github.io/zhibirdtown/docs/demo.png">
 <title>知鸟镇 · 开发者演示</title>
 <link rel="icon" id="ico" href="data:,">
-<style>@@STYLE@@</style>
+<style>@@STYLE@@
+@@EDITCSS@@</style>
 </head>
 <body>
 <header class="mast">
@@ -56,7 +57,7 @@
       <div id="drawer" tabindex="0"></div>
     </section>
   </div>
-  <div id="under"><div id="annotation"></div><button id="check"></button></div>
+  <div id="under"><div id="annotation"></div><div id="tools"><button id="cutOpen"></button><button id="check"></button></div></div>
   <section id="shelf" tabindex="-1">
     <div id="shelfTop"></div>
     <div id="takes"></div>
@@ -71,5 +72,7 @@
 <script>@@ART@@</script>
 <script>@@SCENE@@</script>
 <script>@@FILM@@</script>
+<script>@@CUTS@@</script>
+<script>@@EDIT@@</script>
 <script>@@PLAYER@@</script>
 </body></html>

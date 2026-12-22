@@ -107,6 +107,17 @@ assert.deepEqual(l.alternates(19), ["first", "note"]);
 assert.deepEqual(l.alternates(30), ["first", "note", "lamp"]);
 assert.deepEqual(l.alternates(67), ["first", "note", "lamp", "movie"]);
 assert.deepEqual(l.inspect("first", 24, "b").audience, []);
+assert.deepEqual(l.inspect("morning", 98, "d").audience, []);
+assert.deepEqual(l.inspect("morning", 98, "b").audience, []);
+assert.deepEqual(l.alternates(93), ["local", "morning"]);
+assert.equal(
+  l.footprint({ run: "morning", turn: 93, who: "d" }).model,
+  "gpt-6.1-terra",
+);
+assert.equal(
+  l.footprint({ run: "morning", turn: 24, who: "d" }).model,
+  "gpt-6.3-astra",
+);
 assert.deepEqual(l.inspect("movie", 64, "v").audience, ["c"]);
 assert.deepEqual(l.inspect("movie", 67, "c").frame.show[0].audience, [
   "b",

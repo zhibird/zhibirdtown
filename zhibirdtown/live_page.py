@@ -12,6 +12,7 @@ from .harbor import CAST, IDS, ITEMS, SEEDS, VERSION, clock, settle, start
 ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "game"
 ARCHIVE = ROOT / "stories" / "afterhours.json"
+MAX_TURNS = 800
 # Only the two fictional visitor cues from the examples may appear in a public build.
 NOTE = {
     "to": "c",

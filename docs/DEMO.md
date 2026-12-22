@@ -19,7 +19,17 @@
 
 公开演示只收录了两张示例纸条。模型看过的提示、记忆规则和可选动作在开发中有调整，每次重跑也会得到新回答。看两次试跑的区别时，把这些变化一并算进去。
 
-## 第四天，换本机继续
+## 第四天早上，谁还在码头？
+
+第三晚结束时，保留「没人插话」的全部 90 轮。我们从这里接着跑了两遍。两边都带着原来的日记、信、道具和体力，六个人各自决定下一步。没有人给他们写信或临时派活。
+
+[API 续局 morning](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=echo) 用的是 GPT-6.1 Terra。十点，基特在码头问索尔，他父亲的名字怎么写。十点半，基特回了档案馆，索尔还在码头。一个问艾达能不能按年份找。另一个说记得基特父亲唱歌总跑调。两句话都没人听到。半小时后，两人跟其他四个人一起出现在了茶馆。
+
+[那晚的末班船](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=boarding)快开了，基特问索尔能不能学一声他爸爸喊人上船。索尔答应了。点第 4 句，能看到基特听到了。后来他去检查录音机的电池。游戏没有录音文件。
+
+[同一刻](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=93&who=d&panel=compare)把 API 和本机两次续局摆在一起。八点，索尔在一边吹口琴，另一边说电影开始了。两次运行的模型、采样和格式要求都有差别。
+
+## 在 Mac 上接着跑
 
 [local](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=91&who=b) 从 first 的第三晚继续，带上六个人的信、日记、体力和物品。第四天早上七点起，六个角色用 Mac 上的 Qwen3.5-9B-4bit 做决定。没给居民写信，也没加临时任务。[在你的 Mac 上从同一刻接着玩](LIVE.md#在-mac-上接着玩)。
 
@@ -28,6 +38,18 @@
 [下午五点的茶馆](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pockets&beat=8&panel=props&item=machine)里，皮普和露都按了放映键。点「道具」，再点地图上两个人的名字。机器在露手里，灯泡已经装好，胶片还跟着艾达在码头。点上午十点半那条记录，能回去看是谁装的灯泡。还可以选「饭盒」，看看是谁拿着它。
 
 台词和动作描述保留每次选中的回答。游戏另行核对移动、体力、物品、听众和放映。饭菜、歌声等细节写在角色描述里。短片的中文导读、访客纸条的英译、配乐和镜头选择来自制作过程。曲子是为短片写的。
+
+## 纸条到了，饭盒呢？
+
+[第 106 轮](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=lunch&beat=6&panel=trace)，皮普在修理铺写给露，“饭盒给你，去把水壶修好吧。” 露在茶馆，没拿到饭盒。点右侧「听见以后」，看露下一轮的回信。再选[饭盒](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=107&who=e&panel=props&item=box)，查这几轮有没有交接成功。
+
+六个人在动身前一起交回答，每份里都有一句日记。他们写下这些话时，还不知道这一轮会遇到谁。皮普两次在日记里写东西送出去了，两次都没碰到露。
+
+## 不写代码，自己剪一段
+
+打开[两句原话](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&mix=first.23d.24b&beat=1)，点「剪一段」。可以按人、动作、时间、地点搜，也可以用 `#24` 找整轮。点「用这段」载入当前选集。每段选 2 到 20 句。同一轮先点谁就先播谁。
+
+点「分享」得到一个链接，换台电脑也能看。点「中文字幕」保存 SRT。切到英文再剪，可以拿到英文字幕。时间轴对应这段回放的原速播放。点「片单」下载 JSON，能放进仓库的放映单。离开页面之前，记得把想保留的片段存下来。
 
 ## 自己查一轮
 
@@ -71,9 +93,15 @@ Run the commands above from the checkout with Python 3.11+. They read local file
 
 The four [API sessions](../stories/afterhours.json) use GPT-6.3 Astra. The first has 90 turns without a visitor. The second reuses 18 and adds one note. The repair run reuses 29 of that recording and introduces a bulb-fitting action. The screening reuses 63 of the one-note run. A second note arrived while Ada and Kit were alone. Memory and action rules changed during development, and the model sampled again on each continuation.
 
+The [API continuation](../stories/morning.json) keeps the first 90 turns of the visitor-free run. GPT-6.1 Terra chooses every new move from turn 91. At [10:30 on day four](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=echo&beat=10&panel=trace), Kit speaks to an empty archive and Sol speaks to an empty pier. By eleven, all six residents are at the tea shop. [Later that day](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=boarding), Kit hears Sol call the way his father used to on the ferry.
+
 The [local continuation](../stories/local.json) picks up the unprompted opening at turn 91. Qwen3.5-9B-4bit runs on Apple silicon with MLX, using separate observations for each resident. The adapter supplies a list of legal codes, accepts equivalent spellings and clears unused fields. A silent move sends no words. Invalid actions go back to the model. The narrator adds no visitor notes. The [manifest](../stories/takes.json) counts returned responses, including format retries, and input and output tokens for each new segment. The SHA-256 value identifies the restored save serialized as compact UTF-8 JSON with sorted keys. It lets you check that the files still match.
 
 ### Cut your own scene
+
+Start with [two lines on the pier](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&mix=first.23d.24b&beat=1). In **Make a clip**, pick a recording and search by actor, place, time, words or a turn such as `#24`. Try **Missed gifts** in the Mac run. On [turn 106](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=lunch&beat=6&panel=trace) Pip wrote in his diary that he gave Rue the tin. His note arrived, the tin stayed with him. Residents submit their diary entry before anyone moves.
+
+Each clip includes 2 to 20 moments from a single recording. The player puts the turns in order, with ties shown in the order you picked. **Load scene** starts with the current clip. **Share** opens a link with the recording ID and turn and speaker codes. **Subtitles** exports SRT at the player’s original speed and current language. **Cut list** exports JSON that you can add to the playlist. Give each new entry a unique lowercase slug. Drafts live only in the open page.
 
 Edit [the playlist](../game/playlist.json). Each beat names a turn and a resident. Use a for Mina, b for Kit, c for Ada, d for Sol, e for Rue and f for Pip. A v selects a visitor note. For simultaneous answers, use the same turn twice. The clip player looks up the original lines.
 
@@ -81,6 +109,7 @@ Edit [the playlist](../game/playlist.json). Each beat names a turn and a residen
 python3 -m zhibirdtown.demo
 python3 -m zhibirdtown.demo --check
 node tests/demo.cjs
+node tests/cuts.cjs
 python3 -m unittest discover -s tests -p test_demo.py
 ~~~
 

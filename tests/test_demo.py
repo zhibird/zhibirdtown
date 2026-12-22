@@ -75,6 +75,43 @@ class Demo(unittest.TestCase):
             demo.inspect("movie", 67, "c")["screenings"][0]["audience"], ["b", "c"]
         )
 
+    def test_two_sides_of_the_pier(self):
+        morning = demo.load_run("morning")
+        self.assertEqual(morning["turns"][:90], demo.load_run("first")["turns"])
+        self.assertTrue(all(h["visitor"] is None for h in morning["turns"]))
+        self.assertTrue(morning["model"].startswith("gpt-6.3-astra (1–90) / gpt-6.1-terra"))
+        self.assertEqual(demo.source_at("morning", 90, self.takes), "first")
+        self.assertEqual(demo.source_at("morning", 91, self.takes), "morning")
+        self.assertEqual(demo.prefix_label("morning", 85), "gpt-6.3-astra")
+        self.assertTrue(demo.prefix_label("morning", 99).endswith("(91–99)"))
+        for n, i, site in [(24, "b", "d"), (98, "d", "d"), (98, "b", "c")]:
+            line = morning["turns"][n - 1]
+            self.assertEqual(line["choices"][i]["to"], "here")
+            event = line["events"][IDS.index(i)]
+            self.assertEqual(event["heard"], [])
+            self.assertEqual(event["site"], site)
+        self.assertEqual(morning["turns"][97]["choices"]["c"]["site"], "f")
+        self.assertTrue(all(e["site"] == "f" for e in morning["turns"][98]["events"]))
+
+    def test_message_arrived_without_the_tin(self):
+        pip = demo.inspect("local", 106, "f")
+        rue = demo.inspect("local", 107, "e")
+        self.assertEqual(pip["choice"]["target"], "e")
+        self.assertEqual(pip["event"]["heard"], ["e"])
+        self.assertEqual(pip["event"]["reason"], "miss")
+        self.assertEqual(pip["event"]["item"], "box")
+        self.assertIn("box", pip["after"]["bag"])
+        self.assertNotIn("box", rue["before"]["carrying"])
+        self.assertNotIn("box", rue["after"]["bag"])
+        self.assertIn(
+            {"text": pip["choice"]["say"], "from": "f", "kind": "private"},
+            rue["before"]["inbox"],
+        )
+
+    @unittest.skipUnless(shutil.which("node"), "Node 18+ for cut editing.")
+    def test_cuts(self):
+        subprocess.run(["node", "tests/cuts.cjs"], cwd=ROOT, check=True, stdout=subprocess.PIPE)
+
     def test_playlists_point_to_real_lines(self):
         valid = self.bundle["clips"]
         runs = {k: {"turns": ([{"visitor": None}] * t["n"])} for k, t in self.takes.items()}

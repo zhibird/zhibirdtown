@@ -1,0 +1,246 @@
+#tools,
+.edBar,
+.edBottom {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#tools {
+  flex: none;
+}
+#cutOpen {
+  color: var(--gold);
+  border: 1px solid #ffdb8070;
+  background: #ffd6880a;
+}
+dialog:has(#workbench) {
+  width: min(95%, 960px);
+  max-height: 95svh;
+}
+#workbench p {
+  margin: 8px 0 14px;
+}
+.edFilters,
+.edCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.98fr);
+  gap: 16px;
+}
+.edFilters {
+  grid-template-columns: 1fr 0.8fr 1.25fr 1.8fr;
+  padding-bottom: 12px;
+  gap: 8px;
+  border-bottom: 1px solid #d5d5c1;
+}
+.edFilters select,
+.edFilters input {
+  padding: 8px 9px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #c2c8ae;
+  border-radius: 7px;
+  background: #fffef7;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.edFilters input::placeholder {
+  color: #60776f;
+}
+.edFilters select {
+  cursor: pointer;
+}
+.edBar {
+  padding: 9px 1px;
+  gap: 4px;
+}
+.edBar strong {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.edBar button {
+  color: var(--green);
+  font-size: 13px;
+  padding: 5px;
+  min-height: 32px;
+  background: #e9ebd8;
+}
+.edBar button svg {
+  width: 17px;
+  height: 17px;
+}
+#edResults,
+#edQueue {
+  height: clamp(160px, 48svh, 528px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b4bea8 transparent;
+  border: 1px solid #d7dbc8;
+  border-radius: 10px;
+  background: #fffdf6;
+}
+#edQueue {
+  background: #ebf0df;
+}
+#edQueue p,
+#edResults p {
+  margin: 18px;
+}
+.edLine {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 22px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 10px;
+  gap: 9px;
+  border-radius: 0;
+  border-bottom: 1px solid #d6d9c6;
+  font-size: 14px;
+  font-weight: 510;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+.edLine:focus-visible {
+  outline-offset: -3px;
+}
+.edLine canvas {
+  width: 31px;
+  height: auto;
+}
+.edLine small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: #496b5e;
+}
+.edLine[aria-pressed="true"] {
+  background: #d2e7d0;
+}
+#workbench .edLine:hover {
+  background: #e9efd6;
+  text-decoration: none;
+}
+.edLine i {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  font: 500 16px system-ui;
+  color: #1e5a4d;
+  border: 1px solid #97b294;
+}
+.edLine[aria-pressed="true"] i {
+  background: var(--green);
+  color: #fff;
+}
+.edBottom {
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+.edBottom button {
+  background: #e4ead6;
+  color: var(--green);
+}
+.edBottom button:first-child,
+.edBottom button:nth-child(2) {
+  background: var(--green);
+  color: var(--milk);
+}
+.edBottom button:nth-child(3) {
+  margin-left: auto;
+}
+.edNote {
+  display: block;
+  color: var(--dim);
+  margin-top: 10px;
+}
+@media (max-width: 800px) {
+  .edBar strong {
+    font-size: 13px;
+  }
+  .edFilters select,
+  .edFilters input {
+    font-size: 14px;
+  }
+  .edBar button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .edCols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+  .edFilters {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 6px;
+    padding-bottom: 7px;
+  }
+  #edResults {
+    height: clamp(140px, 24svh, 256px);
+  }
+  #edQueue {
+    height: clamp(90px, 16svh, 140px);
+  }
+  .edBar {
+    padding: 5px 0;
+  }
+  .edLine {
+    padding: 7px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .edLine small {
+    font-size: 11px;
+  }
+  dialog:has(#workbench) {
+    padding: 14px;
+  }
+  #workbench p {
+    font-size: 13px;
+    margin: 5px 0 9px;
+  }
+  #workbench select,
+  #workbench input {
+    padding: 7px 6px;
+  }
+  .edBottom {
+    margin-top: 9px;
+    gap: 5px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .edBottom button {
+    font-size: 13px;
+    padding: 9px 0;
+    width: 100%;
+  }
+  .edBottom button svg {
+    display: none;
+  }
+  .edNote {
+    font-size: 12px;
+  }
+}
+@media (max-width: 620px) {
+  #under {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  #tools button {
+    flex: 1;
+    font-size: 14px;
+    padding: 9px;
+  }
+  #tools #check svg {
+    display: block;
+  }
+  #annotation {
+    justify-content: space-between;
+  }
+}

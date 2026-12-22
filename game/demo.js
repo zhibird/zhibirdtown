@@ -1,9 +1,12 @@
 // The projectionist reads clips and full sessions from the same frames.
 const TownReplays = (() => {
   "use strict";
+  const codec = typeof module !== "undefined" ? require("./cuts.js") : TownCuts;
   const people = [..."abcdef"];
   function library(data) {
-    const { takes, clips } = data;
+    const { takes } = data,
+      clips = data.clips.slice();
+    const builtIn = clips.length;
     const keys = Object.keys(takes);
     const runs = Object.create(null);
     function restore(key) {
@@ -249,14 +252,26 @@ const TownReplays = (() => {
       }
       return events;
     }
+    function edit(value) {
+      const decoded = codec.decode(value, runs);
+      if (!decoded) return -1;
+      const cut = codec.metadata(decoded, data, runs);
+      clips[builtIn] = cut;
+      schedule[builtIn] = cut.beats.map(([n, i]) => duration(cut.run, n, i));
+      return builtIn;
+    }
     function parse(hash, defaultZh) {
       const q = new URLSearchParams(hash.replace(/^#/, ""));
-      const clip = Math.max(
-        0,
-        clips.findIndex((c) => c.slug === q.get("clip")),
-      );
-      const full = keys.includes(q.get("run")),
-        c = clips[clip];
+      const full = keys.includes(q.get("run"));
+      const custom = !full && q.has("mix") ? edit(q.get("mix")) : -1;
+      const clip =
+        custom >= 0
+          ? custom
+          : Math.max(
+              0,
+              data.clips.findIndex((c) => c.slug === q.get("clip")),
+            );
+      const c = clips[clip];
       const pick = (arg, max) =>
         /^[1-9]\d{0,5}$/.test(q.get(arg) || "")
           ? Math.min(Number(q.get(arg)), max)
@@ -300,7 +315,10 @@ const TownReplays = (() => {
         q.set("who", s.who);
         if (s.panel !== "trace") q.set("panel", s.panel);
       } else {
-        q.set("clip", clips[s.clip].slug);
+        const scene = clips[s.clip];
+        if (s.clip === builtIn)
+          q.set("mix", codec.encode(scene.run, scene.beats));
+        else q.set("clip", scene.slug);
         q.set("beat", s.beat + 1);
         if (s.panel !== "list") q.set("panel", s.panel);
       }
@@ -318,6 +336,7 @@ const TownReplays = (() => {
       inspect,
       duration,
       schedule,
+      edit,
       locate,
       gear,
       trail,
@@ -411,6 +430,7 @@ function mountDemo() {
     machine:
       "M3 10h13v9H3zM16 13l5-2v7l-5-2M9 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm7 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM6 21v-2m7 2v-2",
     bulb: "M9 16c-.2-3-4-3.2-3-8a6 6 0 0 1 12 0c1 4.8-2.8 5-3 8Zm0 3h6m-5 3h4",
+    cut: "M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8 8l12 11M8 16 20 5",
     pin: "M12 22c-4-5-8-9-8-13a8 8 0 1 1 16 0c0 4-4 8-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
     eye: "M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 11-6 0 3 3 0 116 0",
   };
@@ -601,6 +621,7 @@ function mountDemo() {
       "<span>" +
       esc(detail) +
       "</span>";
+    $("cutOpen").innerHTML = icon("cut") + t("剪一段", "Make a clip");
     $("check").innerHTML = icon("eye") + t("看这一轮", "Inspect turn");
   }
 
@@ -612,18 +633,20 @@ function mountDemo() {
           const meta = takes[c.run],
             selected = !s.full && j === s.clip;
           const badge =
-            meta.engine === "MLX"
-              ? t("本机", "Local")
-              : meta.summary.visitors
-                ? t(
-                    meta.summary.visitors + " 张纸条",
-                    meta.summary.visitors === 1 ? "One note" : "Two notes",
-                  )
-                : t("无人插话", "No visitor");
+            c.slug === "custom"
+              ? t("自选", "Your cut")
+              : meta.engine === "MLX"
+                ? t("本机", "Local")
+                : meta.summary.visitors
+                  ? t(
+                      meta.summary.visitors + " 张纸条",
+                      meta.summary.visitors === 1 ? "One note" : "Two notes",
+                    )
+                  : t("无人插话", "No visitor");
           return btn(
             "clip:" + j,
             '<span class="serial">' +
-              digits(j + 1) +
+              (c.slug === "custom" ? icon("cut") : digits(j + 1)) +
               '</span><span class="couple">' +
               art(c.pair[0]) +
               art(c.pair[1]) +
@@ -779,12 +802,30 @@ function mountDemo() {
       heading("2", t("自己选了什么", "What they chose")) +
       row(t("去哪里", "Destination"), nowAt) +
       row(t("做什么", "Action"), decision) +
+      (evt.job === "give"
+        ? row(t("东西递给谁", "Gift for"), name(evt.target))
+        : "") +
+      (ids.includes(act.to)
+        ? row(t("纸条写给谁", "Note for"), name(act.to))
+        : "") +
       "<p>" +
       esc(actionText(act)) +
       "</p>" +
       (s.who === "v" && lineText(act)
         ? "<p>“" + esc(lineText(act)) + "”</p>"
         : "") +
+      '<div class="journal" lang="zh-CN"><small lang="' +
+      language() +
+      '">' +
+      esc(
+        t(
+          name(w) + "在动身前写的日记",
+          name(w) + "’s diary before moving · Chinese",
+        ),
+      ) +
+      "</small>" +
+      esc(act.diary) +
+      "</div>" +
       heading("3", t("走完这一轮", "After everyone moved")) +
       row(
         t("在场的其他人", "Also there"),
@@ -795,7 +836,7 @@ function mountDemo() {
       (lineText(act)
         ? row(
             ids.includes(act.to)
-              ? t("寄到了", "Recipient")
+              ? t("收到了纸条", "Note delivered to")
               : t("谁收到了", "Reached"),
             names(liveStep.audience) || t("没有人", "Nobody"),
           )
@@ -840,6 +881,13 @@ function mountDemo() {
         t("下午一点，游泳还是放电影？", "At one, a swim or a screening?"),
       ],
     ];
+    if (takes.morning && takes.local)
+      picks.unshift([
+        "morning",
+        93,
+        "d",
+        t("第四天早上，船长在做什么？", "What did Sol do on day four?"),
+      ]);
     const options =
       '<div class="pairJumps">' +
       picks
@@ -1159,12 +1207,14 @@ function mountDemo() {
           "整局回放 · " + s.turn + " / " + m.n + " 轮",
           "Full run · Turn " + s.turn + " of " + m.n,
         )
-      : t("片段 ", "Scene ") +
-        digits(s.clip + 1) +
-        " / " +
-        digits(clips.length) +
-        "    ·    " +
-        loc(m.name);
+      : c.slug === "custom"
+        ? t("自选片段", "Custom cut") + " · " + loc(m.name)
+        : t("片段 ", "Scene ") +
+          digits(s.clip + 1) +
+          " / " +
+          digits(data.clips.length) +
+          "    ·    " +
+          loc(m.name);
     $("title").textContent = s.full ? loc(m.name) : loc(c.name);
     $("deck").textContent = s.full
       ? t(
@@ -1717,14 +1767,21 @@ function mountDemo() {
           "Choices and tokens count only new turns. A reply that fails validation can require another response.",
         ) +
         "</p>" +
-        (k === "local"
+        (k === "morning"
           ? "<p>" +
             t(
-              "这份存档的前三天来自 API。第四天起，由本机 Qwen 在原有记忆和物品的基础上接着演。",
-              "The first three days came from the API. From day four Qwen runs locally, starting with the same inventory and memories.",
+              "从「没人插话」的第三晚接着过。前 90 轮用 GPT-6.3 Astra，第四天早上起换成 GPT-6.1 Terra，全程没有访客留言。",
+              "This picks up the visitor-free town after three nights. GPT-6.3 Astra made the first 90 turns. GPT-6.1 Terra took over on day four. No visitor wrote in.",
             ) +
             "</p>"
-          : "") +
+          : k === "local"
+            ? "<p>" +
+              t(
+                "这份存档的前三天来自 API。第四天起，由本机 Qwen 在原有记忆和物品的基础上接着演。",
+                "The first three days came from the API. From day four Qwen runs locally, starting with the same inventory and memories.",
+              ) +
+              "</p>"
+            : "") +
         '<small>SHA-256</small><code class="digest">' +
         esc(m.digest) +
         "</code><p>" +
@@ -1735,8 +1792,8 @@ function mountDemo() {
         "</p>",
     );
   }
-  function share() {
-    const url = demo + lib.hash(s);
+  function share(target = s) {
+    const url = demo + lib.hash(target);
     show(
       t("分享这一幕", "Share this moment"),
       "<p>" +
@@ -1926,13 +1983,14 @@ function mountDemo() {
       "-mac.json --open";
     const apiCmd =
       "python3 -m zhibirdtown.live" +
+      (r === "morning" ? " --model gpt-6.1-terra" : "") +
       part +
       " --out runs/" +
       file +
       ".json --allow-api --budget 3 --open";
     const apiOption =
       meta.engine === "OpenAI API" &&
-      ["first", "lamp", "movie", "note"].includes(r);
+      ["first", "lamp", "movie", "note", "morning"].includes(r);
     const base =
       "<p>" +
       t(
@@ -1981,7 +2039,7 @@ function mountDemo() {
       "</p>";
     show(
       t("加入小镇", "Play live"),
-      s.turn >= 270
+      s.turn >= data.limit
         ? "<p>" +
             t(
               "这局已经走到最后一轮。往前挑一个时间就能接着玩。",
@@ -1991,7 +2049,33 @@ function mountDemo() {
         : base + api + mac + links,
     );
   };
-  $("share").onclick = share;
+  $("share").onclick = () => share();
+  const editor = townEditor({
+    data,
+    lib,
+    t,
+    loc,
+    name,
+    place,
+    stamp,
+    art,
+    faces,
+    esc,
+    icon,
+    clock,
+    btn,
+    show,
+    download,
+    done: (token, send) => {
+      const clip = lib.edit(token);
+      if (clip < 0) return;
+      $("overlay").close();
+      openScene(clip, 0, !send);
+      scrollScreen();
+      if (send) share();
+    },
+  });
+  $("cutOpen").onclick = () => editor(s);
   $("dataLink").onclick = (e) => {
     e.preventDefault();
     pause();

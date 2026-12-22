@@ -770,6 +770,19 @@ input[type="checkbox"] {
   height: 13px;
   width: 13px;
 }
+.journal {
+  border-left: 3px solid #9eaf98;
+  padding: 5px 10px;
+  margin: 10px 0;
+  color: #234d40;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.journal small {
+  display: block;
+  color: var(--dim);
+  margin: 0 0 3px;
+}
 .analysis p.receipt {
   color: #82411f;
   background: #f5e7cb;

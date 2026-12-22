@@ -16,11 +16,12 @@ from pathlib import Path
 
 from claimtown.protocol import digest, dump, load, require
 
-from .demo import TAKES, load_run
+from .demo import TAKES, load_run, prefix_label
 from .harbor import CAST, IDS, VERSION, messages, settle, validate
+from .live_page import MAX_TURNS
 from .session import note, play, replay
 
-LIMIT = 270
+LIMIT = MAX_TURNS
 RETRIES = 12
 PROTOCOL = "harbor-mlx/1"
 
@@ -150,9 +151,7 @@ def starting_record(scene, after):
     run = load_run(scene)
     n = len(run["turns"]) if after is None else after
     require(0 <= n <= len(run["turns"]), "This turn is outside the recording.")
-    base = "gpt-6.3-astra" if scene == "local" and n <= 90 else run["model"]
-    if scene == "local" and n > 90:
-        base = f"gpt-6.3-astra (1–90) / Qwen3.5-9B-4bit (91–{n})"
+    base = prefix_label(scene, n)
     return {
         **run,
         "turns": run["turns"][:n],
@@ -266,7 +265,7 @@ def main():
     if a.after is not None and not a.scene:
         p.error("--after requires a scene")
     if a.turns is not None and not 0 < a.turns <= LIMIT:
-        p.error("Choose between 1 and 270 turns.")
+        p.error(f"Choose between 1 and {LIMIT} turns.")
     if a.out.suffix != ".json":
         p.error("Supply a .json filename.")
     os.umask(0o077)
@@ -279,7 +278,7 @@ def main():
     if not a.resume:
         base = starting_record(a.scene, a.after)
         if len(base["turns"]) + (a.turns or 1) > LIMIT:
-            p.error("Choose an earlier turn. A save holds up to 270 turns.")
+            p.error(f"Choose an earlier turn. A save holds up to {LIMIT} turns.")
     parts.mkdir(parents=True, exist_ok=True)
     with (parts / "run.lock").open("a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

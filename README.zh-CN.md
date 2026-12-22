@@ -1,10 +1,12 @@
 # 知鸟镇 · zhibirdtown
 
-**[看开发者演示](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pier)**　·　[87 秒短片](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4)　·　[自己开局](docs/LIVE.md)　·　[English](README.md)
+**[看开发者演示](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=echo)**　·　[87 秒短片](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4)　·　[自己开局](docs/LIVE.md)　·　[English](README.md)
 
 “索尔，你听听，我爸是这么拐的吗？”
 
 半小时前，老船长还在码头，靠着栏杆学基特的父亲唱歌。等基特试着哼了一遍，船长已经去茶馆喝粥了。
+
+两天后，船长又说起他父亲。“还是想不起是哪几个字。你爸唱歌老跑调，我倒记得清楚。” [这次，码头只剩船长。](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=echo&beat=10&panel=trace) 到了[末班船开前](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=boarding)，两个人总算说上了话。
 
 [![九点两人在码头碰面。九点半基特学着哼了一句，船长却已先走。点开看他们各自去了哪里。](docs/demo.gif)](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pier&beat=7)
 
@@ -21,7 +23,11 @@
 | [码头真的放映了吗？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=empty&beat=4&panel=trace) | 第四天的本机续局。索尔说银幕亮了。点开这轮的记录，看看还缺什么。 |
 | [谁能按下放映键？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pockets&beat=8&panel=props&item=machine) | 露和皮普都在茶馆。点两个人的名字，看看为什么一个只缺胶片，另一个还缺放映机。 |
 
-演示免费回看。点「看整局」可以逐轮走，点「对局记录」可以下载完整存档。前四份存档用 OpenAI API 跑出 231 轮、1,386 次决定，共用的开局只算一次。第四天起的本机续局单独标明 Qwen。它沿用第一局的记忆和物品，全程没有访客留言。
+[纸条到了，饭盒呢？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=lunch&beat=6&panel=trace) 皮普在日记里写了「饭盒给了露」。露也回了信。点「道具」，选饭盒，看看谁拿着它。
+
+**自己剪一段**　打开[两句话的版本](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&mix=first.23d.24b&beat=1)，点播放器下面的「剪一段」。搜「九点」或输入 `#24`，再挑几句话。点「分享」就能发给朋友。还可以保存字幕和片单。
+
+演示免费回看。点「看整局」可以逐轮走，点「对局记录」可以下载完整存档。前四份存档用 OpenAI API 跑出 231 轮、1,386 次决定，共用的开局只算一次。从第一局第三晚的存档又接着跑了两次，一次用 OpenAI API 的 GPT-6.1 Terra，一次用 Mac 上的 Qwen。两次都没给居民写信。[对照第四天早上八点的码头](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=93&who=d&panel=compare)。
 
 ## 把对局拿来用
 

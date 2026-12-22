@@ -107,7 +107,11 @@ class OpenAI(Usage):
                 max_output_tokens=limit,
                 store=False,
                 service_tier="default",
-                **({"reasoning": {"effort": "low"}} if self.name == "gpt-6.3-astra" else {}),
+                **(
+                    {"reasoning": {"effort": "low"}}
+                    if self.name in ("gpt-6.3-astra", "gpt-6.1-terra")
+                    else {}
+                ),
                 text={"format": {"type": "json_object"}},
             )
         ).encode()

@@ -10,7 +10,7 @@ from collections import Counter
 from claimtown.protocol import digest, load, require
 
 from .harbor import CAST, IDS, ITEMS, VERSION, settle, start, visible
-from .live_page import ENCORE, FORKS, GAME, NOTE, ROOT, recording, view
+from .live_page import ENCORE, FORKS, GAME, MAX_TURNS, NOTE, ROOT, recording, view
 from .session import replay
 
 TAKES = ROOT / "stories" / "takes.json"
@@ -19,14 +19,14 @@ OUTPUT = ROOT / "demo.html"
 
 # New continuations only ever extend the no-visitor recording. Neither a local
 # save directory nor a browser form is a data source for the published demo.
-FOLLOW = {"morning": "gpt-6.3-astra", "local": "Qwen3.5-9B-4bit"}
+FOLLOW = {"morning": "gpt-6.1-terra", "local": "Qwen3.5-9B-4bit"}
 KEYS = {"parent", "fork", "n", "engine", "model", "digest", "input", "output", "requests"}
 NAMES = {
     "first": ["没人插话", "On their own"],
     "note": ["第一张纸条", "One note"],
     "lamp": ["装上灯泡", "Fit the bulb"],
     "movie": ["第二张纸条", "One more note"],
-    "morning": ["第四天早上", "The fourth morning"],
+    "morning": ["无人插话 · API 续局", "On their own · API continuation"],
     "local": ["本机续局", "On the Mac"],
 }
 NOTES = {
@@ -40,9 +40,14 @@ NOTES = {
 
 
 def model_name(key, length):
-    if key == "local":
+    if key in FOLLOW:
         return f"gpt-6.3-astra (1–90) / {FOLLOW[key]} (91–{length})"
     return "gpt-6.3-astra"
+
+
+def prefix_label(key, n):
+    """Credit the model(s) that produced just the requested part of a recording."""
+    return model_name(key if n > FORKS["first"][2] else "first", n)
 
 
 def check_take(key, meta, run):
@@ -57,7 +62,7 @@ def check_take(key, meta, run):
         require(length == n, "wrong run length")
     else:
         parent, at = "first", FORKS["first"][2]
-        require(at < length <= 270, "continuation out of range")
+        require(at < length <= MAX_TURNS, "continuation out of range")
     model = FOLLOW.get(key, "gpt-6.3-astra")
     require(meta["engine"] == ("MLX" if key == "local" else "OpenAI API"), "wrong engine")
     require(run["model"] == model_name(key, length) and meta["model"] == model, "wrong model")
@@ -172,7 +177,10 @@ def check_playlist(clips, runs):
             set(c) == {"slug", "run", "name", "blurb", "pair", "beats"}, "unexpected clip field"
         )
         slug = c["slug"]
-        require(re.fullmatch(r"[a-z][a-z-]*", slug) and slug not in seen, "duplicate scene")
+        require(
+            re.fullmatch(r"[a-z][a-z-]*", slug) and slug not in seen and slug != "custom",
+            "duplicate scene",
+        )
         seen.add(slug)
         require(c["run"] in runs and 1 < len(c["beats"]) <= 20, "bad clip")
         require(len(c["pair"]) == 2 and all(i in IDS for i in c["pair"]), "bad portraits")
@@ -215,6 +223,7 @@ def data():
     check_playlist(clips, runs)
     return {
         "version": VERSION,
+        "limit": MAX_TURNS,
         "cast": {i: CAST[i][:6] for i in IDS},
         "items": ITEMS,
         "notes": NOTES,
@@ -232,8 +241,11 @@ def build(check=False):
         "ART": ROOT / "web" / "island.js",
         "SCENE": GAME / "scene.js",
         "FILM": GAME / "reel.js",
+        "CUTS": GAME / "cuts.js",
+        "EDIT": GAME / "editor.js",
         "PLAYER": GAME / "demo.js",
         "STYLE": GAME / "demo.css",
+        "EDITCSS": GAME / "editor.css",
     }.items():
         require(text.count("@@" + block + "@@") == 1, "missing template slot")
         text = text.replace("@@" + block + "@@", path.read_text(encoding="utf8"))
