@@ -55,6 +55,19 @@
 
 六个人在动身前一起交回答，每份里都有一句日记。他们写下这些话时，还不知道这一轮会遇到谁。皮普两次在日记里写东西送出去了，两次都没碰到露。
 
+## 猜下一句
+
+[皮普打牌打困了](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&guess=1)。闭眼想想算不算弃牌？你会看到露说过的两句话。猜哪句出现在下一轮，点「看这一轮」回现场，点「查另一句」找另一句的出处。
+
+第一组六题，每份存档各出一题。点「换六题」，题目就从十五天的 API 实录里挑。每位居民轮一次。前一句只有这个人收到了，后一句也只有最先开口的那个人收到。他们可能在同一个地方说话，也可能隔着半个镇子写信。两句挨着出现，有时聊的却是两件事。
+
+得分页的链接让朋友从第一题开始猜。想在聚会上出题，用 Node.js 18 或更新版本在源码目录执行下面两行。两条命令填同一个题号，第一份给玩家看，第二份留给主持人。第 1 组是精选，2 到 9999 是按编号从同一局里抽出的组合，会有重复台词。
+
+~~~sh
+node examples/next_line.cjs 1 > questions.jsonl
+node examples/next_line.cjs 1 --answers > answers.jsonl
+~~~
+
 ## 不写代码，自己剪一段
 
 打开[两句原话](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&mix=first.23d.24b&beat=1)，点「剪一段」。可以按人、动作、时间、地点搜，也可以用 `#24` 找整轮。点「用这段」载入当前选集。每段选 2 到 20 句。同一轮先点谁就先播谁。
@@ -115,6 +128,14 @@ The [API continuation](../stories/morning.json) keeps the first 90 turns of the 
 
 The [local continuation](../stories/local.json) picks up the unprompted opening at turn 91. Qwen3.5-9B-4bit runs on Apple silicon with MLX, using separate observations for each resident. The adapter supplies a list of legal codes, accepts equivalent spellings and clears unused fields. A silent move sends no words. Invalid actions go back to the model. The narrator adds no visitor notes. The [manifest](../stories/takes.json) counts returned responses, including format retries, and input and output tokens for each new segment. The SHA-256 value identifies the restored save serialized as compact UTF-8 JSON with sorted keys. It lets you check that the files still match.
 
+### Guess the next line
+
+[Try six lines](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&guess=1), one per recording. Both options come from the same resident. After choosing, use **See turn** or **Other line** to see when each line came up. Your score stays on this page. The link on the scorecard starts a fresh game with the same questions.
+
+**New set** draws from the 506-turn API run. Each new question follows two people who each received a line from the other on consecutive turns. A note can cross the whole town. The two people can also talk past each other. The game scores the order of the lines.
+
+With Node 18+, use the two commands above for a question sheet and a separate answer key. The first set is handpicked. Sets 2 through 9999 combine lines from that same recording, so some lines recur. Replace 1 in both commands to match the number in a shared link. Join the two files by `id`. The [small example](../examples/next_line.cjs) looks up the text in the bundled player. Each answer includes both sources, their listeners and replay links.
+
 ### Cut your own scene
 
 Start with [two lines on the pier](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&mix=first.23d.24b&beat=1). In **Make a clip**, pick a recording and search by actor, place, time, words or a turn such as `#24`. Try **Missed gifts** in the Mac run. On [turn 106](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=lunch&beat=6&panel=trace) Pip wrote in his diary that he gave Rue the tin. His note arrived, the tin stayed with him. Residents submit their diary entry before anyone moves.
@@ -127,6 +148,7 @@ Edit [the playlist](../game/playlist.json). Each beat names a turn and a residen
 python3 -m zhibirdtown.demo
 python3 -m zhibirdtown.demo --check
 node tests/demo.cjs
+node tests/guess.cjs
 node tests/cuts.cjs
 python3 -m unittest discover -s tests -p test_demo.py
 ~~~

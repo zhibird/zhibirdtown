@@ -13,7 +13,8 @@
 <link rel="icon" id="ico" href="data:,">
 <style>@@STYLE@@
 @@EDITCSS@@
-@@DAYCSS@@</style>
+@@DAYCSS@@
+@@GUESSCSS@@</style>
 </head>
 <body>
 <header class="mast">
@@ -23,7 +24,7 @@
 </header>
 <main>
   <div id="billboard">
-    <div><div class="overline" id="meta"></div><h1 id="title"></h1><p id="deck"></p></div>
+    <div><div class="overline" id="meta"></div><h1 id="title"></h1><p id="deck"></p><button id="guessBack" hidden></button></div>
     <button id="share"></button>
   </div>
   <div class="cinema">
@@ -58,7 +59,7 @@
       <div id="drawer" tabindex="0"></div>
     </section>
   </div>
-  <div id="under"><div id="annotation"></div><div id="tools"><button id="dayOpen" aria-controls="calendar"></button><button id="cutOpen"></button><button id="check"></button></div></div>
+  <div id="under"><div id="annotation"></div><div id="tools"><button id="guessOpen" aria-haspopup="dialog"></button><button id="dayOpen" aria-controls="calendar"></button><button id="cutOpen"></button><button id="check"></button></div></div>
   <section id="calendar" hidden tabindex="-1"></section>
   <section id="shelf" tabindex="-1">
     <div id="shelfTop"></div>
@@ -79,5 +80,6 @@
 <script>@@EDIT@@</script>
 <script>@@DAYS@@</script>
 <script>@@PACK@@</script>
+<script>@@GUESS@@</script>
 <script>@@PLAYER@@</script>
 </body></html>

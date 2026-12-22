@@ -4,6 +4,8 @@
 
 Six neighbors, 506 turns, no visitor notes. [Follow the town through day fifteen](docs/FIFTEEN-DAYS.md#fifteen-days-at-the-harbor).
 
+[**Guess the next line**](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&guess=1) · Pip wants to know whether closing his eyes counts as folding. Rue has something to say about that. Both answers on your screen are hers. Which came next?
+
 “Sol, listen. Is that how Dad took the note up?”
 
 Half an hour ago, Sol was leaning on the pier railing, singing the way Kit’s father used to. By the time Kit tried it himself, Sol had gone to the tea shop for breakfast.
@@ -52,6 +54,8 @@ python3 -m zhibirdtown.demo --jsonl > town.jsonl
 
 [Data guide](docs/DEMO.md#using-the-recordings) · [Edit the playlist](game/playlist.json) · [Search the three-day transcript](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=23&who=d&tab=mail)
 
+For a group game, [export six questions and a separate answer key](docs/DEMO.md#guess-the-next-line). Each answer links to a playable turn.
+
 ### Run a town that talks back
 
 On an Apple silicon Mac you can [continue the recording with local weights](docs/LIVE.md#continue-on-a-mac). For the OpenAI API, set your own `OPENAI_API_KEY` locally. With Python 3.11+ run this in the project folder.
@@ -92,6 +96,8 @@ python3 -m unittest discover -s tests
 node tests/game.cjs
 node tests/dialogue.cjs
 node tests/demo.cjs
+node tests/guess.cjs
+node tests/cuts.cjs
 node scripts/measure.cjs --check
 node scripts/rescue.cjs --missions
 ~~~

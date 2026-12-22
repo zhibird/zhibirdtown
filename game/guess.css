@@ -1,0 +1,277 @@
+#guessOpen {
+  color: #ffe7b8;
+  background: #ffc05617;
+  border-color: #ffd18364;
+}
+#guessBack {
+  color: var(--ink);
+  background: var(--gold);
+  margin-top: 8px;
+}
+#guess {
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+#guess .qbar,
+#guess h3,
+#guess .qcue,
+#guess .qbuttons,
+#guess .qoption,
+#guess .qrow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#guess .qbar {
+  justify-content: space-between;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 600;
+}
+#guess .qbar button {
+  padding: 4px 10px;
+  background: #e6ead7;
+  min-height: 28px;
+  font-size: 13px;
+}
+#guess h3 {
+  font-size: 21px;
+  margin: 14px 0 10px;
+}
+#guess .mini {
+  flex: none;
+  width: 32px;
+  height: auto;
+}
+#guess .qcue {
+  margin: 10px 0;
+  padding: 15px;
+  background: #143b3f;
+  color: #fffae7;
+  font-size: 17px;
+  border-radius: 12px 12px 12px 3px;
+}
+#guess .qcue .mini {
+  width: 42px;
+  align-self: flex-start;
+}
+#guess small {
+  display: block;
+  font-size: 13px;
+  color: var(--green);
+  line-height: 1.45;
+  margin-top: 5px;
+  font-weight: 600;
+}
+#guess .qcue small {
+  color: #ffda8a;
+  margin: 0 0 4px;
+}
+#guess .qoption {
+  border: 1px solid #c8c8ad;
+  border-radius: 11px;
+  margin: 8px 0;
+  padding: 12px;
+  text-align: left;
+  font-weight: 480;
+  font-size: 16px;
+  color: #163633;
+  line-height: 1.43;
+  width: 100%;
+}
+#guess .qoption b {
+  font: bold 16px var(--mono);
+  background: #e9e9d5;
+  min-width: 29px;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 3px;
+}
+#guess button.qoption:hover,
+#guess button.qrow:hover {
+  text-decoration: none;
+  background: #fff0ce;
+  border-color: #b18939;
+}
+#guess .qoption.qhit {
+  background: #e2efd9;
+  border-color: #418361;
+}
+#guess .qhit b,
+#guess .qgo {
+  background: #155947;
+  color: white;
+}
+#guess .qother small {
+  color: var(--dim);
+}
+#guess .qanswer {
+  font-size: 15px;
+  margin: 12px 0;
+}
+#guess .qanswer b {
+  color: var(--green);
+}
+#guess p {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+#guess .qbuttons {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+#guess .qbuttons button {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #ced0b8;
+}
+#guess .qbuttons .qgo {
+  flex: 1;
+  border-color: transparent;
+}
+#guess .qrow {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 7px;
+  border-bottom: 1px solid #dfddc7;
+  border-radius: 0;
+}
+#guess .qrow .mini {
+  width: 23px;
+}
+#guess .qrow b,
+#guess .qrow small {
+  flex: none;
+  margin: 0;
+}
+#guess .qrow span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 480;
+  margin-right: auto;
+}
+#guess label {
+  display: block;
+  color: var(--dim);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+#guess #permalink {
+  padding: 8px;
+  font-size: 14px;
+}
+#guess .copyline {
+  margin-top: 6px;
+}
+#guess .copyline button {
+  color: var(--green);
+  background: #e6ead7;
+}
+@media (min-width: 621px) and (max-width: 950px) {
+  #tools {
+    gap: 4px;
+  }
+  #tools button {
+    font-size: 13px;
+    padding: 9px 6px;
+    white-space: nowrap;
+  }
+  #tools button svg {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  #tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  #tools button {
+    min-height: 42px;
+    padding: 7px 5px;
+  }
+  #tools #check svg,
+  #tools button svg {
+    display: block;
+  }
+  #guess .qcue {
+    padding: 11px;
+    font-size: 15px;
+  }
+  #guess .qcue .mini {
+    width: 34px;
+  }
+  #guess h3 {
+    font-size: 19px;
+    margin: 10px 0;
+  }
+  #guess .qoption {
+    font-size: 15px;
+    padding: 10px;
+    gap: 8px;
+  }
+  #guess .qbuttons button {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+  #guess .qanswer {
+    font-size: 14px;
+  }
+  #guess .qrow {
+    gap: 6px;
+    padding-inline: 0;
+  }
+}
+@media (max-width: 420px) {
+  #overlay:has(#guess) {
+    padding: 15px;
+  }
+  #guess .qrow .mini {
+    width: 19px;
+  }
+  #guess .qcue .mini {
+    width: 29px;
+  }
+  #guess .qbar {
+    font-size: 13px;
+  }
+}
+#guess .qbar button {
+  flex: none;
+  white-space: nowrap;
+}
+#guess .qbefore summary {
+  color: var(--green);
+  margin-block: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+#guess .qbefore:not([open]) + #qfocus {
+  display: none;
+}
+#guess .qbefore:not([open]) ~ .qoption {
+  padding-block: 8px;
+}
+#guess #qfocus:focus,
+#guess .qanswer:focus {
+  outline: none;
+}
+#overlay:has(#guess) > .bar {
+  position: sticky;
+  top: -22px;
+  z-index: 2;
+  background: var(--paper);
+  padding-block: 8px;
+  margin-block: -8px;
+}
+@media (max-width: 420px) {
+  #overlay:has(#guess) > .bar {
+    top: -15px;
+  }
+  #overlay:has(#guess) h2 {
+    font-size: 22px;
+  }
+}

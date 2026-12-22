@@ -426,6 +426,8 @@ function mountDemo() {
     next: "M7 5l8 7-8 7M19 5v14",
     link: "M9 15l6-6M10 6l2-2a5.65 5.65 0 018 8l-2 2M14 18l-2 2a5.65 5.65 0 01-8-8l2-2",
     arrow: "M4 12h16m-7-7 7 7-7 7",
+    reply:
+      "M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm4.5 5a2.5 2.5 0 1 1 4.2 1.8L12 12v.5m0 2h.1",
     download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
     rewind: "M5 5v6h6M5 11a8 8 0 118 9",
     film: "M19 12a8 8 0 1 0-8 8h10M11 7v1m0 8v1M6 12h1m8 0h1m-5 0h.1",
@@ -1281,6 +1283,7 @@ function mountDemo() {
       )
       .join("");
     transcript(hit);
+    guessing.button();
     renderDrawer();
     controls();
     renderDays(s, chooseMoment);
@@ -2138,6 +2141,25 @@ function mountDemo() {
     },
   });
   $("cutOpen").onclick = () => editor(s);
+  const guessing = TownGuess.controller({
+    lib,
+    t,
+    loc,
+    esc,
+    art,
+    faces,
+    name,
+    place,
+    stamp,
+    lineText,
+    show,
+    language,
+    remember,
+    demo,
+    icon,
+    translate: () => $("lang").click(),
+    watch: (run, n, who) => viewTurn(run, n, who, true),
+  });
   $("dayOpen").onclick = () => {
     pause();
     s.calendar = true;
@@ -2163,6 +2185,7 @@ function mountDemo() {
   });
   window.addEventListener("hashchange", () => {
     if (location.hash === "#shelf") return;
+    const quiz = TownGuess.series(location.hash);
     pause();
     s = lib.parse(location.hash, autoZh);
     lastClip = { clip: s.clip, beat: s.beat };
@@ -2170,7 +2193,11 @@ function mountDemo() {
     walking = false;
     program();
     shelf();
-    if (s.calendar) $("calendar").scrollIntoView({ block: "start" });
+    if (quiz) guessing.open(quiz);
+    else {
+      if ($("overlay").open && $("guess")) $("overlay").close();
+      if (s.calendar) $("calendar").scrollIntoView({ block: "start" });
+    }
   });
   document.addEventListener("keydown", (e) => {
     if (
@@ -2193,9 +2220,11 @@ function mountDemo() {
   HarborScene.bird($("bird").getContext("2d"), 18, 34, 0.3, 1, true);
   $("ico").href = $("bird").toDataURL();
   const wantsShelf = location.hash === "#shelf";
+  const wantsQuiz = TownGuess.series(location.hash);
   program();
   shelf();
-  if (wantsShelf) $("shelf").scrollIntoView();
+  if (wantsQuiz) guessing.open(wantsQuiz);
+  else if (wantsShelf) $("shelf").scrollIntoView();
   else if (s.calendar) $("calendar").scrollIntoView({ block: "start" });
   requestAnimationFrame(raf);
 }

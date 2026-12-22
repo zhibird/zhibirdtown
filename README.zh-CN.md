@@ -4,6 +4,8 @@
 
 六个人在港口过到了第十五天。这局没人给他们递纸条。[看这 506 轮里发生了什么](docs/FIFTEEN-DAYS.md)。
 
+[**猜下一句**](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&guess=1)　皮普打牌打困了，问闭眼想想算不算弃牌。两句都是露的原话，哪句是她听完以后说的？
+
 “索尔，你听听，我爸是这么拐的吗？”
 
 半小时前，老船长还在码头，靠着栏杆学基特的父亲唱歌。等基特试着哼了一遍，船长已经去茶馆喝粥了。
@@ -51,6 +53,8 @@ python3 -m zhibirdtown.demo --jsonl > town.jsonl
 ~~~
 
 [字段和使用示例](docs/DEMO.md)　·　[编辑放映单](game/playlist.json)　·　[搜索三天的原话](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=23&who=d&tab=mail)
+
+想和朋友一起猜，可以把[六道题和答案分开导出](docs/DEMO.md#猜下一句)。每个选项都能跳回原来那一轮。
 
 ## 自己加入小镇
 

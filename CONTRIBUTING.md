@@ -33,6 +33,8 @@ python -m zhibirdtown.demo --check
 node tests/game.cjs
 node tests/dialogue.cjs
 node tests/demo.cjs
+node tests/guess.cjs
+node tests/cuts.cjs
 node scripts/measure.cjs --check
 ```
 
