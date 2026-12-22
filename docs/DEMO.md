@@ -1,6 +1,6 @@
 # 谁听见了那句歌？
 
-[看开发者演示](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pier) · [87 秒短片](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [English](#using-the-recordings)
+[看开发者演示](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=song) · [49 秒竖屏](https://zhibird.github.io/zhibirdtown/docs/song.mp4) · [87 秒横屏](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [English](#using-the-recordings)
 
 点开[码头，第二天早上九点半](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=first&turn=24&who=b)。这一轮开始前，船长索尔还在基特身边。基特学着哼了父亲唱过的那一句，想让索尔听听像不像。这时索尔已经走了。
 
@@ -25,7 +25,7 @@
 
 [API 续局 morning](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=echo) 用的是 GPT-6.1 Terra。十点，基特在码头问索尔，他父亲的名字怎么写。十点半，基特回了档案馆，索尔还在码头。一个问艾达能不能按年份找。另一个说记得基特父亲唱歌总跑调。两句话都没人听到。半小时后，两人跟其他四个人一起出现在了茶馆。
 
-[那晚的末班船](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=boarding)快开了，基特问索尔能不能学一声他爸爸喊人上船。索尔答应了。点第 4 句，能看到基特听到了。后来他去检查录音机的电池。游戏没有录音文件。
+[那晚的末班船](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=boarding)快开了，基特问索尔能不能学一声他爸爸喊人上船。索尔答应了。点第 4 句，能看到基特听到了。后来他去检查录音机的电池。第 155 轮，船长哼的时候基特又回了报社。直到[第六天八点](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=song&beat=8&panel=trace)，船长写下「轻声唱起记得的歌」，基特还在。游戏记下了动作、话和听众。短片里的曲子是后来写的。
 
 [同一刻](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=93&who=d&panel=compare)把 API 和本机两次续局摆在一起。八点，索尔在一边吹口琴，另一边说电影开始了。两次运行的模型、采样和格式要求都有差别。
 
@@ -51,6 +51,8 @@
 
 点「分享」得到一个链接，换台电脑也能看。点「中文字幕」保存 SRT。切到英文再剪，可以拿到英文字幕。时间轴对应这段回放的原速播放。点「片单」下载 JSON，能放进仓库的放映单。离开页面之前，记得把想保留的片段存下来。
 
+点「视频」可以在本机导出 720 × 1280 的无声双语短片。浏览器支持哪种格式，预览里就显示哪种。导出时保持页面可见。想在电脑上批量剪，或浏览器不支持录制，可以用[下面的命令](#render-a-portrait-video)生成 MP4。
+
 ## 自己查一轮
 
 下载[源码](https://github.com/zhibird/zhibirdtown/archive/refs/heads/main.zip)解压。双击 `demo.html` 可以断网看。用 Python 3.11 或更新版本，在项目目录试下面几行。都不需要密钥。
@@ -72,7 +74,7 @@ python3 examples/replay_report.py town.jsonl
 
 ## Using the recordings
 
-[Watch the demo](https://zhibird.github.io/zhibirdtown/demo.html#lang=en) · [Watch the short film](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [Live setup](LIVE.md#run-after-hours)
+[Watch the demo](https://zhibird.github.io/zhibirdtown/demo.html#lang=en) · [49-second portrait cut](https://zhibird.github.io/zhibirdtown/docs/song.mp4) · [87-second film](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [Live setup](LIVE.md#run-after-hours)
 
 Open [turn 24](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=first&turn=24&who=b). Sol was with Kit when Kit chose to sing. By the time he sang, Sol was at the tea shop. Click the previous message to see what Kit had heard. **Compare** switches recordings while keeping the time and resident fixed. **Full run** restores the turns between the selected lines.
 
@@ -114,3 +116,17 @@ python3 -m unittest discover -s tests -p test_demo.py
 ~~~
 
 The Python and JavaScript checks compare every character’s incoming mail, selected action, resulting inventory and audience. The game’s [world rules](../zhibirdtown/harbor.py) decide which actions succeed. The 87-second film uses the recorded dialogue with an original score and editorial captions. For free play in the mailbird games, try [day](https://zhibird.github.io/zhibirdtown/) or [night](https://zhibird.github.io/zhibirdtown/night.html).
+
+### Render a portrait video
+
+In **Make a clip**, pick a few lines, then choose **Video**. Leave the page visible and save the finished MP4 or WebM. Only the drawing canvas is recorded. Each clip has Chinese and English captions. The browser export is silent. The [featured short](https://zhibird.github.io/zhibirdtown/docs/song.mp4) adds an original instrumental score to the recording of [Kit and Sol](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=song).
+
+For an MP4 from the command line, install Node.js 20+, FFmpeg with libx264 and a font with Chinese characters. An example is Noto Sans CJK SC. Run the commands in the checkout. Only the optional canvas dependency needs to be downloaded. You can also set `FFMPEG` to the path of the binary.
+
+~~~sh
+npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
+node examples/render_short.cjs --clip song --out song.mp4
+node examples/render_short.cjs --mix first.23d.24b --lang en --out pier.mp4
+~~~
+
+Use a clip slug from [the playlist](../game/playlist.json), or the `mix` part of a shared link. Use a new filename each time. The [renderer](../examples/render_short.cjs) reads the bundled town, uses the same canvas as the browser export and writes a silent 20 fps movie. The shot timing matches the SRT file at normal speed. Use `--stills frames` instead of `--out song.mp4` to get one PNG per shot and a timing sheet.

@@ -1368,7 +1368,8 @@ function mountDemo() {
         "collection",
         icon("download") + t("全部对局 · JSONL", "All turns · JSONL"),
       ) +
-      link("docs/harbor.mp4", t("87 秒短片 ↗", "87-second film ↗")) +
+      link("docs/song.mp4", t("49 秒竖屏 ↗", "49s portrait film ↗")) +
+      link("docs/harbor.mp4", t("87 秒横屏 ↗", "87s film ↗")) +
       link(repo + "/blob/main/docs/DEMO.md", t("数据说明 ↗", "Data guide ↗"));
     const other = [
       [
@@ -1714,7 +1715,7 @@ function mountDemo() {
     $("topic").textContent = heading;
     $("body").innerHTML = html;
     $("dismiss").setAttribute("aria-label", t("关闭", "Close"));
-    $("overlay").showModal();
+    if (!$("overlay").open) $("overlay").showModal();
     $("overlay").scrollTop = 0;
   }
   function download(name, body, format = "application/json") {
@@ -2056,14 +2057,12 @@ function mountDemo() {
     t,
     loc,
     name,
-    place,
     stamp,
     art,
     faces,
     esc,
     icon,
     clock,
-    btn,
     show,
     download,
     done: (token, send) => {

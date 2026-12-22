@@ -111,9 +111,10 @@ function townEditor(options) {
         '<div class="edBottom">' +
         button("preview", icon("play") + t("播放", "Play")) +
         button("share", icon("link") + t("分享", "Share")) +
+        button("video", icon("film") + t("视频", "Video")) +
         button(
           "srt",
-          icon("download") + t("中文字幕", "Subtitles"),
+          icon("download") + t("字幕", "SRT"),
           'title="' + t("保存中文字幕 SRT", "Download English SRT") + '"',
         ) +
         button(
@@ -148,7 +149,7 @@ function townEditor(options) {
         ) +
         " · " +
         clock(duration);
-      for (const k of ["preview", "share", "json", "srt"])
+      for (const k of ["preview", "share", "video", "json", "srt"])
         control(k).disabled = picks.length < 2;
       control("clear").disabled = !picks.length;
       control("current").disabled =
@@ -313,6 +314,18 @@ function townEditor(options) {
         const decoded = tools.decode(token(), lib.runs);
         if (!decoded) return;
         const slug = "town-" + key + "-" + decoded.beats[0][0];
+        if (op === "video") {
+          const source = data.clips.find(
+            (c) => tools.encode(c.run, c.beats) === token(),
+          );
+          exportPortrait(
+            options,
+            source || tools.metadata(decoded, data, lib.runs),
+            zh,
+            () => open(s),
+          );
+          return;
+        }
         if (op === "srt")
           download(
             slug + "." + (zh ? "zh" : "en") + ".srt",
@@ -333,5 +346,191 @@ function townEditor(options) {
       }
     };
     load(key);
+  };
+}
+
+// Record only our drawing canvas. A save link is created after the last frame.
+function exportPortrait({ data, lib, show, t, esc, clock }, clip, zh, back) {
+  const $ = (id) => document.getElementById(id),
+    modal = $("overlay");
+  const token = TownCuts.encode(clip.run, clip.beats);
+  const cli =
+    "node examples/render_short.cjs " +
+    (clip.slug === "custom" ? "--mix " + token : "--clip " + clip.slug) +
+    " --lang " +
+    (zh ? "zh" : "en") +
+    " --out my-town.mp4";
+  const video =
+    typeof MediaRecorder !== "undefined" &&
+    typeof MediaRecorder.isTypeSupported === "function"
+      ? [
+          "video/mp4;codecs=avc1.42001f",
+          "video/mp4",
+          "video/webm;codecs=vp8",
+          "video/webm",
+        ].find((s) => MediaRecorder.isTypeSupported(s))
+      : "";
+  const needFile = t(
+    "浏览器无法导出视频。可以用下面的命令生成 MP4。",
+    "Video export is unavailable here. Use the command below to create an MP4.",
+  );
+  show(
+    t("导出竖屏视频", "Portrait video"),
+    '<div id="shortDesk"><canvas id="shortFrame" width="720" height="1280" aria-label="' +
+      t("片段预览", "Clip preview") +
+      '"></canvas><div class="shortInfo">' +
+      '<b id="shortLength"></b><p id="shortNote"></p><progress id="shortProgress" hidden></progress><output id="shortState" aria-live="polite"></output>' +
+      '<div class="shortButtons"><button id="shortStart">' +
+      t("开始导出", "Start export") +
+      '</button><a id="shortLink" hidden></a><button id="shortBack">' +
+      t("返回剪辑", "Back to clip") +
+      "</button></div>" +
+      "<details><summary>" +
+      t("在电脑上生成 MP4", "Render an MP4 locally") +
+      '</summary><p><a href="https://github.com/zhibird/zhibirdtown/blob/main/docs/DEMO.md#render-a-portrait-video">' +
+      t("先看安装说明 ↗", "Install the tools first ↗") +
+      "</a></p><code>" +
+      esc(cli) +
+      "</code></details></div></div>",
+  );
+  const screen = $("shortFrame"),
+    info = $("shortNote"),
+    progress = $("shortProgress"),
+    state = $("shortState"),
+    save = $("shortLink"),
+    start = $("shortStart"),
+    close = $("shortBack");
+  const film = TownPortrait.make({
+    screen,
+    create: () => document.createElement("canvas"),
+    clip,
+    lib,
+    data,
+    art: TownArt,
+    scene: HarborScene,
+    reel: HarborReel,
+    zh,
+  });
+  const ext = video?.startsWith("video/mp4") ? "mp4" : "webm";
+  const possible = video && typeof screen.captureStream === "function";
+  film.paint(0);
+  $("shortLength").textContent =
+    "720 × 1280 · " +
+    clock(film.ms) +
+    (possible ? " · " + ext.toUpperCase() : "");
+  info.textContent = possible
+    ? t(
+        "导出时请把页面留在前台。成片含中英文字幕，无声。",
+        "Keep the page in view while it renders. The video includes Chinese and English captions and no audio.",
+      )
+    : needFile;
+  start.hidden = !possible;
+  if (!possible) $("shortDesk").querySelector("details").open = true;
+  let recorder,
+    stream,
+    url,
+    rafId,
+    cancelled = false;
+  function stopTracks() {
+    if (stream) stream.getTracks().forEach((track) => track.stop());
+    stream = null;
+    cancelAnimationFrame(rafId);
+  }
+  function abort() {
+    cancelled = true;
+    if (recorder?.state === "recording") recorder.stop();
+    stopTracks();
+    if (url) URL.revokeObjectURL(url);
+    document.removeEventListener("visibilitychange", visibility);
+    modal.removeEventListener("close", abort);
+  }
+  function error(message) {
+    abort();
+    state.textContent = message;
+    start.hidden = true;
+    progress.hidden = true;
+    $("shortDesk").querySelector("details").open = true;
+  }
+  function visibility() {
+    if (document.hidden && recorder?.state === "recording")
+      error(
+        t(
+          "页面切到后台，导出已停止。回到剪辑即可重试。",
+          "The page went into the background. Return to the editor to try again.",
+        ),
+      );
+  }
+  close.onclick = () => {
+    abort();
+    back();
+  };
+  modal.addEventListener("close", abort, { once: true });
+  document.addEventListener("visibilitychange", visibility);
+  start.onclick = () => {
+    if (cancelled || start.disabled || !possible) return;
+    start.disabled = true;
+    try {
+      stream = screen.captureStream(20);
+      recorder = new MediaRecorder(stream, {
+        mimeType: video,
+        videoBitsPerSecond: 3200000,
+      });
+      const chunks = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data?.size && !cancelled) chunks.push(e.data);
+      };
+      recorder.onerror = () => {
+        if (!cancelled) error(needFile);
+      };
+      recorder.onstop = () => {
+        stopTracks();
+        if (cancelled) return;
+        const blob = new Blob(chunks, { type: recorder.mimeType || video });
+        if (!blob.size) {
+          error(needFile);
+          return;
+        }
+        start.hidden = true;
+        url = URL.createObjectURL(blob);
+        save.href = url;
+        save.download =
+          "zhibirdtown-" + clip.run + "-" + clip.beats[0][0] + "." + ext;
+        save.textContent = t("保存 ", "Save ") + ext.toUpperCase();
+        save.hidden = false;
+        state.textContent =
+          t("视频已生成，", "Ready · ") +
+          (blob.size / 1000000).toFixed(1) +
+          " MB";
+        document.removeEventListener("visibilitychange", visibility);
+        save.focus({ preventScroll: true });
+      };
+      progress.hidden = false;
+      progress.max = film.ms;
+      recorder.start();
+      let origin = null,
+        previous = -100;
+      start.hidden = true;
+      function frame(now) {
+        if (cancelled || !modal.open) {
+          abort();
+          return;
+        }
+        if (origin === null) origin = now;
+        const elapsed = now - origin;
+        if (elapsed - previous >= 46 || elapsed >= film.ms) {
+          film.paint(elapsed);
+          progress.value = Math.min(film.ms, elapsed);
+          const time = clock(Math.max(0, film.ms - elapsed));
+          const label = t("还需约 ", "About ") + time + t("", " left");
+          if (state.textContent !== label) state.textContent = label;
+          previous = elapsed;
+        }
+        if (elapsed < film.ms) rafId = requestAnimationFrame(frame);
+        else if (recorder.state === "recording") recorder.stop();
+      }
+      rafId = requestAnimationFrame(frame);
+    } catch {
+      error(needFile);
+    }
   };
 }

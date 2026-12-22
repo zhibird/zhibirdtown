@@ -25,3 +25,7 @@ coverage.xml
 /town.jsonl
 /zhibirdtown-turns.jsonl
 /movie.json
+/node_modules/
+/song.mp4
+/pier.mp4
+/frames/

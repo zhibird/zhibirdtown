@@ -1,5 +1,27 @@
 [
   {
+    "slug": "song",
+    "run": "morning",
+    "name": ["好，我听着。", "This time Kit stayed"],
+    "blurb": [
+      "基特想听父亲从前唱的歌。先是船长走早了，后来又是基特先走。到了第六天早上，两个人都在码头。",
+      "Kit wants to hear the song his father used to sing. First Sol leaves too soon. Then Kit does. On the sixth morning they’re both on the pier."
+    ],
+    "pair": "bd",
+    "beats": [
+      [1, "b"],
+      [23, "d"],
+      [24, "b"],
+      [154, "b"],
+      [155, "b"],
+      [155, "d"],
+      [164, "b"],
+      [165, "d"],
+      [166, "b"],
+      [167, "d"]
+    ]
+  },
+  {
     "slug": "echo",
     "run": "morning",
     "name": ["这回，码头只剩船长", "Sol gets the last word"],

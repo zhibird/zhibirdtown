@@ -73,6 +73,7 @@
 <script>@@SCENE@@</script>
 <script>@@FILM@@</script>
 <script>@@CUTS@@</script>
+<script>@@PORTRAIT@@</script>
 <script>@@EDIT@@</script>
 <script>@@PLAYER@@</script>
 </body></html>

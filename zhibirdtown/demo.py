@@ -242,6 +242,7 @@ def build(check=False):
         "SCENE": GAME / "scene.js",
         "FILM": GAME / "reel.js",
         "CUTS": GAME / "cuts.js",
+        "PORTRAIT": GAME / "portrait.js",
         "EDIT": GAME / "editor.js",
         "PLAYER": GAME / "demo.js",
         "STYLE": GAME / "demo.css",

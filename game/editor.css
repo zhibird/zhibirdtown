@@ -213,7 +213,7 @@ dialog:has(#workbench) {
     margin-top: 9px;
     gap: 5px;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .edBottom button {
     font-size: 13px;
@@ -242,5 +242,95 @@ dialog:has(#workbench) {
   }
   #annotation {
     justify-content: space-between;
+  }
+}
+
+dialog:has(#shortDesk) {
+  width: min(94%, 680px);
+}
+#shortDesk {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+#shortFrame {
+  width: 100%;
+  max-height: 64svh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.shortInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shortInfo p {
+  margin: 0;
+}
+.shortInfo details {
+  font-size: 13px;
+  cursor: pointer;
+}
+.shortInfo summary {
+  padding: 8px 0;
+}
+.shortInfo details code {
+  margin-top: 7px;
+  cursor: text;
+}
+.shortInfo output {
+  font-size: 14px;
+  color: var(--green);
+}
+#shortProgress {
+  width: 100%;
+  accent-color: var(--green);
+}
+.shortButtons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.shortButtons button,
+.shortButtons a {
+  font:
+    600 14px/1.4 -apple-system,
+    sans-serif;
+  border-radius: 9px;
+  text-align: center;
+  padding: 9px 13px;
+}
+#shortStart,
+#shortLink {
+  color: var(--paper);
+  background: var(--green);
+}
+#shortBack {
+  color: var(--green);
+  background: #e6ebd9;
+}
+@media (max-width: 630px) {
+  #shortDesk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    text-align: center;
+    margin-top: 10px;
+  }
+  #shortFrame {
+    max-height: 40svh;
+  }
+  .shortButtons {
+    justify-content: center;
+  }
+  .shortInfo {
+    gap: 6px;
+  }
+  .shortInfo p {
+    font-size: 13px;
+  }
+  .edBottom button {
+    font-size: 12px;
   }
 }

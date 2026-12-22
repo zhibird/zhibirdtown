@@ -46,23 +46,23 @@
   "local": {
     "parent": "first",
     "fork": 90,
-    "n": 126,
+    "n": 138,
     "model": "Qwen3.5-9B-4bit",
     "engine": "MLX",
-    "digest": "8706a2a5569ae3cf995316d96c5176a3de8fa64a1f8748575e988dc408a7fc79",
-    "input": 584261,
-    "output": 35603,
-    "requests": 285
+    "digest": "98ad5b889e25e18ffd934c367e31da382952c2016b7226da24eebf41f27d7a89",
+    "input": 767403,
+    "output": 46654,
+    "requests": 373
   },
   "morning": {
     "parent": "first",
     "fork": 90,
-    "n": 126,
+    "n": 234,
     "model": "gpt-6.1-terra",
     "engine": "OpenAI API",
-    "digest": "f1250f6b25eb6e0a31d221692c7e60f58d98d7918ead98c8b468852ce2c8da28",
-    "input": 413760,
-    "output": 22629,
-    "requests": 216
+    "digest": "bc0edcc73203429f1ab14420d460cb76c3951379967a9728ae80c68a3d5390a6",
+    "input": 1620248,
+    "output": 90091,
+    "requests": 869
   }
 }

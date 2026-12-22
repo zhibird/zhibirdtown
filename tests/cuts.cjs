@@ -7,6 +7,18 @@ const { library } = require("../game/demo.js"),
 const html = fs.readFileSync(path.join(__dirname, "../demo.html"), "utf8");
 const data = JSON.parse(html.split('id="archive">')[1].split("</script>")[0]);
 const original = JSON.stringify(data);
+const portrait = require("../game/portrait.js");
+const { getClip } = require("../examples/render_short.cjs");
+assert.deepEqual(getClip({ mix: "first.23d.24b" }).clip.beats, [
+  [23, "d"],
+  [24, "b"],
+]);
+assert.deepEqual(
+  getClip({ clip: "song" }).clip,
+  data.clips.find((c) => c.slug === "song"),
+);
+assert.throws(() => getClip({ mix: "first.23v.24b" }));
+assert.throws(() => getClip({ clip: "../../unlisted" }));
 const first = library(data),
   second = library(data);
 function millis(str) {
@@ -15,6 +27,19 @@ function millis(str) {
 }
 function inspect(record) {
   const { run, beats } = record;
+  const movie = portrait.timeline(record, first);
+  assert.equal(movie.shots.length, beats.length);
+  assert.equal(movie.shots[0].start, 0);
+  for (let k = 0; k < beats.length; k++) {
+    const shot = movie.shots[k];
+    assert.deepEqual([shot.n, shot.i], beats[k]);
+    assert.equal(shot.duration, first.duration(run, shot.n, shot.i));
+    assert.equal(
+      movie.shots[k + 1]?.start ?? movie.ms,
+      shot.start + shot.duration,
+    );
+    assert.equal(shot.duration % 50, 0);
+  }
   const hash = tools.encode(run, beats);
   const decoded = tools.decode(hash, first.runs);
   assert.deepEqual(decoded, { run, beats });

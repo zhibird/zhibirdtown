@@ -1,12 +1,14 @@
 # zhibirdtown
 
-**[Watch the developer demo](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=echo)** · [87-second film](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [Run a live town](docs/LIVE.md#run-after-hours) · [中文](README.zh-CN.md)
+**[Watch the developer demo](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=song)** · [49-second portrait film](https://zhibird.github.io/zhibirdtown/docs/song.mp4) · [87-second film](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [Run a live town](docs/LIVE.md#run-after-hours) · [中文](README.zh-CN.md)
 
 “Sol, listen. Is that how Dad took the note up?”
 
 Half an hour ago, Sol was leaning on the pier railing, singing the way Kit’s father used to. By the time Kit tried it himself, Sol had gone to the tea shop for breakfast.
 
 Two days later Sol remembers how Kit’s father used to sing off key. [Now Sol is alone on the pier.](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=echo&beat=10&panel=trace) [Before the last ferry](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=boarding) Kit tries one more question.
+
+[At eight on day six](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=song&beat=8&panel=trace) Sol sings. Kit and Mina are both there. By half past, Kit has written back. “Okay, I'm listening. I won't record it or put it in the paper.”
 
 [![Sol and Kit meet at the pier at nine. At nine thirty, Kit sings back to an empty pier. Click to see where Sol went.](docs/demo.gif)](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pier&beat=7)
 
@@ -25,7 +27,7 @@ Six AI residents read their own mail, remember promises and decide where to go n
 
 [A note without a lunch tin](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=lunch&beat=6&panel=trace) follows Pip on two trips to deliver lunch. Rue writes back. Check **Props** to see where her lunch went.
 
-**Cut a scene.** Start with [these two lines](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&mix=first.23d.24b&beat=1). Click **Make a clip**, search for “pier” or `#24` and pick another line. Share the link or download the subtitles and cut list.
+**Cut a scene.** Start with [these two lines](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&mix=first.23d.24b&beat=1). Click **Make a clip**, search for “pier” or `#24` and pick another line. Share the link, export a captioned vertical **Video**, or download the subtitles and cut list.
 
 Choose **Full run** to see the turns between cuts. **Recordings** has the full saves. The original four API recordings share 231 distinct turns and 1,386 decisions. The visitor-free run continues in two directions. GPT-6.1 Terra runs through the OpenAI API. Qwen runs locally on a Mac. [Compare Sol at eight on day four](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=93&who=d&panel=compare).
 

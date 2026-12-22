@@ -884,6 +884,7 @@ input[type="checkbox"] {
   color: #cbe2df;
 }
 #bundle {
+  flex-wrap: wrap;
   padding-top: 22px;
   font-size: 14px;
 }
