@@ -4,6 +4,10 @@
 
 Six neighbors, 506 turns, no visitor notes. [Follow the town through day fifteen](docs/FIFTEEN-DAYS.md#fifteen-days-at-the-harbor).
 
+[**Download the offline demo**](https://github.com/zhibird/zhibirdtown/releases/download/demo-15-days/zhibirdtown-demo.zip) · [Recordings only](https://github.com/zhibird/zhibirdtown/releases/download/demo-15-days/zhibirdtown-recordings.zip) · [Release notes](https://github.com/zhibird/zhibirdtown/releases/tag/demo-15-days)
+
+Unzip the demo and open `demo.html`. All six recordings, 17 scenes and three films play without an account or API key.
+
 [**Guess the next line**](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&guess=1) · Pip wants to know whether closing his eyes counts as folding. Rue has something to say about that. Both answers on your screen are hers. Which came next?
 
 “Sol, listen. Is that how Dad took the note up?”

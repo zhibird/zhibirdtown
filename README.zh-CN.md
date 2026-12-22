@@ -2,7 +2,11 @@
 
 **[看开发者演示](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=song)**　·　[49 秒竖屏](https://zhibird.github.io/zhibirdtown/docs/song.mp4)　·　[87 秒横屏](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4)　·　[自己开局](docs/LIVE.md)　·　[English](README.md)
 
-六个人在港口过到了第十五天。这局没人给他们递纸条。[看这 506 轮里发生了什么](docs/FIFTEEN-DAYS.md)。
+六个人在港口过到了第十五天。这局没有访客来信。[看这 506 轮里发生了什么](docs/FIFTEEN-DAYS.md)。
+
+[**下载离线演示**](https://github.com/zhibird/zhibirdtown/releases/download/demo-15-days/zhibirdtown-demo.zip)　·　[只下对局素材](https://github.com/zhibird/zhibirdtown/releases/download/demo-15-days/zhibirdtown-recordings.zip)　·　[发行说明](https://github.com/zhibird/zhibirdtown/releases/tag/demo-15-days)
+
+解压演示包，双击 `demo.html`。六份存档、17 个片段、三部短片都能离线看，不用登录或填写密钥。
 
 [**猜下一句**](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&guess=1)　皮普打牌打困了，问闭眼想想算不算弃牌。两句都是露的原话，哪句是她听完以后说的？
 
