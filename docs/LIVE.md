@@ -19,6 +19,14 @@ python3 -m zhibirdtown.live --allow-api --budget 3 --open
 
 每轮通常有六次请求。模型给出的动作无法执行时，每个角色最多重试两次。预算按美元估算，用量接近上限时会提前停。示例中的 3 是这份存档从创建到现在的总预算。重新打开同一份存档不会清零。新存档单独计费。平台付款设置和赠金余额可在[账单概览](https://platform.openai.com/settings/organization/billing/overview)核对。
 
+这个预算只管当前存档。程序看不到账号里的赠金、其他项目的消费或自动充值设置。平台入账和停止请求都可能延迟，[余额可能降到零以下](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing)。只想免费体验，可以打开开发者演示，或者选本机模型。
+
+### API 费用怎么算
+
+每个人这一轮看到的消息都在变。当前版本用显式缓存模式，不设写入点。每次发请求前先按完整输出上限和最高写入单价留足预算。收到回执后，把普通输入、读取缓存、两档写入和输出分开计价。默认 30 分钟的写入单价是普通输入的 1.25 倍，12 小时是 2.5 倍。写入的部分不会再算一次普通输入。回执缺少明细时取较高的估值，费用数字互相矛盾时停止请求。[官方价目表](https://developers.openai.com/api/docs/pricing)和[缓存计价](https://developers.openai.com/api/docs/guides/prompt-caching)列出了各项单价和字段。
+
+旧版录制时使用了自动缓存。只拿输入和输出总量乘普通单价，可能少算写入费用。旧存档保留原始用量，恢复时会给旧估算补上默认写入可能产生的差额。需要查实际支出，请在 API 控制台按模型和明细项查看。
+
 你输入的纸条会随剧情发给 OpenAI，也会写进存档。请只写愿意交给模型的游戏内容。下载回放或者转给朋友时，纸条和日记也在里面。
 
 ### 换一个地方接着演
@@ -107,6 +115,14 @@ Open [a replay](https://zhibird.github.io/zhibirdtown/live.html#lang=en) for fre
 - The demo's **Play live** button shows how to keep every move up to the turn you are viewing and let the residents choose the next one. For example, `--scene note --after 63` restores the archive at 11:00 on day three. Give the new story its own filename. Resume that save without the scene options.
 
 The default model is GPT-6.3 Astra. The API continuation from the fourth morning uses GPT-6.1 Terra. To try the same setup, use the `--model gpt-6.1-terra --scene first --after 90` example above. To fork a later turn in that recording, use `--scene morning --after 98`. A resumed save keeps its model and cumulative budget history.
+
+### How the estimate works
+
+The [meter](../claimtown/billing.py) prices ordinary input, cache reads, 30-minute writes, 12-hour writes and output separately. A write replaces the ordinary input charge for those tokens. The two write rates are 1.25× and 2.5× the input rate. Check the [cache accounting guide](https://developers.openai.com/api/docs/guides/prompt-caching) and [model prices](https://developers.openai.com/api/docs/pricing) before changing models.
+
+Older recordings used implicit caching. Multiplying input totals by the ordinary rate can undercount writes. Current calls use explicit mode with no breakpoints. The meter allows for the maximum write rate before sending, checks the usage breakdown after each reply and keeps a conservative estimate when details are missing. If counts contradict one another it stops. Resuming a pre-v2 estimate allows for default writes.
+
+Your save cannot see your account balance, other activity or payment settings. The platform can take time to stop requests after credits run out, which can result in a [negative balance](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing). For free viewing, open the replay. For offline generation, choose the local runner.
 
 ### What happens behind the scenes?
 

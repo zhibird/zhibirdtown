@@ -6,6 +6,8 @@ import os
 import ssl
 from pathlib import Path
 
+from . import billing
+
 
 class Usage:
     def __init__(self):
@@ -76,8 +78,7 @@ class LocalMLX(Usage):
 class OpenAI(Usage):
     """Explicit opt-in, no retries by the HTTP client. Never record the credential."""
 
-    # USD per million standard tokens, checked 2026-12-21. Update before reuse.
-    rates = {"gpt-6.2-sol": (2, 10), "gpt-6.3-astra": (8, 40), "gpt-6.1-terra": (1, 5)}
+    rates = billing.RATES
 
     def __init__(self, model, budget):
         super().__init__()
@@ -87,24 +88,34 @@ class OpenAI(Usage):
             raise ValueError("set OPENAI_API_KEY locally")
         self.name = model
         self.budget = budget
+        self.breakdown = {}
+        self.stopped = False
+
+    def usage(self):
+        return {**super().usage(), "pricing": billing.VERSION}
+
+    def restore(self, u):
+        super().restore(u)
+        if u.get("pricing") != billing.VERSION:
+            self.spend = billing.legacy(self.name, self.spend, self.inputs, self.outputs)
 
     def complete(self, messages, seed):
         # Requests are independent. The service does not guarantee seeded sampling.
-        inp, out = self.rates[self.name]
-        limit = 1600
-        estimate = len(json.dumps(messages, ensure_ascii=False).encode()) + 768
-        if estimate > 60000:
-            raise ValueError("request too long")
-        reserve = (estimate * inp + limit * out) / 1e6
-        if self.calls >= 140 or self.spend + reserve > self.budget:
+        reserve = billing.reserve(self.name, messages)
+        if self.stopped or self.calls >= 140 or self.spend + reserve > self.budget:
             raise RuntimeError("local cost or request guard stopped the run")
         self.calls += 1
+        before = self.spend
         self.spend += reserve
+        self.stopped = True
         payload = json.dumps(
             dict(
                 model=self.name,
                 input=messages,
-                max_output_tokens=limit,
+                max_output_tokens=billing.OUTPUT_LIMIT,
+                # Each agent has a changing private view. With no explicit
+                # breakpoints, this mode does not create implicit cache writes.
+                prompt_cache_options={"mode": "explicit"},
                 store=False,
                 service_tier="default",
                 **(
@@ -134,16 +145,23 @@ class OpenAI(Usage):
             data = json.loads(res.read())
         finally:
             conn.close()
-        u = data["usage"]
+        u = data.get("usage")
+        usd, parts = billing.charge(self.name, u)
         self.inputs += u["input_tokens"]
         self.outputs += u["output_tokens"]
-        self.spend += (inp * u["input_tokens"] + out * u["output_tokens"]) / 1e6 - reserve
+        self.breakdown = parts
+        if not 0 < usd <= reserve or u["output_tokens"] > billing.OUTPUT_LIMIT:
+            self.spend = before + max(reserve, usd)
+            raise RuntimeError("Usage exceeded the reservation. Stopping.")
         if data.get("status") != "completed":
             raise RuntimeError("incomplete response")
-        return "".join(
+        result = "".join(
             c["text"]
             for item in data["output"]
             if item.get("type") == "message"
             for c in item.get("content", [])
             if c.get("type") == "output_text"
         )
+        self.spend = round(before + usd, 8)
+        self.stopped = False
+        return result

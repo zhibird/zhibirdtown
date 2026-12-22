@@ -57,7 +57,7 @@ With `OPENAI_API_KEY` supplied by a local secret manager, run the following on t
 python -m claimtown run scenarios/wager.json --openai gpt-6.3-astra --allow-upload --budget 3 --out runs/week.json
 ```
 
-The runner estimates each request in dollars and stops near `--budget` or at 140 requests. It uses standard processing and `store=false`. Check actual charges with the provider, especially after a timeout. A request may have finished even if the reply never reached you.
+The [cache-aware meter](LIVE.md#how-the-estimate-works) calculates input, read, write and output tokens separately. The runner estimates each request in dollars and stops near `--budget` or at 140 requests. It uses standard processing and `store=false`. Check actual charges with the provider, especially after a timeout. A request may have finished even if the reply never reached you.
 
 Choose a fresh output name. On an HTTP error the runner stops. If you find a partial checkpoint, repeat the same command with `--resume`.
 

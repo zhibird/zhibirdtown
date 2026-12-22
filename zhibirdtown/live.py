@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import secrets
 import threading
@@ -11,6 +12,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from claimtown import billing
 from claimtown.protocol import digest, dump, load, require
 from claimtown.providers import OpenAI
 
@@ -38,7 +40,12 @@ class Meter:
         self.entries = load(self.path) if self.path.is_file() else []
 
     def spent(self):
-        return sum(e["usd"] for e in self.entries)
+        return math.fsum(
+            e["usd"]
+            if e.get("pricing") == billing.VERSION
+            else billing.legacy(self.model, e["usd"], e.get("input"), e.get("output"))
+            for e in self.entries
+        )
 
     def stats(self):
         with self.lock:
@@ -50,16 +57,13 @@ class Meter:
             )
 
     def complete(self, messages, seed):
-        count = len(json.dumps(messages, ensure_ascii=False).encode())
-        rate_in, rate_out = OpenAI.rates[self.model]
-        require(count <= 28000, "One conversation is too long.")
-        hold = ((count + 1024) * rate_in + 1600 * rate_out) / 1_000_000
+        hold = billing.reserve(self.model, messages, 28000)
         client = OpenAI(self.model, hold)
         with self.lock:
             if self.stop or self.spent() + hold > self.budget:
                 self.stop = True
                 raise RuntimeError("Budget reached.")
-            row = dict(usd=hold, state="held")
+            row = dict(usd=hold, state="held", model=self.model, pricing=billing.VERSION)
             self.entries.append(row)
             dump(self.path, self.entries)
         try:
@@ -69,10 +73,17 @@ class Meter:
             with self.lock:
                 self.stop = True
                 row["state"] = "uncertain"
+                row["usd"] = max(hold, getattr(client, "spend", hold))
                 dump(self.path, self.entries)
             raise
         with self.lock:
-            row.update(state="ok", usd=client.spend, input=client.inputs, output=client.outputs)
+            row.update(
+                state="ok",
+                usd=client.spend,
+                input=client.inputs,
+                output=client.outputs,
+                details=getattr(client, "breakdown", {}),
+            )
             dump(self.path, self.entries)
         return answer
 
