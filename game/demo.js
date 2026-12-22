@@ -1387,10 +1387,11 @@ function mountDemo() {
     $("bundle").innerHTML =
       "<p>" +
       t(
-        "回放在浏览器里播放，不消耗 API 额度。每份 JSON 都含完整开局，能单独重放。",
-        "Playback runs offline. Each JSON includes its full opening and needs no API key to replay.",
+        "回放免费。ZIP 里有整局存档、每天的统计表、片单、字幕和一个 Python 示例。要统计所有对局，JSONL 里已经去掉了重复的开局。",
+        "Replay for free. The ZIP has full saves, daily counts, cut lists, subtitles and a Python example. The JSONL counts each shared turn once.",
       ) +
       "</p>" +
+      btn("kit", icon("download") + t("对局素材 · ZIP", "Replay kit · ZIP")) +
       btn(
         "collection",
         icon("download") + t("全部对局 · JSONL", "All turns · JSONL"),
@@ -1950,6 +1951,14 @@ function mountDemo() {
       download(
         "zhibirdtown-" + k + ".json",
         JSON.stringify(lib.save(k), null, 2) + "\n",
+      );
+      return;
+    }
+    if (task === "kit") {
+      download(
+        "town-recordings.zip",
+        TownPack.pack(data, lib, HarborDays, TownCuts),
+        "application/zip",
       );
       return;
     }

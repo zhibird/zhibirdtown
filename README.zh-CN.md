@@ -37,6 +37,8 @@
 
 ## 把对局拿来用
 
+在[对局记录](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=song)下方点「对局素材 · ZIP」，可以一次带走六份完整存档、去重后的 JSONL、按天统计的 CSV、全部片单、中英文字幕和分析脚本。解压后在该目录运行 `python3 replay_report.py turns.jsonl`。
+
 用 Python 3.11 或更新版本，在项目目录运行下面两行。第一行会显示基特上轮收到的话、这轮选的动作和听到他回话的人。第二行把去重后的所有轮次写进一个文件。
 
 ~~~sh

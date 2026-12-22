@@ -63,6 +63,8 @@
 
 ## 自己查一轮
 
+选择「对局记录」再点「对局素材 · ZIP」。解压后，进该文件夹运行 `python3 replay_report.py turns.jsonl`。在源码目录运行 `node examples/export_replays.cjs` 可以生成同样的压缩包。看单独一局的完整经过用 `saves/`，数一共生成过多少轮用 `turns.jsonl`。每份存档都从第一轮开始，所以 `days.csv` 里有重叠的天数。
+
 下载[源码](https://github.com/zhibird/zhibirdtown/archive/refs/heads/main.zip)解压。双击 `demo.html` 可以断网看。用 Python 3.11 或更新版本，在项目目录试下面几行。都不需要密钥。
 
 ~~~sh
@@ -89,6 +91,8 @@ Open [turn 24](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=first
 [Day view](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=99&who=d&view=day) follows six people across a day. Each square is one resident at the end of one turn. Matching colors mean the same site. The menus jump to speech without listeners, turns when all six were together, successful prop actions and actual screenings. Consecutive turns count separately. Letters are private notes between residents. Use the date arrows, or choose a new time. [Watch the two trips at noon](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=317&who=b&view=day), then try [six that evening](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=329&who=d&view=day).
 
 In [Props](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pockets&beat=8&panel=props&item=machine), switch between Pip and Rue. Both tried to start the film in the tea shop at five. Rue had the projector in her bag. Pip needed her to hand it over or put it down. Select a prop to see its history up to this turn. Click a handoff to go back to the exchange.
+
+**Replay kit · ZIP** builds an archive of all published runs, daily figures, subtitles and the example analysis locally. The same files are available via `node examples/export_replays.cjs` in the checkout. See [the included field guide](recordings.txt). Use `turns.jsonl` for totals across runs. Each row in `days.csv` is one day of a full save, so shared openings appear more than once.
 
 Run the commands above from the checkout with Python 3.11+. They read local files. **JSON** includes the complete opening for one run. **JSONL** stores every new turn once. The [example](../examples/replay_report.py) reads that file with the standard library. It counts spoken lines, missed speech, screening attempts and screenings that actually took place.
 

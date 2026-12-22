@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import re
 import shutil
 import subprocess
 import unittest
+import zipfile
 from copy import deepcopy
 
 from claimtown.protocol import digest, load
@@ -30,6 +33,57 @@ class Demo(unittest.TestCase):
         self.assertNotIn("api.openai.com", html)
         self.assertNotIn("@@PLAYER@@", html)
         self.assertNotIn("Authorization: Bearer", html)
+
+    @unittest.skipUnless(shutil.which("node"), "Node 18+ for the browser download.")
+    def test_replay_pack(self):
+        raw = subprocess.check_output(
+            [
+                "node",
+                "-e",
+                'process.stdout.write(require("./examples/export_replays.cjs").bundle())',
+            ],
+            cwd=ROOT,
+        )
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            self.assertIsNone(archive.testzip())
+            files = {
+                "LICENSE",
+                "README.txt",
+                "replay_report.py",
+                "turns.jsonl",
+                "playlist.json",
+                "takes.json",
+                "days.csv",
+            }
+            files.update("saves/" + k + ".json" for k in self.takes)
+            for c in self.bundle["clips"]:
+                for lang in ("zh", "en"):
+                    key = f"subtitles/{c['slug']}.{lang}.srt"
+                    self.assertEqual(archive.read(key).count(b" --> "), len(c["beats"]))
+                    files.add(key)
+            self.assertEqual(set(archive.namelist()), files)
+            self.assertEqual(len(archive.namelist()), len(files))
+            self.assertEqual(archive.read("LICENSE"), (ROOT / "LICENSE").read_bytes())
+            self.assertEqual(
+                archive.read("replay_report.py"),
+                (ROOT / "examples/replay_report.py").read_bytes(),
+            )
+            self.assertEqual(json.loads(archive.read("playlist.json")), self.bundle["clips"])
+            self.assertEqual(json.loads(archive.read("takes.json")), self.takes)
+            self.assertEqual(
+                list(map(json.loads, archive.read("turns.jsonl").splitlines())),
+                list(demo.rows(self.bundle)),
+            )
+            days = list(csv.DictReader(io.StringIO(archive.read("days.csv").decode())))
+            for k, m in self.takes.items():
+                self.assertEqual(
+                    digest(json.loads(archive.read(f"saves/{k}.json"))), m["digest"]
+                )
+                self.assertEqual(sum(int(d["turns"]) for d in days if d["run"] == k), m["n"])
+                self.assertEqual(
+                    sum(int(d["screenings"]) for d in days if d["run"] == k),
+                    self.bundle["takes"][k]["summary"]["shows"],
+                )
 
     def test_no_extra_note_or_fields(self):
         run = demo.load_run("local")

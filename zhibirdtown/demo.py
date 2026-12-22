@@ -224,6 +224,11 @@ def data():
     return {
         "version": VERSION,
         "limit": MAX_TURNS,
+        "pack": {
+            "reader": (ROOT / "examples/replay_report.py").read_text(encoding="utf8"),
+            "license": (ROOT / "LICENSE").read_text(encoding="utf8"),
+            "readme": (ROOT / "docs/recordings.txt").read_text(encoding="utf8"),
+        },
         "cast": {i: CAST[i][:6] for i in IDS},
         "items": ITEMS,
         "notes": NOTES,
@@ -249,6 +254,7 @@ def build(check=False):
         "EDITCSS": GAME / "editor.css",
         "DAYS": GAME / "days.js",
         "DAYCSS": GAME / "days.css",
+        "PACK": GAME / "pack.js",
     }.items():
         require(text.count("@@" + block + "@@") == 1, "missing template slot")
         text = text.replace("@@" + block + "@@", path.read_text(encoding="utf8"))

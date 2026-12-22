@@ -1,0 +1,38 @@
+知鸟镇 · 对局素材
+zhibirdtown · Developer recordings
+
+先打开 https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=song
+第六天早上八点，基特听到了吗？
+  python3 replay_report.py turns.jsonl
+回放和分析都不用 API 密钥。命令只依赖 Python 3.11 或更新版本的标准库。
+
+saves/          一局一份完整 JSON，包含沿用的开局。
+turns.jsonl     每行一轮。多份存档共用的轮次只出现一次。
+takes.json      每局从哪里接着演、模型名称、用量和完整存档的校验值。
+days.csv        每局每天一行，包含沿用的开局。跨局统计时请用 turns.jsonl 去重。
+playlist.json   选集。每个镜头给出轮次和人物代号。
+subtitles/      每段各有中英文 SRT，时间对齐网页片段的原速播放。
+LICENSE         复用时请一并保留。
+
+first 全程没有访客来信。note 和 lamp 各有一封。movie 收到两封。
+morning 和 local 继承 first 的前 90 轮。两边都没给居民写信。
+从第 91 轮起，morning 使用 GPT-6.1 Terra，local 使用 Mac 上的 Qwen。
+居民在动身前写下日记。查交接和放映时，看 events 中的 ok、heard 和 missing。
+
+Watch https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=song
+Read https://github.com/zhibird/zhibirdtown/blob/main/docs/DEMO.md
+Use Python 3.11+ to run the command above. It reads the local file.
+
+Use saves/ to replay one full run and turns.jsonl for totals across all runs.
+The pair (run, turn) identifies a new turn. For inherited turns, follow parent
+and fork in takes.json. days.csv counts the complete opening in each run.
+The first and final days may be shorter. All together counts turns with all
+six at one site. Letters count private notes between residents. Prop changes
+count successful pickups, handoffs, drops and fittings. Screenings require
+a successful show action. Unheard counts speech with no one else present.
+Each subtitle file matches the original speed of its scene in playlist.json.
+
+GPT-6.3 Astra generated the original four runs. Two different models continue
+the first run from turn 91. No visitor writes to either continuation.
+The published saves contain fictional dialogue, diary entries, the actions
+chosen for the game and their results. Keep the MIT license with copies.

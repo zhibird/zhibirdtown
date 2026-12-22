@@ -37,6 +37,8 @@ Choose **Full run** to see the turns between cuts. **Recordings** has the full s
 
 ### Work with the recordings
 
+Choose **Recordings** in the [player](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=song), then **Replay kit · ZIP**. Get all six saves, a deduplicated JSONL, a daily CSV, cut lists, subtitles and a small Python script. Unzip and run `python3 replay_report.py turns.jsonl`.
+
 In a checkout with Python 3.11+, inspect Kit’s mailbox, his choice and who heard him. Export every new turn once, even where the stories share an opening.
 
 ~~~sh
