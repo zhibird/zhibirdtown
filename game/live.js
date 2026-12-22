@@ -603,6 +603,7 @@
         .join("");
     $("time").textContent = f.time;
     document.body.classList.toggle("evening", f.night);
+    document.body.classList.toggle("film", !!f.show.length);
     $("faces").innerHTML = ids
       .map((i) =>
         button(
@@ -879,7 +880,7 @@
         push(23, "d", "九点，码头见", "Meet me at nine on the pier");
         push(55, "b", "报社多了一台录音机", "A tape recorder at the press");
       } else if (cut === "movie") {
-        push(65, "c", "签名等会儿再看", "A question from Ada");
+        push(65, "c", "艾达拧上了灯泡", "Ada fits the bulb");
         push(66, "b", "就咱俩", "Just us");
         push(67, "c", "档案馆里只有两个人", "Two seats at the archive");
       } else {
@@ -916,7 +917,9 @@
     $("moments").innerHTML =
       "<h2>" +
       t("再看一眼", "Go back to") +
-      '</h2><div class="strip">' +
+      '</h2><div class="strip' +
+      (shown.length === 4 ? " quartet" : "") +
+      '">' +
       shown
         .map((e) => {
           const f = log[e.n],

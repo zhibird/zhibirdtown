@@ -51,9 +51,9 @@ python3 -m zhibirdtown.live --scene note --after 63 --out runs/cinema.json --all
 | [没人插话](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=23&who=d) | 第一天 16:00 | 基特约船长第二天九点在码头唱一句。两个人都来了。 |
 | [递张纸条](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=28&who=f&cut=note) | 第二天 07:00 | 试玩者给艾达写信，说哪里有器材。皮普交出灯泡，露借出机器。露说装过灯泡，可她借出机器时，灯泡还在自己手里。 |
 | [装上灯泡](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=30&who=e&cut=lamp) | 第二天 12:30 | 新增安装动作后，露把灯泡拧进了放映机。她去档案馆时，艾达刚好出门去找她。 |
-| [加映](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=64&who=c&cut=movie) | 接着「递张纸条」第三天 11:00 的记录再走八轮 | 试玩者又问了一次。艾达先问基特的意思，13:00 开了机，在场的只有他们两个。 |
+| [加映](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=64&who=c&cut=movie) | 接着「递张纸条」第三天 11:00 的记录再走八轮 | 访客又递了一张纸条。12:00 艾达自己装上灯泡，12:30 基特说“想看，就咱俩”，13:00 放映开始，只有他们两个在场。 |
 
-三局都走到第三晚。每次接着已有的记录往下跑，新回复都可能不同。为免有人忘了赴约，后来给每个人留了一本记着约会原话的日历。又给修理工加了拧灯泡的动作。加映时，我们特意挑了两个人都在档案馆的那一刻给艾达写信。
+三局都走到第三晚。每次接着已有的记录往下跑，新回复都可能不同。为免有人忘了赴约，后来给每个人留了一本记着约会原话的日历。后来，拿到机器和灯泡的人都能动手安装了。加映时，我们特意挑了两个人都在档案馆的那一刻给艾达写信。
 
 ## Run After Hours
 

@@ -347,6 +347,8 @@ class CostAndWeb(unittest.TestCase):
             self.assertEqual(replay(run)["shows"], [])
         self.assertEqual(len(encore["turns"]), 71)
         self.assertEqual(encore["turns"][63]["visitor"], ENCORE)
+        install = encore["turns"][64]["events"][2]
+        self.assertEqual((install["who"], install["job"], install["ok"]), ("c", "fit", True))
         self.assertEqual(encore["turns"][65]["events"][1]["heard"], ["c"])
         self.assertEqual(
             replay(encore)["shows"],

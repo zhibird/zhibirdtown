@@ -23,8 +23,10 @@
 <div class="layout">
 <section class="left">
 <div class="stage">
-  <canvas width="496" height="302" id="map" role="img"></canvas>
-  <div id="signs"></div>
+  <div class="harbor">
+    <canvas width="496" height="302" id="map" role="img"></canvas>
+    <div id="signs"></div>
+  </div>
   <div id="bubble" aria-live="off"></div>
 </div>
 <div id="faces"></div>
