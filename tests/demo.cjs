@@ -5,6 +5,7 @@ const path = require("node:path");
 const root = path.join(__dirname, ".."),
   read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const { library, people } = require("../game/demo.js");
+const { calendar } = require("../game/days.js");
 const html = read("demo.html");
 const data = JSON.parse(html.split('id="archive">')[1].split("</script>")[0]);
 const l = library(data),
@@ -49,6 +50,39 @@ for (const k of l.keys) {
   assert.deepEqual(restored[k], saved[k].turns);
   assert.equal(restored[k].length, m.n);
   assert.equal(l.takes[k].summary.calls, partial.length * 6);
+  const diary = calendar(l.runs[k]);
+  assert.deepEqual(
+    diary.flatMap((d) => d.turns),
+    Array.from({ length: m.n }, (_, j) => j + 1),
+  );
+  for (const [j, d] of diary.entries()) {
+    assert.equal(d.day, j + 1);
+    assert.equal(l.runs[k][d.turns[0]].time, j ? "07:00" : "16:00");
+    if (j < diary.length - 1)
+      assert.equal(l.runs[k][d.turns.at(-1)].time, "03:00");
+    const peopleHere = d.turns.filter(
+      (n) =>
+        new Set(Object.values(l.runs[k][n].people).map((p) => p.site)).size ===
+        1,
+    );
+    assert.deepEqual(peopleHere, d.gatherings);
+    for (const [n, i] of d.misses) {
+      assert.equal(l.runs[k][n].choices[i].to, "here");
+      assert.deepEqual(l.inspect(k, n, i).audience, []);
+    }
+    for (const [n, i] of d.props) assert.ok(l.inspect(k, n, i).event.ok);
+    for (const [n, i] of d.screenings)
+      assert.equal(l.runs[k][n].show[0].operator, i);
+    const hash =
+      "#run=" +
+      k +
+      "&turn=" +
+      d.turns[0] +
+      "&who=b&view=day&panel=props&item=cards";
+    const selected = l.parse(hash, true);
+    assert.equal(selected.calendar, true);
+    assert.deepEqual(l.parse(l.hash(selected), false), selected);
+  }
   let publicSource = 0;
   for (let n = 1; n <= m.n; n++) {
     const src = l.source(k, n);
@@ -102,6 +136,17 @@ for (const [k, c] of l.clips.entries()) {
     if (who === "v") assert.ok(l.line(s.run, n, who).en.length);
   }
 }
+assert.ok(calendar(l.runs.morning)[3].gatherings.includes(99));
+assert.deepEqual(l.inspect("morning", 165, "d").audience, ["a", "b"]);
+assert.ok(l.inspect("morning", 166, "b").mail.some((m) => m.speaker === "d"));
+assert.deepEqual(l.inspect("morning", 317, "d").audience, ["c"]);
+assert.deepEqual(l.inspect("morning", 329, "d").audience, ["b"]);
+assert.deepEqual(l.inspect("morning", 329, "b").audience, ["d"]);
+assert.deepEqual(l.locate(l.runs.morning[329], "tape"), {
+  who: "b",
+  site: "b",
+  installed: false,
+});
 assert.deepEqual(l.alternates(18), ["first"]);
 assert.deepEqual(l.alternates(19), ["first", "note"]);
 assert.deepEqual(l.alternates(30), ["first", "note", "lamp"]);

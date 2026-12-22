@@ -247,6 +247,8 @@ def build(check=False):
         "PLAYER": GAME / "demo.js",
         "STYLE": GAME / "demo.css",
         "EDITCSS": GAME / "editor.css",
+        "DAYS": GAME / "days.js",
+        "DAYCSS": GAME / "days.css",
     }.items():
         require(text.count("@@" + block + "@@") == 1, "missing template slot")
         text = text.replace("@@" + block + "@@", path.read_text(encoding="utf8"))

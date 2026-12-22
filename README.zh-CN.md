@@ -14,10 +14,14 @@
 
 知鸟镇有六个居民。每轮，他们各自看信、翻日记，决定去哪儿，做什么，跟谁说话。六个人都选完，游戏才让他们动身。你可以在开局后给其中一个人递纸条，也可以一句话都不说，看他们下班后会约谁、去哪里。
 
+[翻到第十天中午](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=317&who=b&view=day)。基特带着录音机去了码头，船长却去了报社。点「看日程」，每行是一个人，颜色代表地点。找到两行颜色相同的格子，点进去就知道他们是怎么碰面的。
+
 ## 挑一段看
 
 | 片段 | 看点 |
 | --- | --- |
+| [这次可以录吗？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=tape&beat=2&panel=trace) | 这回基特先问了船长。第十天下午六点，两个人终于在报社碰上。 |
+| [谁输了谁洗碗](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=dishes) | 猜拳输了学猫叫，后来改成发牌。再过几天，连茶馆老板都说输了洗碗。 |
 | [码头的约定](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pier&beat=8&panel=trace) | 点「这一轮」。基特听到了船长唱的那句，船长听见他的回话了吗？ |
 | [闭眼算弃牌吗？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=cards&beat=2) | 皮普打牌打困了。艾达和露在同一轮给出了几乎一样的答案。 |
 | [两个人走岔了](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=crossing&beat=2) | 艾达带着放大镜去修理铺，露带着放映机去档案馆。 |

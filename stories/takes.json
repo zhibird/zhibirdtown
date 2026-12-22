@@ -57,12 +57,12 @@
   "morning": {
     "parent": "first",
     "fork": 90,
-    "n": 234,
+    "n": 342,
     "model": "gpt-6.1-terra",
     "engine": "OpenAI API",
-    "digest": "bc0edcc73203429f1ab14420d460cb76c3951379967a9728ae80c68a3d5390a6",
-    "input": 1620248,
-    "output": 90091,
-    "requests": 869
+    "digest": "90d55d74d38a0338d7c7f7a3bdddd2f82629c5a8329e9b35c5c73ed3da6ea4a1",
+    "input": 2788080,
+    "output": 158028,
+    "requests": 1517
   }
 }

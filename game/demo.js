@@ -300,6 +300,7 @@ const TownReplays = (() => {
         turn,
         who,
         panel,
+        calendar: q.get("view") === "day",
         item:
           panel === "props" && Object.hasOwn(data.items, q.get("item"))
             ? q.get("item")
@@ -323,6 +324,7 @@ const TownReplays = (() => {
         if (s.panel !== "list") q.set("panel", s.panel);
       }
       if (s.panel === "props") q.set("item", s.item || "film");
+      if (s.calendar) q.set("view", "day");
       return "#" + q.toString();
     }
     return {
@@ -430,6 +432,7 @@ function mountDemo() {
     machine:
       "M3 10h13v9H3zM16 13l5-2v7l-5-2M9 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm7 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM6 21v-2m7 2v-2",
     bulb: "M9 16c-.2-3-4-3.2-3-8a6 6 0 0 1 12 0c1 4.8-2.8 5-3 8Zm0 3h6m-5 3h4",
+    calendar: "M4 6h16v15H4zM8 3v5m8-5v5M4 11h16m-11 4h2m3 0h2",
     cut: "M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8 8l12 11M8 16 20 5",
     pin: "M12 22c-4-5-8-9-8-13a8 8 0 1 1 16 0c0 4-4 8-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
     eye: "M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 11-6 0 3 3 0 116 0",
@@ -480,6 +483,7 @@ function mountDemo() {
       turn: n,
       who: i === "v" ? runs[r][n].visitor.to : i,
       panel: "trace",
+      calendar: s.calendar,
       item: s.item,
       zh: s.zh,
       clip: 0,
@@ -1194,6 +1198,28 @@ function mountDemo() {
         );
     }
   }
+  const renderDays = HarborDays.renderer({
+    data,
+    lib,
+    t,
+    loc,
+    art,
+    faces,
+    stamp,
+    name,
+    place,
+    esc,
+    btn,
+    press,
+    icon,
+  });
+  function chooseMoment(run, n, i) {
+    pause();
+    s = { ...direct(run, n, i), calendar: true };
+    elapsed = 0;
+    walking = false;
+    program();
+  }
   function program() {
     const m = takes[s.run],
       c = clips[s.clip],
@@ -1257,6 +1283,7 @@ function mountDemo() {
     transcript(hit);
     renderDrawer();
     controls();
+    renderDays(s, chooseMoment);
     remember();
     draw(performance.now());
   }
@@ -1554,6 +1581,7 @@ function mountDemo() {
       who: i,
       run: c.run,
       panel: "list",
+      calendar: s.calendar,
       item: s.item,
       zh: s.zh,
     };
@@ -1831,6 +1859,26 @@ function mountDemo() {
   }
   async function cmd(token) {
     const [task, k, n, i] = token.split(":");
+    if (task === "daygo") {
+      chooseMoment(k, +n, i);
+      return;
+    }
+    if (task === "daywatch") {
+      pause();
+      s.panel = "trace";
+      renderDrawer();
+      remember();
+      $("billboard").scrollIntoView({ block: "start" });
+      return;
+    }
+    if (task === "dayclose") {
+      s.calendar = false;
+      renderDays(s, chooseMoment);
+      remember();
+      $("dayOpen").focus({ preventScroll: true });
+      $("billboard").scrollIntoView({ block: "start" });
+      return;
+    }
     if (task === "beat") {
       const panel = s.panel;
       openScene(s.clip, +k);
@@ -2075,6 +2123,14 @@ function mountDemo() {
     },
   });
   $("cutOpen").onclick = () => editor(s);
+  $("dayOpen").onclick = () => {
+    pause();
+    s.calendar = true;
+    renderDays(s, chooseMoment);
+    remember();
+    $("calendar").focus({ preventScroll: true });
+    $("calendar").scrollIntoView({ block: "start" });
+  };
   $("dataLink").onclick = (e) => {
     e.preventDefault();
     pause();
@@ -2099,6 +2155,7 @@ function mountDemo() {
     walking = false;
     program();
     shelf();
+    if (s.calendar) $("calendar").scrollIntoView({ block: "start" });
   });
   document.addEventListener("keydown", (e) => {
     if (
@@ -2124,6 +2181,7 @@ function mountDemo() {
   program();
   shelf();
   if (wantsShelf) $("shelf").scrollIntoView();
+  else if (s.calendar) $("calendar").scrollIntoView({ block: "start" });
   requestAnimationFrame(raf);
 }
 if (typeof document !== "undefined") mountDemo();

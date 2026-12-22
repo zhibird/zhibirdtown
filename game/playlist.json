@@ -22,6 +22,68 @@
     ]
   },
   {
+    "slug": "kitchen",
+    "run": "morning",
+    "name": ["谁来扶着壶？", "Can somebody hold the kettle?"],
+    "blurb": [
+      "茶馆里，一边要修壶，一边要包饺子。艾达说她来扶，米娜也叫皮普搭把手。到十一点，六个人全挤进来了。",
+      "Rue has a kettle to fix and Pip has dumplings to fold. There are plenty of volunteers. By eleven the whole town is in the tea shop."
+    ],
+    "pair": "ef",
+    "beats": [
+      [91, "e"],
+      [92, "f"],
+      [96, "e"],
+      [97, "f"],
+      [98, "a"],
+      [98, "c"],
+      [98, "e"],
+      [98, "f"],
+      [99, "c"],
+      [99, "d"],
+      [99, "f"]
+    ]
+  },
+  {
+    "slug": "cards",
+    "run": "first",
+    "name": ["闭眼算弃牌吗？", "Does closing my eyes count?"],
+    "blurb": [
+      "皮普想闭眼歇一会儿。艾达和露同时拿到了他的问题。",
+      "Pip can barely stay awake. Ada and Rue each get the same question before either can hear the other’s answer."
+    ],
+    "pair": "ef",
+    "beats": [
+      [83, "e"],
+      [84, "f"],
+      [85, "c"],
+      [85, "e"],
+      [86, "e"],
+      [87, "e"],
+      [88, "a"]
+    ]
+  },
+  {
+    "slug": "lunch",
+    "run": "local",
+    "name": ["纸条到了，饭盒呢？", "A note without a lunch tin"],
+    "blurb": [
+      "皮普两次跑去修理铺送午饭。露回信说「饭盒收好」。点「道具」找找饭盒，再看皮普在日记里怎么写。",
+      "Pip tries twice to deliver lunch. Rue writes back about the tin. Check Props to find it, then compare the handoff with Pip’s diary."
+    ],
+    "pair": "fe",
+    "beats": [
+      [97, "f"],
+      [98, "f"],
+      [98, "e"],
+      [99, "f"],
+      [105, "f"],
+      [106, "f"],
+      [107, "e"],
+      [107, "f"]
+    ]
+  },
+  {
     "slug": "echo",
     "run": "morning",
     "name": ["这回，码头只剩船长", "Sol gets the last word"],
@@ -65,6 +127,58 @@
     ]
   },
   {
+    "slug": "dishes",
+    "run": "morning",
+    "name": ["谁输了谁洗碗", "Loser does the dishes"],
+    "blurb": [
+      "艾达提议，猜拳输了学猫叫。隔天再玩，输的人改成先发牌。到了第十晚，连茶馆老板都认下了洗碗这条。",
+      "Ada wants the loser to meow. Next day the loser has to deal. By the tenth evening even the tea shop owner has agreed to do the dishes if he loses."
+    ],
+    "pair": "ef",
+    "beats": [
+      [161, "c"],
+      [162, "c"],
+      [181, "e"],
+      [182, "a"],
+      [183, "c"],
+      [184, "a"],
+      [205, "e"],
+      [206, "f"],
+      [261, "e"],
+      [296, "a"],
+      [332, "e"],
+      [333, "a"],
+      [335, "e"],
+      [336, "f"]
+    ]
+  },
+  {
+    "slug": "tape",
+    "run": "morning",
+    "name": ["这次可以录吗？", "May I record it this time?"],
+    "blurb": [
+      "第六天，基特说好只听不录。第九天，他又问了一次。船长答应了。到了第十天，基特带着录音机，两个人好几次走岔了。",
+      "Kit listened without recording on day six. Three days later he asks again. Sol says yes. Watch their trips between the pier and the press."
+    ],
+    "pair": "bd",
+    "beats": [
+      [166, "b"],
+      [294, "b"],
+      [295, "d"],
+      [299, "d"],
+      [300, "b"],
+      [317, "b"],
+      [317, "d"],
+      [320, "d"],
+      [321, "b"],
+      [322, "d"],
+      [328, "d"],
+      [329, "b"],
+      [329, "d"],
+      [331, "b"]
+    ]
+  },
+  {
     "slug": "pier",
     "run": "first",
     "name": ["明早九点，码头见", "Nine at the pier"],
@@ -83,25 +197,6 @@
       [23, "d"],
       [24, "b"],
       [24, "d"]
-    ]
-  },
-  {
-    "slug": "cards",
-    "run": "first",
-    "name": ["闭眼算弃牌吗？", "Does closing my eyes count?"],
-    "blurb": [
-      "皮普想闭眼歇一会儿。艾达和露同时拿到了他的问题。",
-      "Pip can barely stay awake. Ada and Rue each get the same question before either can hear the other’s answer."
-    ],
-    "pair": "ef",
-    "beats": [
-      [83, "e"],
-      [84, "f"],
-      [85, "c"],
-      [85, "e"],
-      [86, "e"],
-      [87, "e"],
-      [88, "a"]
     ]
   },
   {
@@ -205,26 +300,6 @@
       [105, "e"],
       [111, "e"],
       [111, "f"]
-    ]
-  },
-  {
-    "slug": "lunch",
-    "run": "local",
-    "name": ["纸条到了，饭盒呢？", "A note without a lunch tin"],
-    "blurb": [
-      "皮普两次跑去修理铺送午饭。露回信说「饭盒收好」。点「道具」找找饭盒，再看皮普在日记里怎么写。",
-      "Pip tries twice to deliver lunch. Rue writes back about the tin. Check Props to find it, then compare the handoff with Pip’s diary."
-    ],
-    "pair": "fe",
-    "beats": [
-      [97, "f"],
-      [98, "f"],
-      [98, "e"],
-      [99, "f"],
-      [105, "f"],
-      [106, "f"],
-      [107, "e"],
-      [107, "f"]
     ]
   }
 ]

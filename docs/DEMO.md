@@ -29,6 +29,14 @@
 
 [同一刻](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=93&who=d&panel=compare)把 API 和本机两次续局摆在一起。八点，索尔在一边吹口琴，另一边说电影开始了。两次运行的模型、采样和格式要求都有差别。
 
+## 翻一天的行程
+
+[第四天十一点](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=99&who=d&view=day)，茶馆那列六个格子同色。六个人都在。第十天正午的[码头和报社](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=317&who=b&view=day)，基特和船长正好走岔。把时间调到[同一天下午六点](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=329&who=d&view=day)，两人都在报社，基特手里有录音机。点「这一轮」能看到两人准备录歌。是否有录好的声音，游戏里没有单独验证。
+
+一行是一个人，一列是一轮。按钮上的数字是这天的次数。「六人同场」按轮数统计，连续待在一起三轮就算三轮。「动过道具」只记成功的交接、捡起、放下和安装。「没人听见」统计说出口时周围没人的话。「寄了几张纸条」只算居民之间的私信。点带箭头的数字能跳到对应时刻。
+
+[露的那副牌](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=335&who=e&panel=props&item=cards)也有自己的行程。第五天夜里米娜把牌借给露，到第十天晚上露把牌放到了茶馆。想知道输的人要做什么，看看[几天里换过的规矩](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=dishes)。
+
 ## 在 Mac 上接着跑
 
 [local](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=91&who=b) 从 first 的第三晚继续，带上六个人的信、日记、体力和物品。第四天早上七点起，六个角色用 Mac 上的 Qwen3.5-9B-4bit 做决定。没给居民写信，也没加临时任务。[在你的 Mac 上从同一刻接着玩](LIVE.md#在-mac-上接着玩)。
@@ -77,6 +85,8 @@ python3 examples/replay_report.py town.jsonl
 [Watch the demo](https://zhibird.github.io/zhibirdtown/demo.html#lang=en) · [49-second portrait cut](https://zhibird.github.io/zhibirdtown/docs/song.mp4) · [87-second film](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [Live setup](LIVE.md#run-after-hours)
 
 Open [turn 24](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=first&turn=24&who=b). Sol was with Kit when Kit chose to sing. By the time he sang, Sol was at the tea shop. Click the previous message to see what Kit had heard. **Compare** switches recordings while keeping the time and resident fixed. **Full run** restores the turns between the selected lines.
+
+[Day view](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=99&who=d&view=day) follows six people across a day. Each square is one resident at the end of one turn. Matching colors mean the same site. The menus jump to speech without listeners, turns when all six were together, successful prop actions and actual screenings. Consecutive turns count separately. Letters are private notes between residents. Use the date arrows, or choose a new time. [Watch the two trips at noon](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=317&who=b&view=day), then try [six that evening](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=329&who=d&view=day).
 
 In [Props](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pockets&beat=8&panel=props&item=machine), switch between Pip and Rue. Both tried to start the film in the tea shop at five. Rue had the projector in her bag. Pip needed her to hand it over or put it down. Select a prop to see its history up to this turn. Click a handoff to go back to the exchange.
 

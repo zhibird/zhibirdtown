@@ -1,0 +1,357 @@
+#dayOpen {
+  color: var(--key);
+  border: 1px solid #bdd6d437;
+  background: #b3cbc511;
+}
+#calendar {
+  margin: 18px 0 24px;
+  background: #13343c;
+  padding: 22px;
+  color: var(--paper);
+  border: 1px solid #41616a;
+  border-radius: 18px;
+  scroll-margin-top: 12px;
+}
+#calendar:focus {
+  outline: none;
+}
+.dayHeading,
+.moment,
+.dateBar,
+.dateBar > div,
+.legend,
+.legend span,
+.spot,
+.dayStats {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dayHeading {
+  justify-content: space-between;
+}
+#calendar h2 {
+  font-size: 25px;
+}
+#calendar p {
+  font-size: 14px;
+  color: #b7d2d1;
+  margin: 6px 0 13px;
+}
+#calendar select,
+.dayStep,
+.dayClose,
+.moment button,
+.noJump {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  border: 1px solid #7ca99b6e;
+  border-radius: 7px;
+  background: #1a4448;
+  color: var(--paper);
+  padding: 7px 8px;
+}
+#calendar select {
+  cursor: pointer;
+}
+#calendar select:focus-visible {
+  outline: 2px solid var(--gold);
+}
+#calendar .dayClose {
+  font: 500 23px/1 system-ui;
+  border: none;
+  background: transparent;
+}
+#calendar .noJump {
+  border-color: #537372;
+  color: #b5c9c9;
+  background: none;
+}
+.dateBar > div {
+  gap: 4px;
+}
+.dayStep {
+  height: 35px;
+}
+#calendar .dateBar select {
+  font-weight: 600;
+  min-height: 35px;
+  min-width: 0;
+}
+.place-a {
+  --color: #eeb957;
+}
+.place-b {
+  --color: #81aaee;
+}
+.place-c {
+  --color: #db9fdc;
+}
+.place-d {
+  --color: #64cab8;
+}
+.place-e {
+  --color: #ed8773;
+}
+.place-f {
+  --color: #c1d88d;
+}
+.legend {
+  gap: 7px 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+.legend span,
+.spot {
+  gap: 6px;
+}
+.legend i,
+.spot i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: var(--color);
+  border-radius: 3px;
+  flex: none;
+}
+.dayScroll {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #628486 #153338;
+  margin: 0 -2px;
+  padding: 3px 2px 6px;
+}
+.dayTable {
+  min-width: calc(83px + var(--count) * 20px);
+}
+.track,
+.ticks {
+  display: grid;
+  grid-template-columns: 83px repeat(var(--count), minmax(0, 1fr));
+  align-items: center;
+}
+.track {
+  min-height: 34px;
+}
+.ticks small {
+  font: 12px/1.55 var(--mono);
+  color: #cae1db;
+  text-align: center;
+  height: 19px;
+}
+.trackName,
+.ticks > div {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #13343c;
+  border-radius: 0;
+  justify-content: flex-start;
+  height: 34px;
+  padding: 0;
+  gap: 4px;
+  white-space: nowrap;
+}
+.trackName canvas {
+  width: 23px;
+  height: auto;
+}
+.trackName[aria-pressed="true"] {
+  color: var(--gold);
+}
+.track .cell {
+  opacity: 0.79;
+  background: var(--color);
+  border: 1px solid #13343c;
+  height: 28px;
+  width: 100%;
+  position: relative;
+  padding: 0;
+  border-radius: 5px;
+}
+.track .now,
+.track .cell:hover {
+  opacity: 1;
+  border: 2px solid #fff3d5;
+}
+.track .cell[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #0b2430,
+    0 0 0 4px white;
+  z-index: 1;
+}
+.track .cell[aria-pressed="true"]:after {
+  content: "";
+  display: block;
+  border-radius: 100%;
+  width: 8px;
+  height: 8px;
+  background: #14363e;
+}
+.dayStats {
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0 18px;
+  font-size: 14px;
+}
+#calendar .dayStats select,
+#calendar .noJump {
+  padding: 6px;
+  font-size: 13px;
+  max-width: 100%;
+}
+.dayStats > span:first-child {
+  margin-right: auto;
+  color: #c1dbd2;
+}
+.moment {
+  border-top: 1px solid #456467;
+  padding: 14px 0 10px;
+}
+.moment strong {
+  font-size: 18px;
+  color: var(--gold);
+}
+.moment span {
+  font: 13px var(--mono);
+  color: #b4cbc6;
+}
+.moment button {
+  margin-left: auto;
+  color: var(--gold);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dayLines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.dayLine {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.47;
+  font-weight: 480;
+  background: #183e47;
+  border: 1px solid #65878483;
+  border-radius: 10px;
+  padding: 11px 14px;
+  overflow-wrap: anywhere;
+}
+.dayLine[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: #294c49;
+}
+.dayLine .spot {
+  color: #c3dcd8;
+  font-size: 13px;
+}
+.dayLine .spot b {
+  color: var(--paper);
+}
+@media (max-width: 965px) {
+  .dayHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .dayLines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #calendar .dateBar {
+    width: 100%;
+  }
+  #dayRun {
+    flex: 1;
+  }
+  .dayStats > span:first-child {
+    width: 100%;
+  }
+  #annotation {
+    font-size: 13px;
+  }
+  #tools button {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
+@media (max-width: 620px) {
+  #calendar {
+    padding: 14px;
+    border-radius: 12px;
+  }
+  #calendar h2 {
+    font-size: 23px;
+  }
+  #tools {
+    gap: 5px;
+  }
+  #tools button {
+    padding: 9px 4px;
+    font-size: 13px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  #tools #check svg,
+  #tools button svg {
+    display: none;
+  }
+  .dateBar {
+    display: grid;
+    grid-template-columns: 1fr minmax(75px, auto) auto;
+    gap: 7px;
+  }
+  #dayRun {
+    grid-column: 1/3;
+  }
+  .dateBar > div {
+    grid-column: 1;
+  }
+  #dayN {
+    flex: 1;
+  }
+  .dateBar .dayClose {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  #dayTime {
+    grid-column: 2/4;
+  }
+  #calendar .dayStats select,
+  #calendar .noJump {
+    padding: 5px;
+    font-size: 12px;
+  }
+  .legend {
+    gap: 7px 12px;
+    font-size: 13px;
+  }
+  .moment {
+    flex-wrap: wrap;
+  }
+  .moment span {
+    width: 100%;
+    order: 3;
+  }
+  .moment strong {
+    font-size: 16px;
+  }
+  .dayLines {
+    grid-template-columns: 1fr;
+  }
+  .dayLine {
+    padding: 9px;
+  }
+  .dayTable {
+    min-width: calc(83px + var(--count) * 26px);
+  }
+  .track .cell {
+    height: 31px;
+  }
+}

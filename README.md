@@ -14,10 +14,14 @@ Two days later Sol remembers how Kit’s father used to sing off key. [Now Sol i
 
 Six AI residents read their own mail, remember promises and decide where to go next. The game waits for all six decisions before anyone moves. Walk away and you can miss a reply. Leave a note and someone across town will get it next turn.
 
+[Jump to noon on day ten](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=317&who=b&view=day). Kit brings the recorder to the pier. Sol goes to the press. In **Day view**, each row follows one person and each color marks a place. Look for the moment their colors match.
+
 ### Pick a scene
 
 | Watch | Look for |
 | --- | --- |
+| [May I record it this time?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=tape&beat=2&panel=trace) | Sol agrees to sing. It takes a few trips to get both of them to the press together. |
+| [Loser does the dishes](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=dishes) | The penalty for losing starts with a meow. Who changed the rules? |
 | [Nine at the pier](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pier&beat=8&panel=trace) | Open **Turn**. What did Kit hear? Who heard him sing back? |
 | [Does closing my eyes count?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=cards&beat=2) | Two neighbors make the same joke before either hears the other. |
 | [A missed connection](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=crossing&beat=2) | Follow Rue to the archive while Ada heads the other way. |

@@ -12,7 +12,8 @@
 <title>知鸟镇 · 开发者演示</title>
 <link rel="icon" id="ico" href="data:,">
 <style>@@STYLE@@
-@@EDITCSS@@</style>
+@@EDITCSS@@
+@@DAYCSS@@</style>
 </head>
 <body>
 <header class="mast">
@@ -57,7 +58,8 @@
       <div id="drawer" tabindex="0"></div>
     </section>
   </div>
-  <div id="under"><div id="annotation"></div><div id="tools"><button id="cutOpen"></button><button id="check"></button></div></div>
+  <div id="under"><div id="annotation"></div><div id="tools"><button id="dayOpen" aria-controls="calendar"></button><button id="cutOpen"></button><button id="check"></button></div></div>
+  <section id="calendar" hidden tabindex="-1"></section>
   <section id="shelf" tabindex="-1">
     <div id="shelfTop"></div>
     <div id="takes"></div>
@@ -75,5 +77,6 @@
 <script>@@CUTS@@</script>
 <script>@@PORTRAIT@@</script>
 <script>@@EDIT@@</script>
+<script>@@DAYS@@</script>
 <script>@@PLAYER@@</script>
 </body></html>
