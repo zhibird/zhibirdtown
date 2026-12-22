@@ -4,7 +4,7 @@
 
 ## 让镇上的人回你的话
 
-在[项目主页](https://github.com/zhibird/zhibirdtown)下载并解压源码，打开终端，进入含有 README 的文件夹。需要 Python 3.11 或更新版本。实时版只用 Python 标准库。
+在[项目主页](https://github.com/zhibird/zhibirdtown)下载并解压源码，打开终端，进入含有 README 的文件夹。API 版用 Python 3.11 或更新版本，只需要标准库。有 Apple 芯片的 Mac 也可以[用本机模型继续](#在-mac-上接着玩)。
 
 1. 把自己的 OpenAI 项目密钥设为本机环境变量 `OPENAI_API_KEY`。只需允许发送 Responses 请求。密钥留在运行 Python 的电脑上。
 2. 确认你的账户有可用 API 额度。执行下面这条命令，浏览器会打开一座新小镇。
@@ -42,6 +42,36 @@ python3 -m zhibirdtown.live --scene note --after 63 --out runs/cinema.json --all
 
 默认存档在 `runs/harbor.json`。旁边的 `harbor.partial` 保留已经返回的决定和用量。遇到断网，保留这两项，再用同一命令加 `--resume` 继续。如果在半轮中断，重试时输入同一张纸条，才能沿用这轮已经返回的决定。
 
+## 在 Mac 上接着玩
+
+只看录像，双击 `demo.html` 就够了。想用自己的 Mac 让六个人继续生活，可以从第三天晚上开局。
+
+以下用的是 Apple 芯片的 Mac、Python 3.12 和 [Qwen3.5-9B-4bit](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit)。第一次安装要联网下载约 6 GB 的模型。已有这个模型，可以直接把 `--mlx` 后面的文件夹改成它的位置。
+
+~~~sh
+python3.12 -m venv .venv-town
+source .venv-town/bin/activate
+python -m pip install -r requirements-town.txt
+hf download mlx-community/Qwen3.5-9B-4bit --revision 8b2b98c00a6b4d291155e4890773ca8f769aee53 --local-dir models/qwen
+~~~
+
+想旁观，先让他们从第四天早上七点起自己走三轮，再打开 HTML 看记录。
+
+~~~sh
+python -m zhibirdtown.local --mlx models/qwen --scene first --after 90 --out runs/morning.json --turns 3
+python -m zhibirdtown.live --replay runs/morning.json --html runs/morning.html
+~~~
+
+想递纸条，接着打开这份存档。
+
+~~~sh
+python -m zhibirdtown.local --mlx models/qwen --out runs/morning.json --resume --open
+~~~
+
+打开页面时用的是已存好的记录。第一次点「走一轮」才会加载模型。六个人各看自己的信箱，模型一次处理多份请求。某个人的动作格式有误时，只重试那个人。等所有人选好，游戏一起结算。硬件和回复长度会影响速度，一轮有时要等几分钟。
+
+新开一局就换一个文件名。每份存档最多 270 轮，包含沿用的开局。保留存档和同名的 `.partial` 文件夹，方便中断后继续。这个入口只加载本机权重，不会自动切换到付费 API。
+
 ## 三局和一场加映
 
 角色的职业、往事、各自手里的东西都写在[开局设定](../zhibirdtown/harbor.py)里。基特想听父亲的声音，艾达找到旧胶片，都是故事的起点。几点碰面、愿不愿意借东西、怎么回答，是模型在当时分别选的。
@@ -74,3 +104,11 @@ Each resident sees their location, nearby people, energy, belongings, mail, the 
 The [record](../stories/afterhours.json) stores each shared opening once. The first run has 90 turns. The note run shares 18, the bulb run shares 29 with the note run, and the eight-turn encore continues from turn 63 of the note run. That makes 90 + 72 + 61 + 8 = **231 distinct turns** and **1,386 recorded choices**. The original three runs had no screening. After a second visitor note in the encore, Ada started the film with just Kit in the room. We chose a moment when both people were already in the archive. The memory rules and available actions also changed between runs.
 
 Run `python3 -m zhibirdtown.live_page --check` to verify each transfer and rebuild the scene data in memory. Run without `--check` to write the public replay. Only the two sample visitor notes belong in that build.
+
+### Continue on a Mac
+
+See the [installation commands](#在-mac-上接着玩) above for Python 3.12, Apple silicon and the pinned MLX model. The initial download takes about 6 GB. If the weights are already on disk, supply their directory with `--mlx`.
+
+Use `python -m zhibirdtown.local --mlx models/qwen --scene first --after 90 --turns 3 --out runs/morning.json` to watch without sending notes. For interactive play, add `--resume --open` to a command with the same `--mlx` and `--out` only. The local player loads the model at the first new turn. It can take minutes for the six moves to arrive. It reads no API key and has no hosted fallback.
+
+Each save holds up to 270 turns including the borrowed opening. The runner batches separate observations, resubmits only invalid moves and keeps successful decisions next to the save for recovery. Up to twelve attempts are allowed per resident. The [recorded Mac continuation](DEMO.md#using-the-recordings) adopted this adapter after its first new turn. Replaying a saved turn gives the original choices. Generating it again can produce different words and actions.

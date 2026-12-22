@@ -59,6 +59,7 @@ function playAfterHours() {
   const $ = (id) => document.getElementById(id);
   const data = JSON.parse($("town").textContent),
     live = !!data.api,
+    local = data.api?.kind === "mlx",
     ids = [..."abcdef"];
   const q = new URLSearchParams(location.hash.slice(1));
   const recordings = { first: data.frames };
@@ -619,12 +620,13 @@ function playAfterHours() {
     $("composer").hidden = !live || past;
     if (live) {
       $("counter").textContent = $("note").value.length + "/120";
-      $("cost").textContent =
-        t("已用约 ", "Estimate ") +
-        "$" +
-        stats.usd.toFixed(2) +
-        " / $" +
-        stats.cap.toFixed(2);
+      $("cost").textContent = local
+        ? t("本机模型 · 免 API", "Local model · No API")
+        : t("已用约 ", "Estimate ") +
+          "$" +
+          stats.usd.toFixed(2) +
+          " / $" +
+          stats.cap.toFixed(2);
       $("send").textContent = t("送出并走一轮", "Send + step");
       $("send").disabled = frozen || stop || !$("note").value.trim();
       $("note").disabled = frozen || stop;
@@ -638,7 +640,9 @@ function playAfterHours() {
     $("badge").textContent = live
       ? readOnly()
         ? t("回看", "REVIEW")
-        : t("实时 · API", "LIVE · API")
+        : local
+          ? t("本机 · MLX", "LOCAL · MLX")
+          : t("实时 · API", "LIVE · API")
       : t("实录", "REPLAY");
     $("badge").classList.toggle("online", live && !readOnly());
     $("home").textContent = live ? "GitHub" : t("送信游戏", "Day game");
@@ -712,10 +716,15 @@ function playAfterHours() {
         "比如，今晚我能带朋友来喝茶吗？",
         "Can I bring a friend to tea tonight?",
       );
-      $("privacy").textContent = t(
-        "纸条会发给 OpenAI，写在本机存档里。别填私人资料。",
-        "Notes go to OpenAI and into your local save. Leave personal details out.",
-      );
+      $("privacy").textContent = local
+        ? t(
+            "纸条在这台电脑上处理，会保存在这局记录里。",
+            "Your Mac processes notes and keeps them in this save.",
+          )
+        : t(
+            "纸条会发给 OpenAI，写在本机存档里。别填私人资料。",
+            "Notes go to OpenAI and into your local save. Leave personal details out.",
+          );
     }
     buttons();
     renderFeed();
@@ -1149,10 +1158,15 @@ function playAfterHours() {
     if (live) {
       body +=
         "<p>" +
-        t(
-          "每轮通常会问六次模型。有人给出的动作读不懂，就再问他，最多重试两次。想歇会儿就点「本轮后停」。",
-          "Each turn asks OpenAI for six moves. An invalid move gets at most two retries. Stop after any turn.",
-        ) +
+        (local
+          ? t(
+              "六个人都在这台 Mac 上作决定。第一轮会先载入模型。等六个人都选完，时钟才会走。",
+              "All six choices run on this Mac. The first turn loads the model. Time moves once everyone has chosen.",
+            )
+          : t(
+              "每轮通常会问六次模型。有人给出的动作读不懂，就再问他，最多重试两次。想歇会儿就点「本轮后停」。",
+              "Each turn asks OpenAI for six moves. An invalid move gets at most two retries. Stop after any turn.",
+            )) +
         "</p><p>" +
         t(
           "给一个人写张纸条，他下一轮就能看到。别人只有听他讲起才会知道。回看不花额度，回到现在才能继续。",
@@ -1261,10 +1275,15 @@ function playAfterHours() {
           "纸条写短些，去掉链接和特殊符号。",
           "Keep notes short and leave out links.",
         ),
-        paused: t(
-          "已暂停。请检查额度和终端，之前的进度已保存。",
-          "Paused. Check your credit and terminal. Earlier turns are saved.",
-        ),
+        paused: local
+          ? t(
+              "本机模型已暂停。请查看终端提示，上一轮的进度还在。",
+              "Local generation paused. Check the terminal. The previous turn is saved.",
+            )
+          : t(
+              "已暂停。请检查额度和终端，之前的进度已保存。",
+              "Paused. Check your credit and terminal. Earlier turns are saved.",
+            ),
         stop: t(
           "本次调用已停止。可以继续看回放。",
           "Live calls stopped. Replay is available.",
