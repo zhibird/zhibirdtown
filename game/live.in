@@ -56,5 +56,6 @@
 <script type="application/json" id="town">@@DATA@@</script>
 <script>@@ART@@</script>
 <script>@@SCENE@@</script>
+<script>@@FILM@@</script>
 <script>@@PLAY@@</script>
 </body></html>

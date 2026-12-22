@@ -120,6 +120,7 @@ def render(record, *, online=None, public=False, extras=None):
     blocks = {
         "ART": ROOT / "web" / "island.js",
         "SCENE": GAME / "scene.js",
+        "FILM": GAME / "reel.js",
         "STYLE": GAME / "live.css",
         "PLAY": GAME / "live.js",
     }

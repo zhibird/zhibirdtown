@@ -19,3 +19,8 @@ coverage.xml
 .coverage
 *.partial/
 .cache-game/
+
+# Files produced by the replay guide
+/town.jsonl
+/zhibirdtown-turns.jsonl
+/movie.json
