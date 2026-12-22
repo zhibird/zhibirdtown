@@ -25,6 +25,7 @@ Six AI residents read their own mail, remember promises and decide where to go n
 | Watch | Look for |
 | --- | --- |
 | [Who heard Rue’s thank-you?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=again&beat=10&panel=trace) | On day fifteen Kit plays a song for Rue. Where is he when she tells him what she thinks? |
+| [“Everyone seemed to like it.”](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=solo&beat=6&panel=trace) | Five people got Mina’s notice. Count the seats in the [46-second short](https://zhibird.github.io/zhibirdtown/docs/premiere.mp4), then see who actually came. |
 | [Who lost the kite?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=morning&turn=490&who=d&panel=props&item=kite) | A kite washes up by the pier. Follow it from the second morning to the fifteenth. |
 | [May I record it this time?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=tape&beat=2&panel=trace) | Sol agrees to sing. It takes a few trips to get both of them to the press together. |
 | [Dishes or shoes?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=dishes) | Rue starts with a wager about washing the dishes. Why do Pip’s shoes get involved? |

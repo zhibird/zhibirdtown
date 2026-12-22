@@ -184,7 +184,16 @@ const TownPortrait = (() => {
             ? t("东西没送到", "Gift missed")
             : t("没办成", "Action failed")
         : job.job === "show"
-          ? t("放映成功", "Screened")
+          ? f.show[0].audience.length === 1
+            ? t(
+                "电影开场了，只有" + name(i) + "在场",
+                "Screening · " + name(i) + " alone",
+              )
+            : t(
+                "电影开场了，在场的有" +
+                  f.show[0].audience.map(name).join("、"),
+                "Screening · " + f.show[0].audience.map(name).join(", "),
+              )
           : job.job === "give"
             ? t("已交给" + name(job.target), "Given to " + name(job.target))
             : t("灯泡装好了", "Bulb fitted");

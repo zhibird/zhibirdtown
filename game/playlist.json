@@ -73,6 +73,27 @@
     ]
   },
   {
+    "slug": "solo",
+    "run": "local",
+    "name": ["「大家好像挺喜欢。」", "“Everyone seemed to like it.”"],
+    "blurb": [
+      "第六天，米娜在档案馆放了电影。五个人都收到了她的公告。这句是她写在日记里的。那天谁去看了？",
+      "On day six Mina shows the film at the archive. Five neighbors get the notice. The title is a line from her diary. Who came to see it?"
+    ],
+    "pair": "ac",
+    "beats": [
+      [114, "c"],
+      [121, "e"],
+      [149, "d"],
+      [165, "a"],
+      [176, "a"],
+      [177, "a"],
+      [191, "a"],
+      [192, "c"],
+      [193, "a"]
+    ]
+  },
+  {
     "slug": "cards",
     "run": "first",
     "name": ["闭眼算弃牌吗？", "Does closing my eyes count?"],

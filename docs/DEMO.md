@@ -68,6 +68,16 @@ node examples/next_line.cjs 1 > questions.jsonl
 node examples/next_line.cjs 1 --answers > answers.jsonl
 ~~~
 
+## 米娜放了三场电影
+
+第六天早上八点，API 那局的米娜在码头听船长唱歌。[同一时刻](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=165&who=a&panel=compare)，Mac 那局的米娜在茶馆拿到了放映机。第四天傍晚，艾达把胶片留在档案馆。米娜带着机器到了那里，下午一点半，她终于放成了。
+
+半小时后，[米娜在日记里写](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=solo&beat=6&panel=trace)，“首映顺利，大家好像挺喜欢。” 五位邻居都收到了她的公告。点「这一轮」，往下看「在场的其他人」。收到了公告的人，一个都没在档案馆。
+
+晚上九点半，米娜和艾达在一起。[十点再放映](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=solo&beat=9&panel=trace)，米娜开口请大家一起看。艾达已经去了码头。
+
+[46 秒短片《米娜的放映日记》](https://zhibird.github.io/zhibirdtown/docs/premiere.mp4)把这三场和旧局的[两人放映会](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=movie&turn=67&who=c)剪在一起。每排座位上的人对应当轮到场名单，算上了按下放映键的人。日记写在移动之前。片中的座位、渡船画面和音乐是为回放画的、写的。
+
 ## 不写代码，自己剪一段
 
 打开[两句原话](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&mix=first.23d.24b&beat=1)，点「剪一段」。可以按人、动作、时间、地点搜，也可以用 `#24` 找整轮。点「用这段」载入当前选集。每段选 2 到 20 句。同一轮先点谁就先播谁。
@@ -127,6 +137,14 @@ The four [API sessions](../stories/afterhours.json) use GPT-6.3 Astra. The first
 The [API continuation](../stories/morning.json) keeps the first 90 turns of the visitor-free run. GPT-6.1 Terra chooses every new move from turn 91. At [10:30 on day four](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=echo&beat=10&panel=trace), Kit speaks to an empty archive and Sol speaks to an empty pier. By eleven, all six residents are at the tea shop. [Later that day](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=boarding), Kit hears Sol call the way his father used to on the ferry.
 
 The [local continuation](../stories/local.json) picks up the unprompted opening at turn 91. Qwen3.5-9B-4bit runs on Apple silicon with MLX, using separate observations for each resident. The adapter supplies a list of legal codes, accepts equivalent spellings and clears unused fields. A silent move sends no words. Invalid actions go back to the model. The narrator adds no visitor notes. The [manifest](../stories/takes.json) counts returned responses, including format retries, and input and output tokens for each new segment. The SHA-256 value identifies the restored save serialized as compact UTF-8 JSON with sorted keys. It lets you check that the files still match.
+
+### Who came to the premiere?
+
+At [eight on day six](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=local&turn=165&who=a&panel=compare), Mina was at the pier listening to Sol in the API run. In the local run she picked up the projector at the tea shop. She carried it to the archive, where Ada had left the reel.
+
+On the [second screening](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=solo&beat=6&panel=trace), Mina wrote that everyone seemed to like it. All five neighbors got her notice. Check **Also there** to see how many came. At 21:30 Ada was beside her. At [22:00](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=solo&beat=9&panel=trace) Mina invited everyone to watch. Where was Ada by then?
+
+[Mina’s movie diary](https://zhibird.github.io/zhibirdtown/docs/premiere.mp4) cuts from these screenings to an earlier API run with two visitor notes. Each seating chart shows the actual attendance, including the operator. Each diary entry was submitted before anyone moved. The seats, ferry animation and music were made for the replay.
 
 ### Guess the next line
 

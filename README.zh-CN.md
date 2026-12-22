@@ -25,6 +25,7 @@
 | 片段 | 看点 |
 | --- | --- |
 | [这句谢谢，谁听到了？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=again&beat=10&panel=trace) | 第十五天，露总算坐下来听了歌。点「这一轮」看看基特还在不在报社。 |
+| [「大家好像挺喜欢。」](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=solo&beat=6&panel=trace) | 五个人收到了米娜发的公告。看看她的日记，再数数[这场电影](https://zhibird.github.io/zhibirdtown/docs/premiere.mp4)坐了几个人。 |
 | [谁丢了风筝？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=morning&turn=490&who=d&panel=props&item=kite) | 潮水冲来一只风筝。第十五天早上，米娜和皮普同时来问船长。 |
 | [这次可以录吗？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=tape&beat=2&panel=trace) | 这回基特先问了船长。第十天下午六点，两个人终于在报社碰上。 |
 | [输了洗碗，还是摆鞋？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=dishes) | 露第一晚就拿洗碗打赌。后来他们又赌了鞋、茶和一颗糖。 |

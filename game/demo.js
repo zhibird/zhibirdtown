@@ -545,6 +545,15 @@ function mountDemo() {
       };
       return reason[e.reason]?.() || t("没办成。", "Didn’t work out.");
     }
+    if (e.job === "show" && hit.frame.show[0].audience.length === 1)
+      return t(
+        "电影开场了。" + at + "里只有" + name(e.who) + "一个人。",
+        "The film started. " +
+          name(e.who) +
+          " was alone at the " +
+          at.toLowerCase() +
+          ".",
+      );
     if (e.job === "show")
       return t(
         "开场了。在场的有" + names(hit.frame.show[0].audience) + "。",
@@ -1406,6 +1415,7 @@ function mountDemo() {
         t("第十五天的故事 ↗", "Through day 15 ↗"),
       ) +
       link("docs/song.mp4", t("49 秒竖屏 ↗", "49s portrait film ↗")) +
+      link("docs/premiere.mp4", t("46 秒放映日记 ↗", "46s movie diary ↗")) +
       link("docs/harbor.mp4", t("87 秒横屏 ↗", "87s film ↗")) +
       link(repo + "/blob/main/docs/DEMO.md", t("数据说明 ↗", "Data guide ↗"));
     const other = [

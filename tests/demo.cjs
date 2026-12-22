@@ -181,6 +181,23 @@ assert.deepEqual(l.inspect("movie", 67, "c").frame.show[0].audience, [
   "c",
 ]);
 assert.equal(l.inspect("local", 93, "d").event.ok, false);
+// A noticeboard post reaches five neighbors even at a one-person screening.
+const solo = l.inspect("local", 177, "a");
+assert.equal(solo.act.diary, "首映顺利，大家好像挺喜欢。");
+assert.equal(solo.act.to, "town");
+assert.deepEqual(solo.audience, ["b", "c", "d", "e", "f"]);
+assert.deepEqual(
+  calendar(l.runs.local)[5].screenings.map(([n]) => n),
+  [176, 177, 193],
+);
+for (const n of [176, 177, 193]) {
+  assert.deepEqual(l.runs.local[n].show[0].audience, ["a"]);
+  assert.equal(l.runs.local[n].show[0].site, "c");
+}
+assert.deepEqual(l.inspect("local", 193, "a").company, ["c"]);
+assert.deepEqual(l.inspect("local", 193, "a").same, []);
+assert.deepEqual(l.inspect("local", 193, "a").audience, []);
+assert.equal(l.runs.local[193].people.c.site, "d");
 for (const before of ["#clip=pockets&beat=8", "#run=local&turn=111&who=f"]) {
   for (const item of Object.keys(data.items)) {
     const s = l.parse(before + "&lang=zh&panel=props&item=" + item, false);
