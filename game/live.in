@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#132f39">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src @@CONNECT@@; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta property="og:title" content="zhibirdtown · After hours">
+<meta property="og:description" content="It’s four in Port Rowan. Pull up a chair at the tea shop or follow the reporter down to the pier.">
+<meta property="og:image" content="https://zhibird.github.io/zhibirdtown/docs/lantern.png">
+<title>知鸟镇 · 散场以后</title>
+<link rel="icon" id="icon" href="data:,">
+<style>@@STYLE@@</style></head>
+<body>
+<header><div class="mast">
+  <div class="brand"><canvas width="34" height="33" id="logo" aria-hidden="true"></canvas>zhibirdtown</div>
+  <span id="badge"></span>
+  <nav><a id="home"></a><button id="guide"></button><button id="language"></button></nav>
+</div></header>
+<main>
+<div class="top"><div><span id="eyebrow"></span><h1 id="chapter"></h1></div><div id="cuts" hidden></div><div class="clock"><span id="day"></span><strong id="time"></strong></div></div>
+<div class="layout">
+<section class="left">
+<div class="stage">
+  <canvas width="496" height="302" id="map" role="img"></canvas>
+  <div id="signs"></div>
+  <div id="bubble" aria-live="off"></div>
+</div>
+<div id="faces"></div>
+<section class="controls">
+<div id="buttons"></div>
+<div class="slider"><span id="first"></span><input id="track" type="range" min="0" max="1" value="0"><span id="last"></span></div>
+<div class="footline"><span id="hint" role="status"></span><button id="jump"></button></div>
+</section>
+<section id="composer" hidden>
+  <div class="bar"><label for="target" id="toLabel"></label><select id="target"></select><span id="counter"></span></div>
+  <textarea id="note" maxlength="120" rows="2"></textarea>
+  <div id="chatrow" class="bar"><span id="cost"></span><button id="send"></button></div>
+  <small id="privacy"></small>
+</section>
+</section>
+<aside id="paper">
+<div id="headline"></div>
+<div id="tabs"></div>
+<div id="feed"></div>
+</aside>
+</div>
+<section id="moments"></section>
+<div id="links"></div>
+</main>
+<dialog id="info"><div class="bar"><h2 id="heading"></h2><button id="close">×</button></div><div id="explain"></div></dialog>
+<noscript>请开启浏览器的 JavaScript。This game needs JavaScript.</noscript>
+<script type="application/json" id="town">@@DATA@@</script>
+<script>@@ART@@</script>
+<script>@@SCENE@@</script>
+<script>@@PLAY@@</script>
+</body></html>
