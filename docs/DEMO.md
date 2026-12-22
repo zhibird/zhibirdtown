@@ -21,9 +21,11 @@
 
 ## 第四天，换本机继续
 
-[local](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=91&who=b) 从 first 的第三晚继续，带上六个人的信、日记、体力和物品。第四天早上七点起，六个角色用 Mac 上的 Qwen3.5-9B-4bit 做决定。没给居民写信，也没加临时任务。
+[local](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=91&who=b) 从 first 的第三晚继续，带上六个人的信、日记、体力和物品。第四天早上七点起，六个角色用 Mac 上的 Qwen3.5-9B-4bit 做决定。没给居民写信，也没加临时任务。[在你的 Mac 上从同一刻接着玩](LIVE.md#在-mac-上接着玩)。
 
 [八点那一轮](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=local&turn=93&who=d)尤其值得看。船长说灯亮了，有三个人听到。点「看原始记录」，能看到放映动作失败，少了胶片、放映机和灯泡。再看[档案馆那一场](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=movie&turn=67&who=c)。那里能查到放映地点和两个在场的人。
+
+[下午五点的茶馆](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pockets&beat=8&panel=props&item=machine)里，皮普和露都按了放映键。点「道具」，再点地图上两个人的名字。机器在露手里，灯泡已经装好，胶片还跟着艾达在码头。点上午十点半那条记录，能回去看是谁装的灯泡。还可以选「饭盒」，看看是谁拿着它。
 
 台词和动作描述保留每次选中的回答。游戏另行核对移动、体力、物品、听众和放映。饭菜、歌声等细节写在角色描述里。短片的中文导读、访客纸条的英译、配乐和镜头选择来自制作过程。曲子是为短片写的。
 
@@ -51,6 +53,8 @@ python3 examples/replay_report.py town.jsonl
 [Watch the demo](https://zhibird.github.io/zhibirdtown/demo.html#lang=en) · [Watch the short film](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [Live setup](LIVE.md#run-after-hours)
 
 Open [turn 24](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=first&turn=24&who=b). Sol was with Kit when Kit chose to sing. By the time he sang, Sol was at the tea shop. Click the previous message to see what Kit had heard. **Compare** switches recordings while keeping the time and resident fixed. **Full run** restores the turns between the selected lines.
+
+In [Props](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pockets&beat=8&panel=props&item=machine), switch between Pip and Rue. Both tried to start the film in the tea shop at five. Rue had the projector in her bag. Pip needed her to hand it over or put it down. Select a prop to see its history up to this turn. Click a handoff to go back to the exchange.
 
 Run the commands above from the checkout with Python 3.11+. They read local files. **JSON** includes the complete opening for one run. **JSONL** stores every new turn once. The [example](../examples/replay_report.py) reads that file with the standard library. It counts spoken lines, missed speech, screening attempts and screenings that actually took place.
 

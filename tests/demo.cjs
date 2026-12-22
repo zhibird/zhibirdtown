@@ -55,11 +55,27 @@ for (const k of l.keys) {
     assert.ok(l.alternates(n).includes(src));
     if (k === src) publicSource++;
     assert.equal(l.runs[k][n].tick, n - 1);
+    const frame = l.runs[k][n];
+    for (const item of Object.keys(data.items)) {
+      const state = l.locate(frame, item);
+      const early = (n < 18 && item === "kite") || (n < 54 && item === "tape");
+      assert.equal(state === null, early, k + n + item);
+      if (!state) continue;
+      const id = state.installed ? "machine" : item;
+      assert.equal(state.installed, frame.fitted && item === "bulb");
+      if (state.who) {
+        assert.ok(frame.people[state.who].bag.includes(id));
+        assert.equal(frame.people[state.who].site, state.site);
+      } else assert.ok(frame.ground[state.site].includes(id));
+    }
     for (const who of people) {
       const h = { run: k, turn: n, who };
       const raw = l.footprint(h);
       assert.equal(raw.model, manifest[src].model);
       assert.equal(raw.event.who, who);
+      if (raw.event.job === "show") {
+        assert.deepEqual(l.gear(frame, who).sort(), raw.event.missing || []);
+      }
       assert.equal(raw.event.site, raw.after.site);
       assert.deepEqual(raw.choice, restored[k][n - 1].choices[who]);
       const st = l.parse(
@@ -97,6 +113,68 @@ assert.deepEqual(l.inspect("movie", 67, "c").frame.show[0].audience, [
   "c",
 ]);
 assert.equal(l.inspect("local", 93, "d").event.ok, false);
+for (const before of ["#clip=pockets&beat=8", "#run=local&turn=111&who=f"]) {
+  for (const item of Object.keys(data.items)) {
+    const s = l.parse(before + "&lang=zh&panel=props&item=" + item, false);
+    assert.equal(s.item, item);
+    assert.equal(s.panel, "props");
+    assert.equal(s.turn, 111);
+    assert.equal(s.who, "f");
+    assert.deepEqual(l.parse(l.hash(s), false), s);
+  }
+}
+assert.equal(l.parse("#panel=props&item=__proto__", true).item, "film");
+assert.equal(l.parse("#panel=props&item=constructor", true).item, "film");
+const teashop = l.runs.local[111];
+assert.deepEqual(l.gear(teashop, "e"), ["film"]);
+assert.deepEqual(l.gear(teashop, "f"), ["film", "machine"]);
+assert.deepEqual(l.locate(teashop, "film"), {
+  who: "c",
+  site: "d",
+  installed: false,
+});
+assert.deepEqual(l.locate(teashop, "machine"), {
+  who: "e",
+  site: "f",
+  installed: false,
+});
+assert.deepEqual(l.locate(teashop, "bulb"), {
+  who: "e",
+  site: "f",
+  installed: true,
+});
+assert.deepEqual(l.locate(l.runs.local[93], "bulb"), {
+  who: null,
+  site: "f",
+  installed: false,
+});
+const route = (run, n, item) =>
+  l.trail(run, n, item).map((e) => [e.n, e.job, e.who]);
+assert.deepEqual(route("local", 111, "bulb"), [
+  [0, "start", "f"],
+  [91, "put", "f"],
+  [98, "fit", "e"],
+]);
+assert.deepEqual(route("local", 97, "bulb"), [
+  [0, "start", "f"],
+  [91, "put", "f"],
+]);
+assert.deepEqual(route("local", 111, "box"), [[0, "start", "f"]]);
+assert.deepEqual(route("first", 19, "kite"), [
+  [19, "arrive", null],
+  [19, "take", "d"],
+]);
+assert.deepEqual(route("first", 54, "tape"), []);
+assert.deepEqual(route("first", 55, "tape"), [
+  [55, "arrive", null],
+  [55, "take", "b"],
+]);
+assert.deepEqual(route("movie", 67, "machine"), [
+  [0, "start", "e"],
+  [35, "give", "e"],
+  [36, "put", "c"],
+  [65, "fit", "c"],
+]);
 for (const junk of [
   "#run=toString",
   "#run=__proto__&turn=480",

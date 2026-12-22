@@ -107,7 +107,7 @@
     "name": ["码头真的放映了吗？", "A film with no projector?"],
     "blurb": [
       "第四天，六个人在 Mac 上接着过日子。船长说画面出来了。点「这一轮」，看他手里到底有什么。",
-      "On day four, Qwen takes over on a Mac. Sol says the picture is up. Open Turn details to check what he has."
+      "On day four, Qwen takes over on a Mac. Sol says the picture is up. Open the Turn tab to check what he has."
     ],
     "pair": "db",
     "beats": [
@@ -120,6 +120,26 @@
       [98, "e"],
       [103, "e"],
       [104, "f"]
+    ]
+  },
+  {
+    "slug": "pockets",
+    "run": "local",
+    "name": ["谁能按下放映键？", "One projector, two operators"],
+    "blurb": [
+      "茶馆里，露和皮普同时想放电影。点「道具」，再点两个人的名字，看看各自还缺什么。",
+      "Rue and Pip both want to show the film at the tea shop. Open Props and switch between their names on the map. What does each still need?"
+    ],
+    "pair": "ef",
+    "beats": [
+      [91, "f"],
+      [98, "e"],
+      [100, "f"],
+      [104, "e"],
+      [104, "f"],
+      [105, "e"],
+      [111, "e"],
+      [111, "f"]
     ]
   }
 ]

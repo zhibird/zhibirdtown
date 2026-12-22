@@ -46,12 +46,12 @@
   "local": {
     "parent": "first",
     "fork": 90,
-    "n": 104,
+    "n": 112,
     "model": "Qwen3.5-9B-4bit",
     "engine": "MLX",
-    "digest": "dc66c9b0d7a5dfaac723d37b853e2a5f7224a3696909f2ad4f569e7d793958d1",
-    "input": 239636,
-    "output": 14883,
-    "requests": 119
+    "digest": "73831626d9254fd31cc3895292e33b63c1fb33741bc1a21d0e0f396b1c64048a",
+    "input": 355546,
+    "output": 21838,
+    "requests": 175
   }
 }

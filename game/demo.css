@@ -614,6 +614,83 @@ input[type="checkbox"] {
 .analysis {
   padding: 15px 7px 5px;
 }
+.gears {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.gears .gear {
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 0;
+  line-height: 1.24;
+  font-size: 14px;
+  border-color: #d8dac6;
+  color: var(--green);
+}
+.gear[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--paper);
+}
+.gear small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.gear svg {
+  width: 24px;
+  height: 24px;
+}
+.props .analysis {
+  padding: 4px 0;
+}
+.propSelect,
+.holder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.propSelect {
+  justify-content: space-between;
+  padding: 9px 4px 13px;
+  font-weight: 650;
+  color: var(--green);
+  border-bottom: 1px solid #d7dbc8;
+}
+.propSelect select {
+  background: #fffdf6;
+  font: inherit;
+  color: var(--ink);
+  padding: 7px 10px;
+  border: 1px solid #becfbf;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.holder {
+  margin-top: 12px;
+}
+.holder small {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+}
+.holder canvas {
+  width: 37px;
+  height: auto;
+}
+.origin {
+  font-weight: 450;
+  background: transparent;
+  border-top: 1px solid #d7dbc8;
+}
+.propLookup {
+  padding-left: 0;
+  color: var(--green);
+}
+.propLookup svg {
+  width: 15px;
+}
 .analysis > strong {
   font-size: 20px;
   font-family: var(--title);

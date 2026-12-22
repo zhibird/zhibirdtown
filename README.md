@@ -14,11 +14,12 @@ Six AI residents read their own mail, remember promises and decide where to go n
 
 | Watch | Look for |
 | --- | --- |
-| [Nine at the pier](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pier&beat=8&panel=trace) | Open **Turn details**. What did Kit hear? Who heard him sing back? |
+| [Nine at the pier](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pier&beat=8&panel=trace) | Open **Turn**. What did Kit hear? Who heard him sing back? |
 | [Does closing my eyes count?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=cards&beat=2) | Two neighbors make the same joke before either hears the other. |
 | [A missed connection](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=crossing&beat=2) | Follow Rue to the archive while Ada heads the other way. |
 | [A sandwich or a screening](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&run=movie&turn=67&who=c&panel=compare) | Compare where Ada was at one o’clock across the different runs. |
 | [A film with no projector?](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=empty&beat=4&panel=trace) | On day four Sol announces a screening. Check what he actually brought. |
+| [One projector, two operators](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=pockets&beat=8&panel=props&item=machine) | Switch between Pip and Rue at the tea shop. Why is one of them missing an extra piece of gear? |
 
 Choose **Full run** to see the turns between cuts. **Recordings** has the full saves. Four OpenAI API recordings share 231 distinct turns and 1,386 decisions. A separate local continuation starts on day four. Qwen picks up the first town’s mail, memories and belongings. No visitor writes to this town.
 
@@ -33,10 +34,9 @@ python3 -m zhibirdtown.demo --jsonl > town.jsonl
 
 [Data guide](docs/DEMO.md#using-the-recordings) · [Edit the playlist](game/playlist.json) · [Search the three-day transcript](https://zhibird.github.io/zhibirdtown/live.html#lang=en&turn=23&who=d&tab=mail)
 
-
 ### Run a town that talks back
 
-From the project folder with Python 3.11+ and your own `OPENAI_API_KEY` set locally, run
+On an Apple silicon Mac you can [continue the recording with local weights](docs/LIVE.md#continue-on-a-mac). For the OpenAI API, set your own `OPENAI_API_KEY` locally. With Python 3.11+ run this in the project folder.
 
 ~~~sh
 python3 -m zhibirdtown.live --allow-api --budget 3 --open

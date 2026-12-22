@@ -19,6 +19,7 @@
 | [两个人走岔了](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=crossing&beat=2) | 艾达带着放大镜去修理铺，露带着放映机去档案馆。 |
 | [三明治和放映机](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&run=movie&turn=67&who=c&panel=compare) | 第三天下午一点。点「同一刻」，看艾达在两局里分别做了什么。 |
 | [码头真的放映了吗？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=empty&beat=4&panel=trace) | 第四天的本机续局。索尔说银幕亮了。点开这轮的记录，看看还缺什么。 |
+| [谁能按下放映键？](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=pockets&beat=8&panel=props&item=machine) | 露和皮普都在茶馆。点两个人的名字，看看为什么一个只缺胶片，另一个还缺放映机。 |
 
 演示免费回看。点「看整局」可以逐轮走，点「对局记录」可以下载完整存档。前四份存档用 OpenAI API 跑出 231 轮、1,386 次决定，共用的开局只算一次。第四天起的本机续局单独标明 Qwen。它沿用第一局的记忆和物品，全程没有访客留言。
 
@@ -33,8 +34,9 @@ python3 -m zhibirdtown.demo --jsonl > town.jsonl
 
 [字段和使用示例](docs/DEMO.md)　·　[编辑放映单](game/playlist.json)　·　[搜索三天的原话](https://zhibird.github.io/zhibirdtown/live.html#lang=zh&turn=23&who=d&tab=mail)
 
-
 ## 自己加入小镇
+
+有 Apple 芯片的 Mac，可以从[第四天早上开始用本机模型玩](docs/LIVE.md#在-mac-上接着玩)。下面是 API 版的开局办法。
 
 下载[源码包](https://github.com/zhibird/zhibirdtown/archive/refs/heads/main.zip)并解压。用 Python 3.11 或更新版本，在项目目录里打开终端。把自己的密钥放在本机环境变量 `OPENAI_API_KEY` 里，然后运行
 

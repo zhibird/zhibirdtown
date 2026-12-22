@@ -189,6 +189,66 @@ const TownReplays = (() => {
       }
       return chunks.join("\n") + "\n";
     }
+    function locate(f, item) {
+      const installed = item === "bulb" && f.fitted;
+      const key = installed ? "machine" : item;
+      for (const who of people) {
+        const p = f.people[who];
+        if (p.bag.includes(key)) return { site: p.site, who, installed };
+        if (f.ground[who].includes(key))
+          return { site: who, who: null, installed };
+      }
+      return null;
+    }
+    // Shots are checked after transfers and fittings. A second person's
+    // pocket is never part of the operator's inventory, even in the same shop.
+    function gear(f, i) {
+      const p = f.people[i];
+      return ["film", "machine", "bulb"].filter(
+        (k) =>
+          !(k === "bulb" && f.fitted) &&
+          !p.bag.includes(k) &&
+          !f.ground[p.site].includes(k),
+      );
+    }
+    function trail(run, n, item) {
+      const tape = runs[run],
+        events = [];
+      const origin = locate(tape[0], item);
+      if (origin) events.push({ n: 0, job: "start", ...origin });
+      for (let j = 1; j <= n; j++) {
+        const frame = tape[j],
+          prev = tape[j - 1];
+        // Morning deliveries appear on the ground before the first 07:00
+        // decision. Show the arrival before a pickup on that same turn.
+        if (j > 1 && frame.time === "07:00" && !locate(tape[j - 2], item)) {
+          const found = locate(prev, item);
+          if (found) events.push({ n: j, job: "arrive", ...found });
+        }
+        const follows = item === "bulb" && prev.fitted;
+        const key = follows ? "machine" : item;
+        for (const e of frame.events) {
+          if (e.ok && e.item === key && ["take", "give", "put"].includes(e.job))
+            events.push({
+              n: j,
+              job: e.job,
+              who: e.who,
+              target: e.target,
+              site: e.site,
+              installed: follows,
+            });
+        }
+        if (
+          (item === "machine" || item === "bulb") &&
+          frame.fitted &&
+          !prev.fitted
+        ) {
+          const e = frame.events.find((v) => v.job === "fit" && v.ok);
+          events.push({ n: j, job: "fit", who: e.who, site: e.site });
+        }
+      }
+      return events;
+    }
     function parse(hash, defaultZh) {
       const q = new URLSearchParams(hash.replace(/^#/, ""));
       const clip = Math.max(
@@ -210,11 +270,13 @@ const TownReplays = (() => {
           : "b"
         : c.beats[beat][1];
       const panel =
-        q.get("panel") === "compare"
-          ? "compare"
-          : q.get("panel") === "trace" || (full && q.get("panel") !== "list")
-            ? "trace"
-            : "list";
+        q.get("panel") === "props"
+          ? "props"
+          : q.get("panel") === "compare"
+            ? "compare"
+            : q.get("panel") === "trace" || (full && q.get("panel") !== "list")
+              ? "trace"
+              : "list";
       return {
         full,
         run,
@@ -223,6 +285,10 @@ const TownReplays = (() => {
         turn,
         who,
         panel,
+        item:
+          panel === "props" && Object.hasOwn(data.items, q.get("item"))
+            ? q.get("item")
+            : "film",
         zh: q.has("lang") ? q.get("lang") === "zh" : defaultZh,
       };
     }
@@ -238,6 +304,7 @@ const TownReplays = (() => {
         q.set("beat", s.beat + 1);
         if (s.panel !== "list") q.set("panel", s.panel);
       }
+      if (s.panel === "props") q.set("item", s.item || "film");
       return "#" + q.toString();
     }
     return {
@@ -251,6 +318,9 @@ const TownReplays = (() => {
       inspect,
       duration,
       schedule,
+      locate,
+      gear,
+      trail,
       parse,
       hash,
       save,
@@ -337,6 +407,11 @@ function mountDemo() {
     arrow: "M4 12h16m-7-7 7 7-7 7",
     download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
     rewind: "M5 5v6h6M5 11a8 8 0 118 9",
+    film: "M19 12a8 8 0 1 0-8 8h10M11 7v1m0 8v1M6 12h1m8 0h1m-5 0h.1",
+    machine:
+      "M3 10h13v9H3zM16 13l5-2v7l-5-2M9 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm7 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM6 21v-2m7 2v-2",
+    bulb: "M9 16c-.2-3-4-3.2-3-8a6 6 0 0 1 12 0c1 4.8-2.8 5-3 8Zm0 3h6m-5 3h4",
+    pin: "M12 22c-4-5-8-9-8-13a8 8 0 1 1 16 0c0 4-4 8-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
     eye: "M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 11-6 0 3 3 0 116 0",
   };
   const icon = (k) =>
@@ -385,6 +460,7 @@ function mountDemo() {
       turn: n,
       who: i === "v" ? runs[r][n].visitor.to : i,
       panel: "trace",
+      item: s.item,
       zh: s.zh,
       clip: 0,
       beat: 0,
@@ -725,6 +801,18 @@ function mountDemo() {
           )
         : "") +
       (effective ? '<p class="receipt">' + esc(effective) + "</p>" : "") +
+      (["give", "put", "take", "fit", "show"].includes(evt.job)
+        ? btn(
+            "item:" +
+              (evt.item !== "-"
+                ? evt.item
+                : evt.job === "fit"
+                  ? "bulb"
+                  : evt.missing?.[0] || "machine"),
+            t("查道具在哪儿", "Find the props") + icon("arrow"),
+            "propLookup",
+          )
+        : "") +
       follow +
       '<div class="sourceRow">' +
       btn("raw", t("看原始记录", "View JSON")) +
@@ -846,24 +934,204 @@ function mountDemo() {
     );
   }
 
+  function props(h) {
+    const f = h.frame,
+      w = h.who,
+      item = s.item,
+      located = lib.locate(f, item);
+    const gear = ["film", "machine", "bulb"];
+    const what = (a) =>
+      s.zh
+        ? a.map(prop).join("、")
+        : new Intl.ListFormat("en").format(a.map((k) => "the " + prop(k)));
+    const missing = lib.gear(f, w);
+    const owner = (info) =>
+      !info
+        ? t("还没出现", "Not in town yet")
+        : info.who
+          ? t(name(info.who) + "拿着", "With " + name(info.who))
+          : t(
+              "在" + place(info.site) + "地上",
+              "At the " + place(info.site).toLowerCase(),
+            );
+    const chips = gear
+      .map((k) => {
+        const info = lib.locate(f, k);
+        const note =
+          k === "bulb" && info.installed
+            ? t("已经装好", "Fitted")
+            : owner(info);
+        return btn(
+          "item:" + k,
+          icon(k) +
+            "<b>" +
+            esc(prop(k)) +
+            "</b><small>" +
+            esc(note) +
+            "</small>",
+          "gear",
+          press(item === k),
+        );
+      })
+      .join("");
+    const chooser =
+      '<label class="propSelect">' +
+      t("找道具", "Find a prop") +
+      '<select id="propList">' +
+      Object.keys(data.items)
+        .map(
+          (k) =>
+            '<option value="' +
+            k +
+            '"' +
+            (item === k ? " selected" : "") +
+            ">" +
+            esc(prop(k)) +
+            "</option>",
+        )
+        .join("") +
+      "</select></label>";
+    const card = located
+      ? '<div class="holder">' +
+        (located.who ? art(located.who) : icon("pin")) +
+        "<div><b>" +
+        esc(prop(item)) +
+        " · " +
+        esc(owner(located)) +
+        "</b><small>" +
+        esc(place(located.site) + " · " + stamp(f)) +
+        "</small></div></div>"
+      : "";
+    let note = "";
+    if (located && located.installed)
+      note = t("灯泡装在放映机里。", "The bulb travels inside the projector.");
+    if (
+      located &&
+      located.who &&
+      located.who !== w &&
+      located.site === h.to.site &&
+      !located.installed
+    )
+      note = t(
+        name(w) +
+          "和" +
+          name(located.who) +
+          "都在" +
+          place(h.to.site) +
+          "。要用这件东西，" +
+          name(w) +
+          "得等" +
+          name(located.who) +
+          "递过来，或放在地上。",
+        name(w) +
+          " is here too. " +
+          name(located.who) +
+          " would need to hand over the " +
+          prop(item) +
+          " or put it down for " +
+          name(w) +
+          " to use it.",
+      );
+    const text = (e) => {
+      const person = e.who ? name(e.who) : "";
+      const thing = prop(e.installed ? "machine" : item);
+      if (e.job === "start")
+        return t(
+          person + "带着" + thing + "。",
+          person + " had the " + thing + ".",
+        );
+      if (e.job === "arrive")
+        return t(
+          place(e.site) + "多了" + thing + "。",
+          "The " + thing + " appeared here.",
+        );
+      if (e.job === "fit")
+        return t(person + "把灯泡拧进放映机。", person + " fitted the bulb.");
+      if (e.job === "give")
+        return t(
+          person + "把" + thing + "递给了" + name(e.target) + "。",
+          person + " handed the " + thing + " to " + name(e.target) + ".",
+        );
+      if (e.job === "put")
+        return t(
+          person + "放下了" + thing + "。",
+          person + " put the " + thing + " down.",
+        );
+      return t(
+        person + "拿起了" + thing + "。",
+        person + " picked up the " + thing + ".",
+      );
+    };
+    const line = (e) => {
+      const marker = e.n ? stamp(runs[s.run][e.n]) : t("开场", "At the start");
+      const details =
+        "<small>" +
+        esc(marker + " · " + place(e.site)) +
+        (e.who && e.n ? icon("arrow") : "") +
+        "</small><span>" +
+        esc(text(e)) +
+        "</span>";
+      return e.who && e.n
+        ? btn("path:" + s.run + ":" + e.n + ":" + e.who, details, "quote")
+        : '<div class="quote origin">' + details + "</div>";
+    };
+    const events = lib.trail(s.run, s.turn, item);
+    const result = missing.length
+      ? t(
+          name(w) + "想放电影，还缺" + what(missing) + "。",
+          name(w) + " still needs " + what(missing) + " to show the film.",
+        )
+      : t(
+          name(w) + "放电影的东西都齐了。",
+          name(w) + " has all three items for a screening.",
+        );
+    const short = !located
+      ? t(
+          prop(item) + "还没出现。",
+          "The " + prop(item) + " hasn’t appeared yet.",
+        )
+      : t("天亮时送到。", "Arrives at daybreak.");
+    return (
+      '<div class="props"><div class="gears">' +
+      chips +
+      '</div><div class="analysis">' +
+      '<p class="receipt">' +
+      esc(result) +
+      "</p>" +
+      chooser +
+      card +
+      (note ? "<p>" + esc(note) + "</p>" : "") +
+      "<h3>" +
+      esc(t("到这一轮为止", "So far")) +
+      "</h3>" +
+      (events.length
+        ? events.reverse().map(line).join("")
+        : "<p>" + esc(short) + "</p>") +
+      "</div></div>"
+    );
+  }
+
   function renderDrawer() {
     const item = $("drawer");
     $("tabs").innerHTML =
       btn("list", t("选集", "Scenes"), "", press(s.panel === "list")) +
-      btn(
-        "trace",
-        t("这一轮", "Turn details"),
-        "",
-        press(s.panel === "trace"),
-      ) +
-      btn("compare", t("同一刻", "Compare"), "", press(s.panel === "compare"));
+      btn("trace", t("这一轮", "Turn"), "", press(s.panel === "trace")) +
+      btn("compare", t("同一刻", "Compare"), "", press(s.panel === "compare")) +
+      btn("props", t("道具", "Props"), "", press(s.panel === "props"));
     item.innerHTML =
       s.panel === "list"
         ? reelList()
         : s.panel === "compare"
           ? beside(pack())
-          : trace(pack());
+          : s.panel === "props"
+            ? props(pack())
+            : trace(pack());
     item.scrollTop = 0;
+    if ($("propList"))
+      $("propList").onchange = (e) => {
+        cmd("item:" + e.target.value);
+        $("propList").focus({ preventScroll: true });
+      };
     if ($("continuous"))
       $("continuous").onchange = (e) => (continuous = e.target.checked);
     faces(item);
@@ -1235,6 +1503,7 @@ function mountDemo() {
       who: i,
       run: c.run,
       panel: "list",
+      item: s.item,
       zh: s.zh,
     };
     lastClip = { clip, beat };
@@ -1247,7 +1516,9 @@ function mountDemo() {
   }
   function viewTurn(run, n, i, goTop = false) {
     if (!lib.keys.includes(run) || !runs[run][n] || n < 1) return;
+    const keepProps = !goTop && s.panel === "props";
     s = direct(run, n, i);
+    if (keepProps) s.panel = "props";
     playing = false;
     last = 0;
     elapsed = 0;
@@ -1519,6 +1790,11 @@ function mountDemo() {
       viewTurn(k, +n, i, true);
       return;
     }
+    if (task === "face" && (s.panel === "props" || s.panel === "compare")) {
+      return cmd(
+        [s.panel === "props" ? "path" : "match", s.run, s.turn, k].join(":"),
+      );
+    }
     if (task === "face") {
       const fromDrawer = s.panel === "trace";
       viewTurn(s.run, s.turn, k);
@@ -1538,16 +1814,20 @@ function mountDemo() {
       traceOpen();
       return;
     }
-    if (task === "compare") {
+    if (task === "compare" || task === "props" || task === "item") {
       pause();
-      s.panel = "compare";
+      s.panel = task === "compare" ? "compare" : "props";
+      if (task === "item" && Object.hasOwn(data.items, k)) s.item = k;
       renderDrawer();
       remember();
       return;
     }
-    if (task === "match") {
+    if (task === "match" || task === "path") {
       const changed = s.run !== k || s.turn !== Number(n);
-      s = { ...direct(k, +n, i), panel: "compare" };
+      s = {
+        ...direct(k, +n, i),
+        panel: task === "match" ? "compare" : "props",
+      };
       elapsed = 0;
       playing = false;
       last = 0;
@@ -1634,64 +1914,81 @@ function mountDemo() {
   };
   $("check").onclick = traceOpen;
   $("openTown").onclick = () => {
-    const p = pack(),
-      r = p.source,
+    const r = pack().source,
       meta = takes[r];
-    const note = t(
-      "回放不用密钥。想给居民写信，需要在自己的电脑上开一局，并使用自己的 OpenAI API 额度。",
-      "Watch for free. To send a new note, start a game on your own machine using your own API credits.",
-    );
-    const when = t(
-      "从第 " + s.turn + " 轮之后继续",
-      "Continue after turn " + s.turn,
-    );
-    const code =
-      "python3 -m zhibirdtown.live --scene " +
-      r +
-      " --after " +
-      s.turn +
+    const part = " --scene " + r + " --after " + s.turn;
+    const file = r + s.turn;
+    const localCmd =
+      "python3 -m zhibirdtown.local --mlx models/qwen" +
+      part +
       " --out runs/" +
-      r +
-      s.turn +
+      file +
+      "-mac.json --open";
+    const apiCmd =
+      "python3 -m zhibirdtown.live" +
+      part +
+      " --out runs/" +
+      file +
       ".json --allow-api --budget 3 --open";
-    const start =
+    const apiOption =
       meta.engine === "OpenAI API" &&
-      ["first", "lamp", "movie", "note"].includes(r)
-        ? "<p>" +
-          when +
-          "</p><code>" +
-          esc(code) +
-          "</code><p>" +
-          t(
-            "示例给新存档设了 3 美元预算。需要 Python 3.11 以上版本和本机环境变量 OPENAI_API_KEY。",
-            "This example sets a $3 budget for a new save. Use Python 3.11+ and set OPENAI_API_KEY locally.",
-          ) +
-          "</p>"
-        : "<p>" +
-          t(
-            "这段续局可以下载完整存档，在自己电脑上离线回看。",
-            "Download this recording to replay it on your computer.",
-          ) +
-          "</p>";
+      ["first", "lamp", "movie", "note"].includes(r);
+    const base =
+      "<p>" +
+      t(
+        "从第 " +
+          s.turn +
+          " 轮结束时接着玩。先下载并解压源码，在项目目录打开终端。",
+        "Continue after turn " +
+          s.turn +
+          ". Unpack the source and open a terminal in the project directory.",
+      ) +
+      "</p><p>" +
+      link(
+        repo + "/archive/refs/heads/main.zip",
+        t("下载源码", "Download source"),
+      ) +
+      " · " +
+      link(repo + "/blob/main/docs/LIVE.md", t("启动说明", "Setup guide")) +
+      "</p>";
+    const api = apiOption
+      ? "<h3>OpenAI API</h3><p>" +
+        t(
+          "用自己的密钥和 API 额度。先在本机设好 OPENAI_API_KEY。示例预算是 3 美元。",
+          "Set OPENAI_API_KEY locally. This uses your API credits. The example sets a $3 budget.",
+        ) +
+        "</p><code>" +
+        esc(apiCmd) +
+        "</code>"
+      : "";
+    const mac =
+      "<h3>" +
+      t("在 Mac 上用本机模型", "MLX on Apple silicon") +
+      "</h3><p>" +
+      t(
+        "按说明装好 MLX，把模型放进 models/qwen。这种玩法不用 API 密钥。",
+        "Install MLX and download the weights to models/qwen first. No API key is needed.",
+      ) +
+      "</p><code>" +
+      esc(localCmd) +
+      "</code>";
+    const links =
+      "<p>" +
+      link(
+        "live.html#lang=" + language(),
+        t("打开三天实录，找一句话 ↗", "Search the three-day recording ↗"),
+      ) +
+      "</p>";
     show(
       t("加入小镇", "Play live"),
-      "<p>" +
-        note +
-        "</p><p>" +
-        link(
-          repo + "/archive/refs/heads/main.zip",
-          t("下载源码", "Download source"),
-        ) +
-        " · " +
-        link(repo + "/blob/main/docs/LIVE.md", t("启动说明", "Setup guide")) +
-        "</p>" +
-        start +
-        "<p>" +
-        link(
-          "live.html#lang=" + language(),
-          t("打开三天实录，找一句话 ↗", "Search the three-day recording ↗"),
-        ) +
-        "</p>",
+      s.turn >= 270
+        ? "<p>" +
+            t(
+              "这局已经走到最后一轮。往前挑一个时间就能接着玩。",
+              "This save is full. Pick an earlier turn to continue.",
+            ) +
+            "</p>"
+        : base + api + mac + links,
     );
   };
   $("share").onclick = share;
