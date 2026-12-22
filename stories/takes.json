@@ -1,0 +1,57 @@
+{
+  "first": {
+    "parent": null,
+    "fork": 0,
+    "n": 90,
+    "model": "gpt-6.3-astra",
+    "engine": "OpenAI API",
+    "digest": "7f33f7c5c3901caf65abfd0cc53693ea60620c58375a4064aed9687455f559ad",
+    "input": 991357,
+    "output": 70078,
+    "requests": 540
+  },
+  "note": {
+    "parent": "first",
+    "fork": 18,
+    "n": 90,
+    "model": "gpt-6.3-astra",
+    "engine": "OpenAI API",
+    "digest": "bdd9dfd6fae3b8a3b29a3db052cf3d307d2326bbb55f2bee36c580e6eb9c1185",
+    "input": 836368,
+    "output": 57243,
+    "requests": 432
+  },
+  "lamp": {
+    "parent": "note",
+    "fork": 29,
+    "n": 90,
+    "model": "gpt-6.3-astra",
+    "engine": "OpenAI API",
+    "digest": "e8b8d7652a2f7ae7ddcc8e672a35c893f0e52c3bb53d2d2366831c277ad5fe4e",
+    "input": 713242,
+    "output": 49036,
+    "requests": 366
+  },
+  "movie": {
+    "parent": "note",
+    "fork": 63,
+    "n": 71,
+    "model": "gpt-6.3-astra",
+    "engine": "OpenAI API",
+    "digest": "3110d4249da33edbf321ba117cef1a45a3cd2a50d4f3fddbce13e738e2dd54a2",
+    "input": 99119,
+    "output": 6630,
+    "requests": 48
+  },
+  "local": {
+    "parent": "first",
+    "fork": 90,
+    "n": 104,
+    "model": "Qwen3.5-9B-4bit",
+    "engine": "MLX",
+    "digest": "dc66c9b0d7a5dfaac723d37b853e2a5f7224a3696909f2ad4f569e7d793958d1",
+    "input": 239636,
+    "output": 14883,
+    "requests": 119
+  }
+}

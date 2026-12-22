@@ -1,0 +1,125 @@
+[
+  {
+    "slug": "pier",
+    "run": "first",
+    "name": ["明早九点，码头见", "Nine at the pier"],
+    "blurb": [
+      "基特没听过父亲的声音。索尔和他父亲跑过船，还记得他有一句歌总唱不准。",
+      "Kit has never heard his father’s voice. Sol remembers the one note his old shipmate always sang wrong."
+    ],
+    "pair": "bd",
+    "beats": [
+      [1, "b"],
+      [2, "d"],
+      [3, "b"],
+      [4, "d"],
+      [12, "b"],
+      [13, "d"],
+      [23, "d"],
+      [24, "b"],
+      [24, "d"]
+    ]
+  },
+  {
+    "slug": "cards",
+    "run": "first",
+    "name": ["闭眼算弃牌吗？", "Does closing my eyes count?"],
+    "blurb": [
+      "皮普想闭眼歇一会儿。艾达和露同时拿到了他的问题。",
+      "Pip can barely stay awake. Ada and Rue each get the same question before either can hear the other’s answer."
+    ],
+    "pair": "ef",
+    "beats": [
+      [83, "e"],
+      [84, "f"],
+      [85, "c"],
+      [85, "e"],
+      [86, "e"],
+      [87, "e"],
+      [88, "a"]
+    ]
+  },
+  {
+    "slug": "bulb",
+    "run": "note",
+    "name": ["灯泡在谁手里？", "Who has the bulb?"],
+    "blurb": [
+      "有人给艾达留了张纸条。修理铺有放映机，茶馆有灯泡，旧胶片就在她包里。",
+      "A visitor tips Ada off. The projector is at the workshop, the bulb is at the tea shop and the film is in her bag."
+    ],
+    "pair": "ce",
+    "beats": [
+      [19, "v"],
+      [19, "c"],
+      [21, "c"],
+      [22, "b"],
+      [27, "e"],
+      [28, "f"],
+      [30, "e"],
+      [35, "e"],
+      [36, "c"],
+      [59, "e"]
+    ]
+  },
+  {
+    "slug": "crossing",
+    "run": "lamp",
+    "name": ["两个人走岔了", "We just missed each other"],
+    "blurb": [
+      "露想看清灯泡上的小字，艾达刚好有放大镜。两个人都出了门。",
+      "Rue needs to read the tiny print on a bulb. Ada has a magnifying glass. Both set out at once."
+    ],
+    "pair": "ec",
+    "beats": [
+      [29, "e"],
+      [30, "c"],
+      [30, "e"],
+      [31, "e"],
+      [32, "c"],
+      [32, "e"],
+      [33, "c"],
+      [33, "e"]
+    ]
+  },
+  {
+    "slug": "matinee",
+    "run": "movie",
+    "name": ["只放给你看", "A screening for two"],
+    "blurb": [
+      "档案馆里正好只有两个人。访客又写了一次，艾达决定先问基特。",
+      "For a moment they have the archive to themselves. A second note arrives. Ada wants Kit to decide."
+    ],
+    "pair": "cb",
+    "beats": [
+      [64, "v"],
+      [64, "c"],
+      [65, "c"],
+      [66, "b"],
+      [67, "c"],
+      [68, "b"],
+      [69, "c"],
+      [71, "d"]
+    ]
+  },
+  {
+    "slug": "empty",
+    "run": "local",
+    "name": ["码头真的放映了吗？", "A film with no projector?"],
+    "blurb": [
+      "第四天，六个人在 Mac 上接着过日子。船长说画面出来了。点「这一轮」，看他手里到底有什么。",
+      "On day four, Qwen takes over on a Mac. Sol says the picture is up. Open Turn details to check what he has."
+    ],
+    "pair": "db",
+    "beats": [
+      [91, "b"],
+      [92, "d"],
+      [93, "b"],
+      [93, "d"],
+      [94, "d"],
+      [97, "d"],
+      [98, "e"],
+      [103, "e"],
+      [104, "f"]
+    ]
+  }
+]
