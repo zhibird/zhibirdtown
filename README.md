@@ -2,6 +2,14 @@
 
 **[Watch the developer demo](https://zhibird.github.io/zhibirdtown/demo.html#lang=en&clip=song)** · [49-second portrait film](https://zhibird.github.io/zhibirdtown/docs/song.mp4) · [87-second film](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4) · [Run a live town](docs/LIVE.md#run-after-hours) · [中文](README.zh-CN.md)
 
+**[Festival replays · Two letters, one mailbox](https://zhibird.github.io/zhibirdtown/archive.html#lang=en&film=post)**
+
+Sol and Rue both send the log to Ada. Pip gets nothing. Rewind to Friday, hang a lantern for Sol and watch where his letter goes.
+
+[Seven days](https://zhibird.github.io/zhibirdtown/archive.html#lang=en&film=week) · [Night market](https://zhibird.github.io/zhibirdtown/archive.html#lang=en&film=night) · [Interviews](https://zhibird.github.io/zhibirdtown/archive.html#lang=en&film=door) · [AI couriers](https://zhibird.github.io/zhibirdtown/archive.html#lang=en&film=bird) · [Read the 5,749 records](docs/ARCHIVE.md) · [Download the collection](https://github.com/zhibird/zhibirdtown/releases/tag/festival-replays)
+
+Five experiments from before Live Mode. Open **Records** for each letter and vote. The 1,728 day routes share choices where the same resident saw the same things.
+
 Six neighbors, 506 turns, no visitor notes. [Follow the town through day fifteen](docs/FIFTEEN-DAYS.md#fifteen-days-at-the-harbor).
 
 [**Download the offline demo**](https://github.com/zhibird/zhibirdtown/releases/download/demo-15-days/zhibirdtown-demo.zip) · [Recordings only](https://github.com/zhibird/zhibirdtown/releases/download/demo-15-days/zhibirdtown-recordings.zip) · [Release notes](https://github.com/zhibird/zhibirdtown/releases/tag/demo-15-days)

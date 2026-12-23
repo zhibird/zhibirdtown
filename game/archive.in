@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102732">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta property="og:title" content="zhibirdtown · Letters before the festival">
+<meta property="og:description" content="Two copies go to one mailbox. Watch five recorded experiments with six neighbors, then change just one delivery.">
+<meta property="og:image" content="https://zhibird.github.io/zhibirdtown/docs/lantern.png">
+<title>知鸟镇 · 灯节前的五份记录</title>
+<link rel="icon" id="icon" href="data:,">
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+  <a class="brand" id="home" href="index.html"><canvas id="bird" width="40" height="40" aria-hidden="true"></canvas>zhibirdtown</a>
+  <span id="edition"></span>
+  <nav><a id="other" href="demo.html"></a><button id="rules"></button><button id="lang"></button></nav>
+</header>
+<main>
+  <section id="shows"></section>
+  <div class="intro"><div><h1 id="title"></h1><p id="about"></p></div><button id="share"></button></div>
+  <div class="layout">
+    <section id="stage">
+      <div class="view">
+        <canvas id="map" width="496" height="302" role="img" aria-label="花楸港"></canvas>
+        <div id="labels"></div><div id="clock"></div><div id="tally"></div>
+      </div>
+      <div class="ticket" id="speaker"></div>
+      <section id="transport">
+        <div id="chapters"></div>
+        <div class="controls">
+          <button id="play" class="start"></button><button id="back"></button><button id="next"></button>
+          <span id="counter"></span><button id="rate"></button><button id="switch"></button>
+        </div>
+      </section>
+    </section>
+    <section class="paper" id="desk">
+      <div id="tabs"></div>
+      <div id="sheet"></div>
+    </section>
+  </div>
+  <div id="foot"></div>
+  <section class="catalog"><h2 id="collection"></h2><div id="cards"></div></section>
+  <footer><a href="https://github.com/zhibird/zhibirdtown">GitHub ↗</a><a href="https://github.com/zhibird/zhibirdtown/blob/main/docs/ARCHIVE.md" id="guide"></a><span>MIT · zhibirdtown</span></footer>
+</main>
+<dialog id="popup" aria-labelledby="topic"><div class="dialogHead"><h2 id="topic"></h2><button id="close">×</button></div><div id="body"></div></dialog>
+<noscript>请开启 JavaScript 查看存档。 Enable JavaScript to watch.</noscript>
+<script id="festival" type="application/json">@@ARCHIVE@@</script>
+<script>@@ART@@</script>
+<script>@@SCENE@@</script>
+<script>@@DAY@@</script>
+<script>@@NIGHT@@</script>
+<script>@@RECORDS@@</script>
+<script>@@VIEW@@</script>
+</body>
+</html>

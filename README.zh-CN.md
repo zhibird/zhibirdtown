@@ -2,6 +2,14 @@
 
 **[看开发者演示](https://zhibird.github.io/zhibirdtown/demo.html#lang=zh&clip=song)**　·　[49 秒竖屏](https://zhibird.github.io/zhibirdtown/docs/song.mp4)　·　[87 秒横屏](https://zhibird.github.io/zhibirdtown/docs/harbor.mp4)　·　[自己开局](docs/LIVE.md)　·　[English](README.md)
 
+**[灯节回放 · 两封信，进了同一个信箱](https://zhibird.github.io/zhibirdtown/archive.html#lang=zh&film=post)**
+
+周五，船长和修理工都把账本寄给艾达。皮普一份也没收到。倒回去，帮船长挂盏灯，他会改寄给谁？
+
+[七天实验](https://zhibird.github.io/zhibirdtown/archive.html#lang=zh&film=week)　·　[夜市](https://zhibird.github.io/zhibirdtown/archive.html#lang=zh&film=night)　·　[门口访谈](https://zhibird.github.io/zhibirdtown/archive.html#lang=zh&film=door)　·　[AI 邮差](https://zhibird.github.io/zhibirdtown/archive.html#lang=zh&film=bird)　·　[查看 5,749 条记录](docs/ARCHIVE.md)　·　[下载灯节回放](https://github.com/zhibird/zhibirdtown/releases/tag/festival-replays)
+
+这是开 Live Mode 之前做的五组实验。选“原始记录”看当时的信和选票。白天的 1,728 条路线会共用相同情境下的选择。
+
 六个人在港口过到了第十五天。这局没有访客来信。[看这 506 轮里发生了什么](docs/FIFTEEN-DAYS.md)。
 
 [**下载离线演示**](https://github.com/zhibird/zhibirdtown/releases/download/demo-15-days/zhibirdtown-demo.zip)　·　[只下对局素材](https://github.com/zhibird/zhibirdtown/releases/download/demo-15-days/zhibirdtown-recordings.zip)　·　[发行说明](https://github.com/zhibird/zhibirdtown/releases/tag/demo-15-days)
