@@ -1259,7 +1259,8 @@ function mountDemo() {
           "Pick a name on the map. Drag the timeline to follow that person through the town.",
         )
       : loc(c.blurb);
-    $("edition").textContent = t("开发者演示", "Developer demo");
+    $("edition").textContent = t("灯节回放 ↗", "Festival replays ↗");
+    $("edition").href = "archive.html#lang=" + language() + "&film=post";
     $("dataLink").textContent = t("对局记录", "Recordings");
     $("doc").textContent = t("读懂游戏记录 ↗", "Read the data guide ↗");
     $("openTown").textContent = t("自己开局", "Play live");
@@ -1413,6 +1414,10 @@ function mountDemo() {
           "/blob/main/docs/FIFTEEN-DAYS.md" +
           (s.zh ? "" : "#fifteen-days-at-the-harbor"),
         t("第十五天的故事 ↗", "Through day 15 ↗"),
+      ) +
+      link(
+        "archive.html#lang=" + language() + "&film=post",
+        t("灯节前的五份记录 ↗", "Letters before the festival ↗"),
       ) +
       link("docs/song.mp4", t("49 秒竖屏 ↗", "49s portrait film ↗")) +
       link("docs/premiere.mp4", t("46 秒放映日记 ↗", "46s movie diary ↗")) +

@@ -19,7 +19,7 @@
 <body>
 <header class="mast">
   <a id="brand" href="index.html"><canvas id="bird" width="38" height="36" aria-hidden="true"></canvas>zhibirdtown</a>
-  <span id="edition"></span>
+  <a id="edition" href="archive.html"></a>
   <nav><button id="openTown"></button><a id="dataLink" href="#shelf"></a><a class="gh" href="https://github.com/zhibird/zhibirdtown" rel="noreferrer">GitHub ↗</a><button id="lang"></button></nav>
 </header>
 <main>
